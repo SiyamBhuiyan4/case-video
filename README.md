@@ -23,5 +23,10 @@ Every case is rendered completely on this machine and joined into ONE final vide
 - After a case is joined, check the final file with `ffprobe` (it must be about 20 minutes long and have audio). Tell the owner the path and size, and wait.
 - **Do not delete anything yourself.** The owner will delete the per-chapter files (`video/v3/chN.mp4`) once the final video has been downloaded and checked.
 
+## Update (opening narration for cases 004 and 005)
+Cases 004 and 005 now have a spoken opening line (`video/full/hook.wav`), so the first seconds are no longer silent. This changes **chapter 1 only**.
+- Run `git pull` first. If `video/v3/ch1.mp4` of case 004 or 005 was already rendered from the old version, delete that one file (and `video/v3/joined*`/the final video) and render again: `python3 render_all.py 004`.
+- Chapters 2 and later are not affected.
+
 ## Rules
 Never draw or generate faces. No gore. Never print or look for API keys. Do not push anything back to GitHub (the owner collects the mp4 files). Read `000_MUST_READ.md` for the style notes.

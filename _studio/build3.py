@@ -15,7 +15,13 @@ from hooks3 import HOOKS, MAPS
 story, V, CASE, SR, LEAD, N, REL = (ns[k] for k in ("story", "V", "CASE", "SR", "LEAD", "N", "REL"))
 OLD = V / "full"; NEW = V / "v3"; NEW.mkdir(exist_ok=True)
 ns["FULL"] = NEW; story.PAGE = "render6.html"
-HOOK = 9.0                                                        # seconds of opening before the narration
+HOOK_NARR = OLD / "hook.wav"; HOOK_T = OLD / "hook.times.json"    # optional: a spoken opening line (video/full/hook.txt, made with voice.py)
+NARR_AT = 0.8                                                     # seconds into the narration track where the opening line starts
+if HOOK_NARR.exists() and HOOK_T.exists():                        # opening is as long as the spoken line needs, and the quote card appears with its 2nd line
+    _t = json.loads(HOOK_T.read_text())
+    HOOK = round(max((NARR_AT + LEAD + _t["starts"][1] - 0.1) / 0.56 - LEAD, NARR_AT + _t["end"] + 0.45), 2)
+else:
+    HOOK = 9.0                                                    # seconds of opening before the narration
 
 def chapter_lines(c):
     return [l for _, ls in story.CHAPTERS[c - 1] for l in ls]
@@ -35,7 +41,7 @@ def prepare(c):
         x = np.frombuffer(w.readframes(w.getnframes()), np.int16)
     cut = lambda k: 0 if k == 0 else len(x) if k == len(starts) - 1 else int(max(0, starts[k] - 0.12) * SR)
     lead = HOOK if c == 1 else 0.0
-    parts, new, t = [opening(lead)], [], lead
+    parts, new, t = [opening(lead, with_voice=bool(lead) and HOOK_NARR.exists())], [], lead
     for k in range(len(starts) - 1):
         if k in drop: continue
         a, b = cut(k), cut(k + 1)
@@ -45,8 +51,8 @@ def prepare(c):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(y.tobytes())
     return new, len(y) / SR, drop
 
-def opening(sec):
-    """Sound under the opening line: low drone that swells, two heavy impacts, slow heartbeat."""
+def opening(sec, with_voice=False):
+    """Sound under the opening line: low drone that swells, two heavy impacts, slow heartbeat. With a spoken opening line the sound is kept low under it."""
     if not sec: return np.zeros(0, np.int16)
     n = int(sec * SR); u = np.arange(n) / SR; rng = np.random.default_rng(7)
     swell = 0.35 + 0.65 * (u / sec) ** 2
@@ -60,7 +66,15 @@ def opening(sec):
     h = np.arange(int(0.25 * SR)) / SR; beat = np.sin(2 * np.pi * 52 * h) * np.exp(-16 * h) * 7000
     for at in np.arange(1.2, sec - 0.6, 1.1): add(at, beat); add(at + 0.26, beat * 0.7)
     x *= np.minimum(1, (sec - u) / 0.35)
-    return np.clip(x, -20000, 20000).astype(np.int16)
+    if with_voice:
+        with wave.open(str(HOOK_NARR)) as w:
+            assert w.getframerate() == SR and w.getnchannels() == 1
+            v = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float)
+        with wave.open(str(OLD / "ch1.wav")) as w:
+            ref = np.percentile(np.abs(np.frombuffer(w.readframes(w.getnframes()), np.int16)), 99.9)
+        v *= ref / max(1.0, np.percentile(np.abs(v), 99.9)); i = int(NARR_AT * SR)
+        x *= 0.4; x[i:i + len(v)] += v[:max(0, n - i)]
+    return np.clip(x, -30000, 30000).astype(np.int16)
 
 def backgrounds():
     skip = ("map", "sketch", "composites", "pmap", "mad_", "attacks", "mug", "police", "maggiore", "parkcity")
