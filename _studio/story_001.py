@@ -267,3 +267,11 @@ CHAPTERS = [
   ["So who was the Zodiac?", "If you have a theory, tell us in the comments, and subscribe for the next case file."]),
 ],
 ]
+
+# used by build3.py (the new visual style)
+OUT = "Zodiac_Killer_full_documentary.mp4"
+TITLE = "The Zodiac Killer"
+FALLBACK = {}
+KEYS = """Zodiac Vallejo Benicia Berryessa Presidio Herman Stine cipher letter Chronicle Examiner Allen Hartnell Ferrin Jensen Faraday Bates
+Avery Toschi 340 408 unsolved killer murdered DNA fingerprint police Fouke""".split()
+ORDER = [1, 2, 3, 4, 5, 6, 9, 7, 10, 8]      # play order; 9 and 10 are the extra sections in story_001_extra.py (build3.py adds them)

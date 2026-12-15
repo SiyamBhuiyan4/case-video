@@ -13,11 +13,19 @@ ns = {"__file__": str(STUDIO3 / "build2.py"), "__name__": "build3base"}
 exec(compile(code, "build2.py", "exec"), ns)
 from hooks3 import HOOKS, MAPS
 story, V, CASE, SR, LEAD, N, REL = (ns[k] for k in ("story", "V", "CASE", "SR", "LEAD", "N", "REL"))
+ORDER = list(getattr(story, "ORDER", range(1, N + 1)))
+if len(ORDER) > N:                                                # case 001: two extra sections play between the main chapters
+    from story_001_extra import EXTRA
+    story.CHAPTERS = story.CHAPTERS + [EXTRA[9], EXTRA[10]]
+    N = ns["N"] = len(ORDER)
+LAST = ORDER[-1]
 OLD = V / "full"; NEW = V / "v3"; NEW.mkdir(exist_ok=True)
 ns["FULL"] = NEW; story.PAGE = "render6.html"
 HOOK_NARR = OLD / "hook.wav"; HOOK_T = OLD / "hook.times.json"    # optional: a spoken opening line (video/full/hook.txt, made with voice.py)
 NARR_AT = 0.8                                                     # seconds into the narration track where the opening line starts
-if HOOK_NARR.exists() and HOOK_T.exists():                        # opening is as long as the spoken line needs, and the quote card appears with its 2nd line
+if NUM not in HOOKS:
+    HOOK = 0.0                                                    # case 001: its own cold open (the envelope scene) is the opening
+elif HOOK_NARR.exists() and HOOK_T.exists():                        # opening is as long as the spoken line needs, and the quote card appears with its 2nd line
     _t = json.loads(HOOK_T.read_text())
     HOOK = round(max((NARR_AT + LEAD + _t["starts"][1] - 0.1) / 0.56 - LEAD, NARR_AT + _t["end"] + 0.45), 2)
 else:
@@ -96,7 +104,36 @@ def backgrounds():
     res = ns["images"]()
     return [k for k, p in res.items() if not any(s in k for s in skip) and "extra/" in p] or list(res)
 
+def convert_001(spec, ls):
+    """Case 001 was written for the older engine. Its scene types that engine6 does not draw become an equivalent new-style scene."""
+    k = spec["k"]; bg = spec.get("bg")
+    if k == "list": return {"k": "board", "title": spec.get("title"), "items": [{"label": x} for x in spec["items"]], "bg": bg}
+    if k == "type":
+        out = {"k": "big", "lines": spec["lines"], "bg": bg}
+        for a in ("size", "red", "sub"):
+            if a in spec: out[a] = spec[a]
+        return out
+    if k == "envelope": return {"k": "big", "lines": [spec.get("date", "")], "sub": spec.get("stamp"), "red": -1, "size": 70}
+    if k == "map":
+        pins = spec.get("pins") or []; cap = [f"{p[1]}: {p[2]}" if len(p) > 2 and p[2] else p[1] for p in pins][-2:]
+        return {"k": "scene", "date": spec.get("date") or (pins[-1][2] if pins and len(pins[-1]) > 2 else None), "cap": cap, "shots": None, "bg": bg}
+    if k == "cars":
+        return {"k": "big", "lines": [spec.get("a", ""), "and", spec.get("b", "")], "sub": spec.get("clock"), "red": 2, "size": 84}
+    if k == "cab":
+        words = {"arrive": "A taxi in Presidio Heights", "witness": "Three teenagers watch from a window", "patrol": "A patrol car passes by"}
+        return {"k": "scene", "date": spec.get("date") or "OCTOBER 11, 1969", "cap": [words.get(spec.get("stage"), "San Francisco, 1969")], "shots": None, "bg": bg}
+    if k == "lake":
+        return {"k": "scene", "date": "LAKE BERRYESSA  ·  SEPTEMBER 27, 1969", "cap": spec.get("cap") or [], "shots": None, "bg": bg}
+    if k == "cipher":
+        return {"k": "big", "lines": [spec.get("title", "")], "sub": spec.get("note"), "red": -1, "size": 84, "bg": bg}
+    if k == "score": return {"k": "big", "lines": [spec.get("a", "")], "sub": spec.get("b"), "red": 0, "size": 96}
+    if k == "symbol": return {"k": "big", "lines": [spec["label"]], "sub": spec.get("sub"), "red": 0, "size": spec.get("size", 104), "bg": bg}
+    return None
+
 def convert(spec, ls):
+    if NUM == "001":
+        r = convert_001(spec, ls)
+        if r is not None: return r
     k = spec["k"]
     if k == "chapter": return {"k": "title", "title": spec["title"], "sub": spec.get("sub", ""), "bg": spec.get("bg")}
     if k == "board": return {"k": "board", "title": spec.get("title"), "items": [{"label": i["label"], "img": i.get("img")} for i in spec["items"]]}
@@ -142,16 +179,16 @@ def episode(c):
     assert n == len(new) == len(text), (c, n, len(new), len(text))
     lines = [0.0] + [round(s + LEAD, 2) for s in new[1:]] if c != 1 else [round(s + LEAD, 2) for s in new]
     ims = ns["images"]()
-    if c == 1:
+    if c == 1 and NUM in HOOKS:
         h = HOOKS[NUM]; src = V / "sources"
         meta = json.loads((src / f"{h['page']}.json").read_text()); meta["rects"] = h["rects"]
         (src / "hook.json").write_text(json.dumps(meta)); (src / "hook.png").write_bytes((src / f"{h['page']}.png").read_bytes())
         for s in scenes: s["from"] += 1; s["to"] += 1
         scenes.insert(0, {"k": "hook", "id": "hook", "pub": h["pub"], "quote": h["quote"], "who": h["who"], "len": HOOK + LEAD, "bg": bgs[0], "from": 0, "to": 1})
         lines = [0.0] + lines; text = [""] + text
-    if c == N:                                                    # closing card with the page name, after a short pause
+    if c == LAST:                                                 # closing card with the page name, after a short pause
         k = len(lines); lines.append(round(end + LEAD + 1.0, 2)); text.append(""); scenes.append({"k": "outro", "from": k, "to": k + 1})
-    tail = 1.0 + OUTRO if c == N else 0.9
+    tail = 1.0 + OUTRO if c == LAST else 0.9
     title = next((s["title"] for s, _ in story.CHAPTERS[c - 1] if is_part(s)), getattr(story, "TITLE", "The Golden State Killer"))
     return {"tag": title, "base": REL, "images": ims, "keys": story.KEYS, "text": text, "seed": c,
             "lines": lines, "scenes": scenes, "t_end": round(end + LEAD + tail, 2), "tail": tail}
@@ -171,12 +208,12 @@ def sample(seconds=125):
 def join():
     import subprocess
     out = CASE / story.OUT
-    parts = [str(NEW / f"ch{c}.mp4") for c in range(1, N + 1)]
+    parts = [str(NEW / f"ch{c}.mp4") for c in ORDER]
     tmp = NEW / "joined.mp4"
     ns["join_files"](parts, tmp)
     tmp.replace(out)
     cred = V / "extra" / "credits.txt"
-    (CASE / "credits_for_description.txt").write_text("Photos from Wikimedia Commons:\n" + cred.read_text() +
+    if cred.exists(): (CASE / "credits_for_description.txt").write_text("Photos from Wikimedia Commons:\n" + cred.read_text() +
         getattr(story, "CREDIT_TAIL", "Case images: Wikimedia Commons (public domain).\n") + "Satellite imagery: U.S. Geological Survey.\n")
 
 if STEP == "sample": sample()

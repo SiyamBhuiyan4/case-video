@@ -1,6 +1,6 @@
 # case-video: render the true-crime documentaries (new style)
 
-Cases 002 to 005 in the new visual style. Voice is already recorded in each `NNN_*/video/full/chN.wav`, so **no Gemini key and no voice step is needed. Never run `voice.py`.**
+Cases 001 to 005 in the new visual style. Voice is already recorded in each `NNN_*/video/full/chN.wav`, so **no Gemini key and no voice step is needed. Never run `voice.py`.**
 
 ## One-time setup (Ubuntu)
     sudo apt update && sudo apt install -y ffmpeg python3-numpy wget git
@@ -11,6 +11,7 @@ Cases 002 to 005 in the new visual style. Voice is already recorded in each `NNN
 The owner will not re-check the video, so finish everything in one run and let the script check it.
 
     cd _studio
+    python3 render_all.py 001      # case 001 (Zodiac, 10 chapters; it has no opening quote card, it opens with its own envelope scene), joined and checked
     python3 render_all.py 002      # all 6 chapters, joined into one video, then checked automatically
     python3 render_all.py 003
     python3 render_all.py 004
@@ -20,7 +21,7 @@ The owner will not re-check the video, so finish everything in one run and let t
 - Final video appears in the case folder, e.g. `002_USA_Joseph_James_DeAngelo/Golden_State_Killer_full_documentary.mp4`. It ends with the "Midnight Signal" closing card.
 - Safe to stop and run again: a chapter that already has `video/v3/chN.mp4` is skipped.
 - A chapter takes about 20 to 50 minutes. Run the cases one after another.
-- When all four say `VERIFY OK`, tell the owner the file paths and sizes. **Do not delete anything yourself.**
+- When every case says `VERIFY OK`, tell the owner the file paths and sizes. **Do not delete anything yourself.**
 
 ## What is new in this version
 - Closing card "Midnight Signal" (page name) at the end of every video.
