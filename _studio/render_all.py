@@ -22,3 +22,7 @@ for num in args or ["002", "003", "004", "005"]:
     if out.exists() and not old.exists(): out.rename(old)          # keep the old-style video, never overwrite it
     print(f"{num}: joining -> {out.name}", flush=True)
     subprocess.run([sys.executable, str(S / "build3.py"), num, "join"], check=True, cwd=S)
+    import json
+    exp = sum(json.loads(p.read_text())["t_end"] for p in sorted((case / "video" / "v3").glob("ch*.ep.json")))
+    r = subprocess.run([sys.executable, str(S / "verify.py"), str(out), "--expect", f"{exp:.2f}"])      # checks the finished video so nobody has to watch it
+    print(f"{num}: VERIFY {'OK' if r.returncode == 0 else 'FAILED, read the problems above and fix them'}", flush=True)

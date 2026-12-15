@@ -21,12 +21,13 @@ def _find_chrome():
         if Path(c).exists(): return c
     return shutil.which("chrome") or shutil.which("google-chrome") or shutil.which("chromium") or sys.exit("Chrome not found: set the CHROME env var")
 CHROME = _find_chrome()
-MAC_TOOLS = platform.system() == "Darwin" and (Path(__file__).resolve().parent / "bin" / "encode").exists()
-FFMPEG = shutil.which("ffmpeg")
+MAC_TOOLS = platform.system() == "Darwin" and (Path(__file__).resolve().parent / "bin" / "encode").exists() and not os.environ.get("FORCE_FFMPEG")
+FFMPEG = os.environ.get("FFMPEG") or shutil.which("ffmpeg")
 
 def encode(frames, fps, wav, out):
+    if not MAC_TOOLS and not FFMPEG: sys.exit("ffmpeg not found: install it (sudo apt install -y ffmpeg) or set the FFMPEG env var")
     if MAC_TOOLS: return subprocess.run([str(STUDIO / "bin" / "encode"), str(frames), str(fps), str(wav), str(out)], check=True, stdout=subprocess.DEVNULL)
-    subprocess.run([FFMPEG, "-y", "-framerate", str(fps), "-i", str(Path(frames) / "frame_%05d.jpg"), "-i", str(wav), "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+    subprocess.run([FFMPEG, "-y", "-framerate", str(fps), "-i", str(Path(frames) / "frame_%05d.jpg"), "-i", str(wav), "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-maxrate", "9M", "-bufsize", "18M", "-g", "60",
                     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)], check=True, stdout=subprocess.DEVNULL)
 
 def join_files(parts, out):
@@ -177,6 +178,8 @@ def synth(kind, dur, rng):
         x = np.zeros(int(0.6 * SR)); u = U(0.25)
         for at, g in ((0, 1.0), (0.26, 0.7)): put(x, at, tone(u, 52) * np.exp(-16 * u) * g)
         return x
+    if kind == "ping": u = U(1.4); return (tone(u, 1318) + 0.35 * tone(u, 1976)) * np.exp(-3.6 * u) * np.minimum(1, u / 0.005)
+    if kind == "static": u = U(1.3); return noise(u, 1) * (1 - u / 1.3) ** 2 * (0.6 + 0.4 * np.sign(tone(u, 31)))
     u = U(0.6)
     if kind == "hit": return (0.85 * tone(u, 58) + 0.15 * noise(u, 4) * 3) * np.exp(-8 * u)
     if kind == "whoosh": u = U(0.5); return noise(u, 24) * np.sin(np.pi * u / 0.5) ** 2 * 4
@@ -193,7 +196,7 @@ def synth(kind, dur, rng):
     if kind == "splash": u = U(0.9); return noise(u, 7) * np.exp(-7 * u) * 3 + tone(u, 45) * np.exp(-6 * u)
     return np.zeros(1)
 
-GAIN = {"hit": 7500, "whoosh": 4200, "riser": 2600, "paper": 2000, "marker": 900, "pin": 2400, "click": 6000, "glitch": 2800, "splash": 11000, "heart": 5200}
+GAIN = {"hit": 7500, "whoosh": 4200, "riser": 2600, "paper": 2000, "marker": 900, "pin": 2400, "click": 6000, "glitch": 2800, "splash": 11000, "heart": 5200, "ping": 6500, "static": 3600}
 
 def mix(c, ep, sounds, path):
     with wave.open(str(FULL / f"ch{c}.wav")) as w:

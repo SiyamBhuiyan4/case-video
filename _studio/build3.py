@@ -76,6 +76,21 @@ def opening(sec, with_voice=False):
         x *= 0.4; x[i:i + len(v)] += v[:max(0, n - i)]
     return np.clip(x, -30000, 30000).astype(np.int16)
 
+GENS = ["gen:fog", "gen:rainglass", "gen:radar", "gen:blueprint", "gen:snow", "gen:city", "gen:highway"]   # backgrounds drawn in code (engine6.js), mixed in between the photographs
+OUTRO = 9.0                                                                                           # seconds of the closing "Midnight Signal" card after the last chapter
+
+class BgPicker:
+    """Picks backgrounds so the same one does not come back for a while: every third is drawn in code, the rest are photographs."""
+    def __init__(self, photos, seed):
+        import random
+        self.photos, self.rng, self.recent, self.n = photos, random.Random(seed), [], seed % 5
+    def next(self):
+        self.n += 1
+        pool = GENS if self.n % 3 == 0 else self.photos
+        k = min(len(pool) - 1, 4)
+        ok = [x for x in pool if x not in self.recent[-k:]] if k else pool
+        pick = self.rng.choice(ok or pool); self.recent.append(pick); return pick
+
 def backgrounds():
     skip = ("map", "sketch", "composites", "pmap", "mad_", "attacks", "mug", "police", "maggiore", "parkcity")
     res = ns["images"]()
@@ -103,7 +118,7 @@ def convert(spec, ls):
 def episode(c):
     new, end, drop = prepare(c)
     text, scenes, i, n = [], [], 0, 0
-    bgs = backgrounds(); maps = MAPS.get(NUM, [])
+    bgs = backgrounds(); maps = MAPS.get(NUM, []); picker = BgPicker(bgs, int(NUM) * 100 + c)
     for spec, ls in story.CHAPTERS[c - 1]:
         keep = [l for j, l in enumerate(ls) if i + j not in drop]; i += len(ls)
         if not keep: continue
@@ -118,8 +133,7 @@ def episode(c):
             count = min(count, len(keep) - used)
             sc = dict(sc if sc else base)
             if sc["k"] == "board" and len(pieces) > 1 and len(sc["items"]) == len(keep): sc.update(items=sc["items"][used:used + count], n0=used)
-            if not sc.get("bg"): sc["bg"] = bgs[n % len(bgs)]
-            elif sc["bg"] not in ns["images"](): sc["bg"] = bgs[n % len(bgs)]
+            if not sc.get("bg") or sc["bg"] not in ns["images"](): sc["bg"] = picker.next()
             if sc["k"] == "board" and NUM != "002":                      # alternate papers with points over a photograph
                 boards = sum(s["k"] in ("board", "points") for s in scenes)
                 if boards % 2 and not any(i.get("img") for i in sc["items"]): sc["k"] = "points"
@@ -135,7 +149,9 @@ def episode(c):
         for s in scenes: s["from"] += 1; s["to"] += 1
         scenes.insert(0, {"k": "hook", "id": "hook", "pub": h["pub"], "quote": h["quote"], "who": h["who"], "len": HOOK + LEAD, "bg": bgs[0], "from": 0, "to": 1})
         lines = [0.0] + lines; text = [""] + text
-    tail = 5.0 if c == N else 0.9
+    if c == N:                                                    # closing card with the page name, after a short pause
+        k = len(lines); lines.append(round(end + LEAD + 1.0, 2)); text.append(""); scenes.append({"k": "outro", "from": k, "to": k + 1})
+    tail = 1.0 + OUTRO if c == N else 0.9
     title = next((s["title"] for s, _ in story.CHAPTERS[c - 1] if is_part(s)), getattr(story, "TITLE", "The Golden State Killer"))
     return {"tag": title, "base": REL, "images": ims, "keys": story.KEYS, "text": text, "seed": c,
             "lines": lines, "scenes": scenes, "t_end": round(end + LEAD + tail, 2), "tail": tail}

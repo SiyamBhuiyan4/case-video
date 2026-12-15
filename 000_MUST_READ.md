@@ -111,3 +111,9 @@ The Facebook and YouTube SEO pack is always a plain `.txt` file (`SEO_YouTube_Fa
 - Cases 001 to 005: final videos done. 002 to 005 each have thumbnail.jpg and SEO_YouTube_Facebook.txt. Next case to make: 006 (Richard Ramirez).
 - This replaces the earlier 01:30 state note.
 - Join: build2.py join now runs bin/flatten (flatten.swift) so the final file has one continuous video and audio track. Case 001 was joined before this step existed.
+
+## Page name and variety (user, 2026-12-15)
+- The page is called **Midnight Signal**. Every video ends with the closing card (scene `outro`, built into `build3.py` / `engine6.js`).
+- Do not repeat the same background or the same card style again and again: scenes get different grades, moves, effects, board styles and transitions automatically (`assignVariety` in `engine6.js`). New scene types must follow this.
+- The user renders on a second PC and does not re-watch: `render_all.py` runs `verify.py` at the end of every case. A case is done only when it says `VERIFY OK`.
+- Mac join tools cannot join files from different encoders (frames got lost in 002). `bin/join` is now `concat` (decodes and re-encodes), `bin/flatten` just copies.
