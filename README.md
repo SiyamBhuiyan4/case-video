@@ -8,17 +8,20 @@ Cases 002 to 005 in the new visual style. Voice is already recorded in each `NNN
 (If Chrome is somewhere else: `export CHROME=/path/to/chrome`)
 
 ## Render (run from the `_studio` folder)
+Every case is rendered completely on this machine and joined into ONE final video, so only one file per case has to be sent back.
+
     cd _studio
-    python3 render_all.py --stills 004          # optional: quick look at stills for one case
-    python3 render_all.py --chapters=4,5 002    # case 002: ONLY chapters 4 and 5 (the other chapters are already rendered on the owner's Mac)
-    python3 render_all.py 003                   # case 003: every chapter, then joins them
+    python3 render_all.py --stills 004   # optional: quick look at stills for one case
+    python3 render_all.py 002            # all 6 chapters, then joins
+    python3 render_all.py 003
     python3 render_all.py 004
     python3 render_all.py 005
 
 - Outputs: `NNN_*/video/v3/chN.mp4` (one per chapter). A chapter that already has an mp4 is skipped, so it is safe to stop and run again.
-- Joined full video (cases 003 to 005) appears in the case folder, e.g. `003_USA_Dennis_Rader/BTK_Killer_full_documentary.mp4`.
-- Case 002 is **not** joined here: send `ch4.mp4` and `ch5.mp4` back to the owner, who joins them with chapters 1, 2, 3, 6.
-- A chapter takes about 20 to 50 minutes. Run cases one after another.
+- Joined full video appears in the case folder, e.g. `002_USA_Joseph_James_DeAngelo/Golden_State_Killer_full_documentary.mp4`, `003.../BTK_Killer_full_documentary.mp4`, `004.../Ted_Bundy_full_documentary.mp4`, `005.../Green_River_Killer_full_documentary.mp4`.
+- A chapter takes about 20 to 50 minutes. Run the cases one after another.
+- After a case is joined, check the final file with `ffprobe` (it must be about 20 minutes long and have audio). Tell the owner the path and size, and wait.
+- **Do not delete anything yourself.** The owner will delete the per-chapter files (`video/v3/chN.mp4`) once the final video has been downloaded and checked.
 
 ## Rules
 Never draw or generate faces. No gore. Never print or look for API keys. Do not push anything back to GitHub (the owner collects the mp4 files). Read `000_MUST_READ.md` for the style notes.
