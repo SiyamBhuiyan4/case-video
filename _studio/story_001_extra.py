@@ -1,0 +1,57 @@
+"""Two extra sections for case 001. 9 plays after chapter 6, 10 after chapter 7. Every claim comes from the case files."""
+from story_001 import S, source
+
+def card(label, title, sub): return S("chapter", n=label, title=title, sub=sub)
+HIST = "HISTORY  ·  The Zodiac Killer: A Timeline"
+
+EXTRA = {
+9: [
+ (card("THE SHADOW FILES", "Cases that may be his", "Never proven"), ["Before we turn to the hunt, look closer at the cases that may, or may not, be his."]),
+ (S("type", lines=["Oceanside, April 1962", "Raymond Davis, cab driver"], size=72, gap=170),
+  ["In April 1962, a man phoned police in Oceanside, near San Diego, and warned that he would do something they could never figure out.",
+   "The next night a cab driver, Raymond Davis, took a fare. He was found dead the following day."]),
+ (S("list", title="Why researchers link it", items=["A cab driver in a wealthy area", "Victim aged 29, like Paul Stine", "Taunting calls to police", "A threat against bus drivers"]),
+  ["In 2019, a local historian noticed the echoes.", "The victim was twenty-nine, the same age as Paul Stine.", "The killer had phoned police to boast.", "And he had threatened a bus driver next, so police put armed guards on buses."]),
+ (S("list", title="Santa Barbara County, June 1963", items=["Robert Domingos and Linda Edwards", "A beach on senior skip day", "Bound with pre-cut rope", "Shot as they tried to flee"]),
+  ["In June 1963, two high school students, Robert Domingos and Linda Edwards, went to a beach near Gaviota.",
+   "They never came home.",
+   "Detectives believed they were tied with rope that had been cut in advance, as at Lake Berryessa.",
+   "They seem to have broken free, and were shot as they ran. Years later, the county sheriff said the Zodiac was very probably responsible."]),
+ (S("photo", img="bates", stamps=["NOT CONFIRMED"], cap=["Riverside City College, October 1966"], credit="Press photograph, 1966, public domain"),
+  ["The most argued case is Cheri Jo Bates, an eighteen year old student in Riverside.", "She left the college library one night in 1966, and was found dead the next morning.", "A month later, typed letters arrived, claiming the murder and giving details the public did not know."]),
+ (source("his_bates", HIST), ["A state handwriting examiner concluded that the Zodiac wrote notes linked to the case. It has never been proven."]),
+ (S("list", title="Kathleen Johns, March 1970", items=["Driving at night with her baby", "A man said her wheel was loose", "Kept in his car for two hours", "Escaped into a ditch"]),
+  ["In March 1970, Kathleen Johns was driving at night, pregnant, with her baby daughter.",
+   "A man signalled that her wheel was loose, and offered a lift to a gas station.",
+   "He drove straight past it, and told her again and again that he would kill her.",
+   "When he stopped, she jumped out with her child and hid in a ditch. At a police station, she saw the wanted sketch from the cab murder, and said, that is him."]),
+ (S("photo", img="beach", cap=["East Beach, Santa Barbara, seen today"], credit="Photo: Damian Gadal, CC BY 2.0"),
+  ["A month before that, John Hood and Sandra Garcia were stabbed to death on this beach in Santa Barbara. Some researchers see his hand here too."]),
+ (S("type", lines=["Donna Lass, nurse", "Missing 1970", "Identified 2023"], size=68, red=2, gap=150),
+  ["Then there is Donna Lass, a nurse at a casino on Lake Tahoe, who vanished in September 1970.", "A postcard later sent to a reporter seemed to hint at her.", "A skull found in the mountains in 1986 was finally identified as hers in 2023."]),
+ (S("type", lines=["Possible is not proven."], size=92, red=0), ["None of these has been proven to be the work of the Zodiac."]),
+],
+10: [
+ (card("THE SUSPECT FILES", "Other names, other letters", "Theories, copies and hoaxes"), ["Allen was not the only theory, and some of the others are worth a closer look."]),
+ (S("list", title="Lawrence Kane", items=["Said to have bothered Darlene Ferrin", "A police officer found his photo a close likeness", "Kathleen Johns also picked his photo", "Never charged"]),
+  ["Darlene Ferrin's sister said a man named Lawrence Kane had bothered Darlene at work.",
+   "An officer who probably saw the Zodiac said Kane's photo was closer than any other.",
+   "Kathleen Johns picked his photo too.",
+   "But likeness is not evidence, and he was never charged."]),
+ (S("type", lines=["Richard Gaikowski", "A newspaper editor"], size=76, gap=170),
+  ["Another was Richard Gaikowski, an editor of a small San Francisco newspaper.", "A former coworker accused him, and a police dispatcher later said a recording of his voice sounded like the caller."]),
+ (S("type", lines=["2014", "A man says his father was the Zodiac"], size=64, gap=160),
+  ["In 2014, a man named Gary Stewart published a book, arguing that his own birth father, Earl Van Best, was the killer."]),
+ (S("type", lines=["Experts quickly dismissed", "most of its claims"], size=76, red=1, gap=170, credit="Source: HISTORY, Could Any of These Men Have Been the Zodiac Killer?"), ["It drew huge attention. But experts quickly dismissed most of its claims."]),
+ (S("list", title="Letters nobody could confirm", items=["1973: a coded threat sent to Albany, New York", "1974: more unsigned letters to the Chronicle", "1990: a Christmas card, found in 2007", "None proven to be his"]),
+  ["Letters kept arriving that no one could confirm.",
+   "One was sent across the country, to a newspaper in Albany, with a code naming a victim. No matching murder ever happened.",
+   "In 2007, a Christmas card turned up in the Chronicle's own files, and researchers wondered if he was still alive. A document examiner judged it was not genuine.",
+   "Not one of these has been proven to be his."]),
+ (S("list", title="He was copied", items=["Heriberto Seda, New York", "Shinichiro Azuma, Japan", "Both called themselves the Zodiac"]),
+  ["He also inspired others, in the worst way.", "A man in New York, and later a teenager in Japan, both committed crimes while calling themselves the Zodiac."]),
+ (S("list", title="From case file to cinema", items=["Dirty Harry, 1971", "The Exorcist III, 1990", "Seven, 1995", "The Batman, 2022"], bg="theatre"),
+  ["Fiction borrowed him again and again.", "The villain in Dirty Harry was modelled on him.", "So were killers in The Exorcist Three, and Seven,", "and even the Riddler, in The Batman."]),
+ (S("symbol", label="STILL NO NAME", size=110), ["For all the theories, books and films, the space where his name should be is still empty."]),
+],
+}

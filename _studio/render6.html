@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<body style="margin:0;background:#000"><canvas id="c" width="1920" height="1080"></canvas>
+<script src="engine6.js"></script>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search), fps = 30;
+  const ep = await (await fetch(q.get('ep'))).json();
+  const canvas = document.getElementById('c');
+  await Scene.init(canvas, ep);
+  await fetch('/sounds', { method: 'POST', body: JSON.stringify(Scene.sounds()) });
+  const only = q.get('only') ? q.get('only').split(',').map(Number) : null;
+  const total = only ? only.length : Math.ceil(ep.t_end * fps), pending = new Set();
+  for (let i = 0; i < total; i++) {
+    Scene.render(only ? only[i] : i / fps);
+    const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.9));
+    const p = fetch(`/frame/${i}`, { method: 'POST', body: blob }).then(() => pending.delete(p));
+    pending.add(p);
+    if (pending.size >= 4) await Promise.race(pending);
+  }
+  await Promise.all(pending);
+  await fetch('/done', { method: 'POST' });
+})().catch(e => fetch('/error', { method: 'POST', body: String(e.stack || e) }));
+</script>

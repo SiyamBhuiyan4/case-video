@@ -1,0 +1,20 @@
+{
+ "url": "https://edition.cnn.com/2005/LAW/08/18/btk.killings.wed/",
+ "phrase": "BTK murderer Dennis Rader took the body of one of his victims to church",
+ "scale": 2,
+ "rects": [
+  [
+   313,
+   540.0,
+   301.046875,
+   17
+  ],
+  [
+   138.640625,
+   557.0,
+   138.96875,
+   17
+  ]
+ ],
+ "title": "CNN.com - BTK took body to church, says investigator - Aug 18, 2005"
+}

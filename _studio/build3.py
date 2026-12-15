@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""build3.py <case> <stills|render|join|sample> [chapters]   the new visual style (engine6.js), reusing the recorded voice."""
+import json, sys, wave
+from pathlib import Path
+import numpy as np
+
+STUDIO3 = Path(__file__).resolve().parent
+NUM, STEP, REST = sys.argv[1], sys.argv[2], sys.argv[3:]
+code = (STUDIO3 / "build2.py").read_text()
+code = code[:code.index("def join():")].replace("{REL}full/ch{c}.ep.json", "{REL}v3/ch{c}.ep.json")
+sys.argv = ["build3", NUM, "none"]
+ns = {"__file__": str(STUDIO3 / "build2.py"), "__name__": "build3base"}
+exec(compile(code, "build2.py", "exec"), ns)
+from hooks3 import HOOKS, MAPS
+story, V, CASE, SR, LEAD, N, REL = (ns[k] for k in ("story", "V", "CASE", "SR", "LEAD", "N", "REL"))
+OLD = V / "full"; NEW = V / "v3"; NEW.mkdir(exist_ok=True)
+ns["FULL"] = NEW; story.PAGE = "render6.html"
+HOOK = 9.0                                                        # seconds of opening before the narration
+
+def chapter_lines(c):
+    return [l for _, ls in story.CHAPTERS[c - 1] for l in ls]
+
+def is_part(spec):
+    return spec["k"] == "chapter" and isinstance(spec.get("n"), int)
+
+def prepare(c):
+    """Cut the spoken 'Part N' lines out of the recorded voice and, for the first chapter, leave room for the opening."""
+    T = json.loads((OLD / f"ch{c}.times.json").read_text()); starts = T["starts"] + [T["end"]]
+    drop, i = set(), 0
+    for spec, ls in story.CHAPTERS[c - 1]:
+        if is_part(spec): drop.update(range(i, i + len(ls)))
+        i += len(ls)
+    with wave.open(str(OLD / f"ch{c}.wav")) as w:
+        assert w.getframerate() == SR and w.getnchannels() == 1
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16)
+    cut = lambda k: 0 if k == 0 else len(x) if k == len(starts) - 1 else int(max(0, starts[k] - 0.12) * SR)
+    lead = HOOK if c == 1 else 0.0
+    parts, new, t = [opening(lead)], [], lead
+    for k in range(len(starts) - 1):
+        if k in drop: continue
+        a, b = cut(k), cut(k + 1)
+        new.append(t + max(0.0, starts[k] - a / SR)); parts.append(x[a:b]); t += (b - a) / SR
+    y = np.concatenate(parts)
+    with wave.open(str(NEW / f"ch{c}.wav"), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(y.tobytes())
+    return new, len(y) / SR, drop
+
+def opening(sec):
+    """Sound under the opening line: low drone that swells, two heavy impacts, slow heartbeat."""
+    if not sec: return np.zeros(0, np.int16)
+    n = int(sec * SR); u = np.arange(n) / SR; rng = np.random.default_rng(7)
+    swell = 0.35 + 0.65 * (u / sec) ** 2
+    x = swell * (np.sin(2 * np.pi * 55 * u) + 0.7 * np.sin(2 * np.pi * 55.4 * u) + 0.35 * np.sin(2 * np.pi * 82.4 * u)) * 2600
+    def add(at, s):
+        i = int(at * SR); j = min(n, i + len(s))
+        if j > i: x[i:j] += s[:j - i]
+    v = np.arange(int(1.8 * SR)) / SR
+    boom = (np.sin(2 * np.pi * (70 * v - 12 * v * v)) * np.exp(-2.6 * v) + np.convolve(rng.standard_normal(len(v)), np.ones(12) / 12, "same") * np.exp(-9 * v) * 1.6) * 13000
+    for at in (0.05, sec * 0.56): add(at, boom)
+    h = np.arange(int(0.25 * SR)) / SR; beat = np.sin(2 * np.pi * 52 * h) * np.exp(-16 * h) * 7000
+    for at in np.arange(1.2, sec - 0.6, 1.1): add(at, beat); add(at + 0.26, beat * 0.7)
+    x *= np.minimum(1, (sec - u) / 0.35)
+    return np.clip(x, -20000, 20000).astype(np.int16)
+
+def backgrounds():
+    skip = ("map", "sketch", "composites", "pmap", "mad_", "attacks", "mug", "police", "maggiore", "parkcity")
+    res = ns["images"]()
+    return [k for k, p in res.items() if not any(s in k for s in skip) and "extra/" in p] or list(res)
+
+def convert(spec, ls):
+    k = spec["k"]
+    if k == "chapter": return {"k": "title", "title": spec["title"], "sub": spec.get("sub", ""), "bg": spec.get("bg")}
+    if k == "board": return {"k": "board", "title": spec.get("title"), "items": [{"label": i["label"], "img": i.get("img")} for i in spec["items"]]}
+    if k == "stage":
+        chips = spec.get("chips") or []
+        if chips: return {"k": "board", "title": spec.get("title"), "items": [{"label": x} for x in chips]}
+        return {"k": "big", "lines": [spec.get("title", "")], "bg": spec.get("bg")}
+    if k == "symbol": return {"k": "big", "lines": [spec["label"]], "sub": spec.get("sub"), "red": 0, "bg": spec.get("bg")}
+    if k == "night": return {"k": "scene", "date": spec.get("date"), "cap": spec.get("cap"), "shots": spec.get("shots"), "bg": spec.get("bg")}
+    if k == "dishes": return {"k": "big", "lines": spec.get("cap") or ["Dishes against the doors"], "red": -1, "size": 72}
+    if k == "map":
+        out = {a: spec[a] for a in ("pins", "focus", "date") if a in spec}
+        if spec.get("from_"): out["from_"] = spec["from_"]
+        if out.get("focus") == "socal": out["zoom"] = 7.9
+        return {"k": "map", **out}
+    out = {a: b for a, b in spec.items() if a not in ("paint", "icon", "sfx")}
+    return out
+
+def episode(c):
+    new, end, drop = prepare(c)
+    text, scenes, i, n = [], [], 0, 0
+    bgs = backgrounds(); maps = MAPS.get(NUM, [])
+    for spec, ls in story.CHAPTERS[c - 1]:
+        keep = [l for j, l in enumerate(ls) if i + j not in drop]; i += len(ls)
+        if not keep: continue
+        pieces, j = [], 0                                          # split the scene where a fly-in takes over some lines
+        while j < len(keep):
+            hit = next((m for m in maps if keep[j].startswith(m[0])), None)
+            if hit: pieces.append(({"k": "map", **hit[2]}, hit[1])); j += hit[1]
+            elif pieces and pieces[-1][0] is None: pieces[-1] = (None, pieces[-1][1] + 1); j += 1
+            else: pieces.append((None, 1)); j += 1
+        base, used = convert(spec, keep), 0
+        for sc, count in pieces:
+            count = min(count, len(keep) - used)
+            sc = dict(sc if sc else base)
+            if sc["k"] == "board" and len(pieces) > 1 and len(sc["items"]) == len(keep): sc.update(items=sc["items"][used:used + count], n0=used)
+            if not sc.get("bg"): sc["bg"] = bgs[n % len(bgs)]
+            elif sc["bg"] not in ns["images"](): sc["bg"] = bgs[n % len(bgs)]
+            if sc["k"] == "board" and NUM != "002":                      # alternate papers with points over a photograph
+                boards = sum(s["k"] in ("board", "points") for s in scenes)
+                if boards % 2 and not any(i.get("img") for i in sc["items"]): sc["k"] = "points"
+            sc.update({"from": n, "to": n + count}); scenes.append(sc); n += count; used += count
+        text += keep
+    assert n == len(new) == len(text), (c, n, len(new), len(text))
+    lines = [0.0] + [round(s + LEAD, 2) for s in new[1:]] if c != 1 else [round(s + LEAD, 2) for s in new]
+    ims = ns["images"]()
+    if c == 1:
+        h = HOOKS[NUM]; src = V / "sources"
+        meta = json.loads((src / f"{h['page']}.json").read_text()); meta["rects"] = h["rects"]
+        (src / "hook.json").write_text(json.dumps(meta)); (src / "hook.png").write_bytes((src / f"{h['page']}.png").read_bytes())
+        for s in scenes: s["from"] += 1; s["to"] += 1
+        scenes.insert(0, {"k": "hook", "id": "hook", "pub": h["pub"], "quote": h["quote"], "who": h["who"], "len": HOOK + LEAD, "bg": bgs[0], "from": 0, "to": 1})
+        lines = [0.0] + lines; text = [""] + text
+    tail = 5.0 if c == N else 0.9
+    title = next((s["title"] for s, _ in story.CHAPTERS[c - 1] if is_part(s)), getattr(story, "TITLE", "The Golden State Killer"))
+    return {"tag": title, "base": REL, "images": ims, "keys": story.KEYS, "text": text, "seed": c,
+            "lines": lines, "scenes": scenes, "t_end": round(end + LEAD + tail, 2), "tail": tail}
+
+ns["episode"] = episode
+
+def sample(seconds=125):
+    def short(c):
+        ep = episode(c)
+        cut = next(i for i, s in enumerate(ep["scenes"]) if ep["lines"][s["from"]] >= seconds)
+        first = ep["scenes"][cut]["from"]
+        ep.update(t_end=round(ep["lines"][first], 2), scenes=ep["scenes"][:cut], lines=ep["lines"][:first], text=ep["text"][:first])
+        return ep
+    ns["episode"] = short; ns["render"](1)
+    out = CASE / "SAMPLE_new_style.mp4"; (NEW / "ch1.mp4").replace(out); print("sample ->", out)
+
+def join():
+    import subprocess
+    out = CASE / story.OUT
+    parts = [str(NEW / f"ch{c}.mp4") for c in range(1, N + 1)]
+    tmp = NEW / "joined.mp4"
+    ns["join_files"](parts, tmp)
+    tmp.replace(out)
+    cred = V / "extra" / "credits.txt"
+    (CASE / "credits_for_description.txt").write_text("Photos from Wikimedia Commons:\n" + cred.read_text() +
+        getattr(story, "CREDIT_TAIL", "Case images: Wikimedia Commons (public domain).\n") + "Satellite imagery: U.S. Geological Survey.\n")
+
+if STEP == "sample": sample()
+elif STEP == "join": join()
+elif STEP == "peek":
+    times = [float(a) for a in REST[1:]]; c = int(REST[0]); d = ns["FULL"] / "peek"; d.mkdir(exist_ok=True)
+    for f in d.glob("*.jpg"): f.unlink()
+    ns["draw"](c, d, times)
+else:
+    for c in [int(a) for a in REST] or range(1, N + 1):
+        {"stills": ns["stills"], "render": ns["render"]}[STEP](c)

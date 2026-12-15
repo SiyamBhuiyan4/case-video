@@ -1,0 +1,304 @@
+# Sources, Evidence Provenance & Citations — Dennis Rader
+
+This document lists the verified public sources, archival permalinks, law-enforcement/court references, journalism citations, and image/media provenance for this case folder.
+
+## 1. Primary Archival & Encyclopedic Sources
+
+- **Wikipedia Case Article:** [Dennis Rader](https://en.wikipedia.org/wiki/Dennis_Rader)
+- **Immutable Revision Permalink:** [https://en.wikipedia.org/w/index.php?oldid=1390020167](https://en.wikipedia.org/w/index.php?oldid=1390020167)
+- **Wikidata Knowledge Graph Record:** [Q365456](https://www.wikidata.org/wiki/Q365456)
+- **Wikimedia Commons Media Archive:** [Search Commons for Dennis Rader](https://commons.wikimedia.org/w/index.php?search=Dennis%20Rader&title=Special:MediaSearch&type=image)
+- **FBI Vault Public Records Search:** [Search FBI Vault for Dennis Rader](https://vault.fbi.gov/search?SearchableText=Dennis%20Rader)
+
+## 2. Downloaded Visual Evidence & Media Provenance (8 files)
+
+| Local File | Description / Caption | Dimensions | License | Original Source Page |
+|---|---|---|---|---|
+| `media/01_BTKLetter2004.jpg` | BTKLetter2004 | 365×230 | Fair use | [File Page](https://en.wikipedia.org/wiki/File:BTKLetter2004.jpg) |
+| `media/02_BTK_Now_Call_the_Chief.png` | BTK Now Call the Chief | 370×269 | Fair use | [File Page](https://en.wikipedia.org/wiki/File:BTK_Now_Call_the_Chief.png) |
+| `media/03_BTK_victim_Vicki_Wegerle_s_license.jpg` | Vicki Wegerle, victim of serial killer BTK, photographed in her driver's license | 778×614 | Public domain | [File Page](https://commons.wikimedia.org/wiki/File:BTK_victim_Vicki_Wegerle%27s_license.jpg) |
+| `media/04_Dennis_Rader_1963.jpg` | Dennis Lynn Rader, the BTK Strangler responsible for ten murders in Kansas, in his 1963 senior year photo from Wichita Heights High School | 274×374 | Public domain | [File Page](https://commons.wikimedia.org/wiki/File:Dennis_Rader_1963.jpg) |
+| `media/05_Dennis_Rader_Airman_Portrait.jpg` | Dennis Lynn Rader in the U.S. Air Force | 302×417 | Public domain | [File Page](https://commons.wikimedia.org/wiki/File:Dennis_Rader_Airman_Portrait.jpg) |
+| `media/06_Dennis_Rader_interrogation.jpg` | Bob Morton (FBI) and Ken Landwehr (KBI) interrogate serial killer Dennis Rader in 2005 | 347×255 | Public domain | [File Page](https://commons.wikimedia.org/wiki/File:Dennis_Rader_interrogation.jpg) |
+| `media/07_Nancy_Fox_BTK_victim.png` | Undated photo of Nancy Jo Fox, Dennis Rader's seventh murder victim | 447×646 | Public domain | [File Page](https://commons.wikimedia.org/wiki/File:Nancy_Fox_BTK_victim.png) |
+| `media/08_Otero_family_-_BTK_victims.jpg` | The Otero family, victims of the BTK killer Dennis Rader | 359×392 | Public domain | [File Page](https://commons.wikimedia.org/wiki/File:Otero_family_-_BTK_victims.jpg) |
+
+## 3. Official Government, Law Enforcement & Legal References (3)
+
+- https://id.loc.gov/authorities/no2005075769
+- https://kdocrepository.doc.ks.gov/kasper/search/xml?kdocNumber=0083707
+- https://kdocrepository.doc.ks.gov/kasper/search/disclaimer
+
+## 4. News, Investigative Journalism & Archival References (271)
+
+- http://media.kansas.com/pdfs/btk/022905btkrader_timeline.pdf
+- http://investigation.discovery.com/criminals/serial-killers/dennis-rader.html
+- http://www.kansas.com/2005/07/27/19142/raders-divorce-granted.html
+- http://www.people.com/people/archive/article/0,,20147134,00.html
+- http://www.christ-lutheran.org/people/
+- http://www.wichitagov.org/NR/rdonlyres/909034E1-C202-4844-91E2-8231E12AFEFE/0/OhDeathtoNancy.pdf
+- http://www.scotsman.com/news/world/btk-strangler-resurfaces-after-25-years-1-519136
+- http://www.johnsandford.org/articles050303.html
+- http://www.trutv.com/library/crime/serial_killers/unsolved/btk/index_1.html
+- http://www.kansas.com/2005/07/16/19136/police-tell-details-of-btk-hunt.html
+- http://www2.ljworld.com/news/2005/jul/10/police_detail_capture_btk/
+- http://www2.ljworld.com/news/2005/feb/27/wichita_police_btk/
+- http://www.cnn.com/2005/US/02/26/btk.investigation/
+- http://www.nbcnews.com/id/8916264/page/6/
+- http://www.kansas.com/mld/kansas/news/special_packages/btk/11037860.htm
+- http://www.kansas.com/news/special-reports/btk/article1003747.html
+- http://www.kansascity.com/news/state/kansas/article2254570.html
+- https://viaf.org/viaf/21879103
+- http://www.kansas.com/news/special-reports/btk/article10809929.html
+- https://web.archive.org/web/20080615015844/http://www.trutv.com/library/crime/serial_killers/unsolved/btk/index_1.html
+- https://web.archive.org/web/20121231133739/http://investigation.discovery.com/criminals/serial-killers/dennis-rader.html
+- https://web.archive.org/web/20050305052051/http://www.kansas.com/mld/kansas/news/special_packages/btk/11037860.htm
+- https://web.archive.org/web/20080529005912/http://www.trutv.com/library/crime/serial_killers/unsolved/btk/13.html
+- https://web.archive.org/web/20060603033530/http://www.wichitagov.org/NR/rdonlyres/909034E1-C202-4844-91E2-8231E12AFEFE/0/OhDeathtoNancy.pdf
+- https://web.archive.org/web/20110302140523/http://documentarystorm.com/crime/b-t-k-the-worlds-most-elusive-serial-killer/
+- https://web.archive.org/web/20050404013301/http://sedgwickcounty.org/da/Dennis_Rader/index.html
+- https://web.archive.org/web/20140714162454/http://www.kansas.com/btk/archive/
+- https://web.archive.org/web/20070930043302/http://www.dc.state.ks.us/kasper/offenders?lastname=rader&firstname=dennis&middlename=lynn
+- https://books.google.com/books?id=VVV9KLQMEDEC
+- https://books.google.com/books?id=1ObDVYYMCJIC&pg=PA157
+- https://books.google.com/books?id=BbsJAAAAQBAJ&pg=PA353
+- https://books.google.com/books?id=EBkEGAOlCDsC&pg=PR17
+- https://books.google.com/books?id=Ob0KAAAAQBAJ&pg=PA254
+- https://books.google.com/books?id=2TKyxh-VUqwC
+- https://books.google.com/books?id=BOtccTWu3FYC&pg=PA115
+- https://books.google.com/books?id=EXJHAgAAQBAJ&pg=PA417
+- https://books.google.com/books?id=BihlxYtVEOkC&pg=PA133
+- https://web.archive.org/web/20050206044729/http://www.christ-lutheran.org/people/
+- https://www.usatoday.com/news/nation/2006-05-31-DNA-BTK_x.htm
+- https://www.washingtonpost.com/wp-dyn/content/article/2008/04/20/AR2008042002388.html
+- http://www.kansas.com/news/special-reports/btk/article179181456.html
+- http://www.vanityfair.com/hollywood/2017/10/mindhunter-who-is-adt-killer-kansas-dennis-rader-season-2-wichita-park-city
+- https://web.archive.org/web/20050422012107/http://www.kake.com/searchresults?searchKeywords=BtK&section=/
+- https://www.kansas.com/news/special-reports/btk/article1115176.html
+- https://web.archive.org/web/20140714221845/http://www.highbeam.com/doc/1P1-105855357.html
+- https://web.archive.org/web/20140728001507/http://books.google.com/books?id=BbsJAAAAQBAJ&pg=PA353
+- https://web.archive.org/web/20140727084825/http://books.google.com/books?id=EBkEGAOlCDsC&pg=PR17
+- https://web.archive.org/web/20140720155542/http://books.google.com/books?id=Ob0KAAAAQBAJ&pg=PA254
+- https://web.archive.org/web/20140103182155/http://media.kansas.com/pdfs/btk/022905btkrader_timeline.pdf
+- https://web.archive.org/web/20140714153055/http://www.kansas.com/2005/07/27/19142/raders-divorce-granted.html
+- https://web.archive.org/web/20140729003334/http://books.google.com/books?id=VVV9KLQMEDEC
+- https://web.archive.org/web/20140729165519/http://books.google.com/books?id=1ObDVYYMCJIC&pg=PA157
+- https://web.archive.org/web/20140715002949/http://www.people.com/people/archive/article/0,,20147134,00.html
+- https://web.archive.org/web/20140714200629/http://www.nbcnews.com/id/8721125/ns/us_news-crime_and_courts/
+- https://web.archive.org/web/20180707195931/http://www.cnn.com/2005/LAW/06/27/rader.transcript/
+- https://web.archive.org/web/20140724151539/http://books.google.com/books?id=2TKyxh-VUqwC
+- https://web.archive.org/web/20140714151807/http://www.scotsman.com/news/world/btk-strangler-resurfaces-after-25-years-1-519136
+- https://web.archive.org/web/20120528073227/http://www.theage.com.au/news/World/BTK-serial-killer-caught/2005/02/27/1109439444107.html
+- https://web.archive.org/web/20090616105137/http://www.usatoday.com/news/nation/2006-05-31-DNA-BTK_x.htm
+- https://web.archive.org/web/20140724185808/http://books.google.com/books?id=BOtccTWu3FYC&pg=PA115
+- https://web.archive.org/web/20141229201313/http://www.kansas.com/news/special-reports/btk/article1003747.html
+- https://web.archive.org/web/20140718025951/http://books.google.com/books?id=EXJHAgAAQBAJ&pg=PA417
+- https://web.archive.org/web/20140715092621/http://www.foxnews.com/story/2005/02/27/cops-make-arrest-in-btk-probe/
+- https://web.archive.org/web/20080509092637/http://www.johnsandford.org/articles050303.html
+- https://web.archive.org/web/20121112034643/http://www.kansas.com/2005/07/16/19136/police-tell-details-of-btk-hunt.html
+- https://web.archive.org/web/20131229125025/http://www2.ljworld.com/news/2005/jul/10/police_detail_capture_btk/
+- https://web.archive.org/web/20141204143344/http://www.washingtonpost.com/wp-dyn/content/article/2008/04/20/AR2008042002388.html
+- https://web.archive.org/web/20140724011702/http://books.google.com/books?id=BihlxYtVEOkC&pg=PA133
+- https://web.archive.org/web/20151026145742/http://www.nbcnews.com/id/8916264/page/6
+- https://web.archive.org/web/20150924045633/http://www.cnn.com/2005/US/02/26/btk.investigation/
+- https://web.archive.org/web/20080522145640/http://www2.ljworld.com/news/2005/feb/27/wichita_police_btk/
+- https://web.archive.org/web/20150317065442/http://www.kansascity.com/news/state/kansas/article2254570.html
+- https://web.archive.org/web/20171027024616/http://www.kansas.com/news/special-reports/btk/article179181456.html
+- https://web.archive.org/web/20171019025914/https://www.vanityfair.com/hollywood/2017/10/mindhunter-who-is-adt-killer-kansas-dennis-rader-season-2-wichita-park-city
+- https://www.news.com.au/world/north-america/kansas-btk-serial-killer-dennis-rader-said-a-demon-within-me-made-him-murder/news-story/9ff3d7a3d55fa5044812f050b2332a28
+- https://kansas.com/news/special-reports/btk/article1003859.html
+- https://www.businessinsider.my/criminal-minds-episodes-real-life-crimes-2019-2/
+- https://archive.org/details/nightmareinwichi0000beat
+- https://archive.org/details/RobertBeattieNightmareInWichitaTheHuntForTheBTKStrangler
+- https://archive.org/details/RobertBeattieNightmareInWichitaTheHuntForTheBTKStrangler/page/n58
+- https://archive.org/details/extreme_fox_2012_00_1652
+- https://archive.org/details/extreme_fox_2012_00_1652/page/11
+- https://web.archive.org/web/20140715000554/https://abcnews.go.com/GMA/LegalCenter/story?id=535740
+- https://isni.org/isni/0000000048406457
+- https://www.nytimes.com/2005/08/18/world/americas/btk-serial-killers-victim-families-to-address-court.html
+- https://www.oxygen.com/snapped/crime-time/creepy-bondage-selfies-btk-killer-dennis-rader
+- https://web.archive.org/web/20140219045210/https://www.kansas.com/2005/08/18/19161/litany-of-horror.html
+- http://www.kansas.com/2005/08/18/19161/litany-of-horror.html
+- https://web.archive.org/web/20191208082151/https://www.businessinsider.my/criminal-minds-episodes-real-life-crimes-2019-2/
+- https://www.esquire.com/entertainment/a22812299/where-is-btk-killer-dennis-rader-today/
+- https://www.abajournal.com/magazine/article/how_the_cops_caught_btk
+- https://screenrant.com/clovehitch-killer-btk-murders-true-story-similarities/
+- https://parade.com/1085380/jessicasager/best-law-order-svu-episodes/
+- https://www.washingtonpost.com/archive/politics/2005/03/06/portrait-of-suspect-in-btk-cases-emerging/58d34b28-17d1-41ce-966d-1b9b210bd4e6/
+- https://cantic.bnc.cat/registre/981058614784506706
+- http://www.unsungmelody.com/concert-reviews/the-raven-that-refused-to-sing-steven-wilson-at-park-west-theater-in-chicago/
+- https://www.psychologytoday.com/us/blog/wicked-deeds/202202/evolution-serial-killer-dennis-rader-btk
+- https://www.kansas.com/news/special-reports/btk/article1003754.html
+- https://www.amazon.com/dp/B0030CHFQC
+- https://oddstops.com/location.php?id=271
+- https://www.darkdocumentaries.com/serial-killer-documentaries/the-btk-killer-speaks
+- https://professorramos.blog/2018/08/09/did-society-help-the-btk-killer/
+- https://www.kansas.com/news/special-reports/btk/article1003760.html
+- https://apnews.com/article/btk-serial-killer-investigation-161ee1a8d405a0a2d6ae87db85d643af
+- https://www.yahoo.com/entertainment/btk-shares-bone-chilling-nancy-170000723.html
+- https://charleyproject.org/case/cynthia-dawn-kinney
+- https://oklahomacoldcases.org/cynthia-d-kinney/
+- https://edition.cnn.com/2023/08/22/us/btk-serial-killer-dennis-rader-kansas-property-search/index.html
+- https://tulsaworld.com/news/local/crime-courts/sheriff-details-investigation-into-btk-killer-as-suspect-in-oklahoma-girls-disappearance/article_8f6331d6-4ce6-11ee-8c2c-9b79c2f40897.html
+- https://www.songfacts.com/lyrics/exodus/btk
+- https://www.kansas.com/news/special-reports/btk/article1003742.html
+- https://web.archive.org/web/20180701083431/https://www.kansas.com/news/special-reports/btk/article1115176.html
+- https://web.archive.org/web/20050211120623/http://www.kake.com/home/headlines/1251737.html
+- https://www.nbcnews.com/id/wbna7736592
+- https://www.scientificamerican.com/article/the-subtle-power-of-hidden-messages/
+- https://id.oclc.org/worldcat/entity/E39PBJcC36Qr8gktt6ww6YtHYP
+- https://web.archive.org/web/20080416080223/http://news.findlaw.com/cnn/docs/btk/karader30105inf.html
+- https://web.archive.org/web/20080409111913/http://www.sptimes.ru/index.php?action_id=2&story_id=2857
+- https://web.archive.org/web/20080527212129/http://www.usatoday.com/news/nation/2005-02-27-wichita-killings_x.htm
+- https://web.archive.org/web/20090108181137/http://deseretnews.com/article/1,5143,600116654,00.html
+- https://web.archive.org/web/20081010053741/http://www.cnn.com/2005/LAW/03/02/btk.investigation/index.html
+- https://web.archive.org/web/20180321130940/http://www.kansas.com/news/special-reports/btk/article1003691.html
+- https://web.archive.org/web/20080906234320/http://www.cbsnews.com/stories/2005/06/28/national/main704663.shtml
+- https://web.archive.org/web/20150121044855/http://www.abajournal.com/magazine/article/how_the_cops_caught_btk/
+- https://web.archive.org/web/20150210013457/http://www.abc.net.au/worldtoday/content/2005/s1402337.htm
+- https://web.archive.org/web/20070809084420/http://www.whotv.com/Global/story.asp?s=8945
+- https://web.archive.org/web/20141024104531/http://www.washingtonpost.com/wp-dyn/content/article/2005/08/18/AR2005081800201.html
+- https://web.archive.org/web/20071125191551/http://www.dc.state.ks.us/kasper/offenders?lastname=rader&firstname=dennis&middlename=lynn
+- https://web.archive.org/web/20150211065249/http://www.wibw.com/home/headlines/7446541.html
+- http://www.kansas.com/news/special-reports/btk/article1003691.html
+- https://www.washingtonpost.com/wp-dyn/content/article/2005/08/18/AR2005081800201.html
+- http://www.cnn.com/2005/LAW/03/02/btk.investigation/index.html
+- https://www.usatoday.com/news/nation/2005-02-27-wichita-killings_x.htm
+- http://news.findlaw.com/cnn/docs/btk/karader30105inf.html
+- http://www.sptimes.ru/index.php?action_id=2&story_id=2857
+- http://deseretnews.com/article/1,5143,600116654,00.html
+- https://www.youtube.com/watch?v=BvWOje46Xp8
+- https://www.youtube.com/watch?v=Zy_DC-OzriE
+- https://serialkillersinfo.com/documents/btk-confession-court-transcript/
+- http://www.abajournal.com/magazine/article/how_the_cops_caught_btk/
+- http://www.abc.net.au/worldtoday/content/2005/s1402337.htm
+- http://www.whotv.com/global/story.asp?s=8945
+- http://www.dc.state.ks.us/kasper/offenders?lastname=rader&firstname=dennis&middlename=lynn
+- http://www.wibw.com/home/headlines/7446541.html
+- http://www.kake.com/home/headlines/1251737.html
+- https://www.nbcnews.com/id/wbna8721125
+- https://search.worldcat.org/issn/0362-4331
+- https://slate.com/life/2024/08/crime-murder-mystery-petito-btk-jonbenet-interview.html
+- https://www.cbsnews.com/news/anger-relief-over-btk-confessions/
+- https://www.cbsnews.com/news/btk-killer-gets-extra-jail-perks/
+- https://www.foxnews.com/story/cops-make-arrest-in-btk-probe/
+- https://www.nli.org.il/en/authorities/987011001254705171
+- https://books.google.com/books?id=W1NxDwAAQBAJ
+- https://books.google.com/books?id=WM2QDAAAQBAJ
+- https://www.rollingstone.com/culture/culture-news/btk-serial-killer-what-we-learned-from-confessional-new-book-111057/
+- https://www.imdb.com/title/tt18080230/
+- https://www.oxygen.com/crime-news/btk-dennis-raders-daughter-says-hes-rotting-in-prison
+- https://serialkillersinfo.com/documents/btk-case-file/
+- https://www.cnn.com/2005/LAW/03/02/btk.investigation/
+- https://edition.cnn.com/2005/LAW/08/18/btk.killings.wed/
+- https://aleph.nkp.cz/F/?func=find-c&local_base=aut&ccl_term=ica=xx0331860&CON_LNG=ENG
+- https://transcripts.cnn.com/show/acd/date/2006-04-12/segment/02
+- https://www.nbcnews.com/id/wbna8916264
+- https://www.cbsnews.com/news/families-confront-btk-in-court/
+- https://www.thetimes.com/best-law-firms/profile-legal/article/church-leader-confesses-i-am-btk-serial-killer-vl3ggs25s2p?region=global
+- https://id.worldcat.org/fast/1620234
+- https://www.nbcnews.com/id/wbna12454089
+- https://www.the-independent.com/news/world/americas/crime/btk-killer-daughter-abuse-journal-entries-b2555395.html
+- https://www.newspapers.com/article/the-wichita-eagle-a-new-look-at-the-btk/176340386/
+- https://www.newspapers.com/article/the-salina-journal-search-goes-on-for-wi/176340859/
+- https://www.newspapers.com/article/the-wichita-eagle-paula-dietz-dennis-ra/176342553/
+- https://www.newspapers.com/article/the-wichita-eagle-dc-police-hold-suspe/176345343/
+- https://www.newspapers.com/article/the-wichita-beacon-police-chiefs-skepti/176345577/
+- https://www.newspapers.com/article/the-wichita-beacon/176346568/
+- https://www.newspapers.com/article/the-salina-journal-otero-killer-writes-l/176345973/
+- https://www.newspapers.com/article/the-wichita-eagle-btk-timeline/176346223/
+- https://www.newspapers.com/article/albany-democrat-herald-police-release-cl/176349568/
+- https://www.newspapers.com/article/the-wichita-eagle/176351088/
+- https://www.imdb.com/title/tt1692535/episodes/?year=2013
+- https://www.newspapers.com/article/the-wichita-eagle-a-double-life/176353342/
+- https://www.newspapers.com/article/the-wichita-eagle-20-years-after-first-i/176354806/
+- https://www.newspapers.com/article/the-wichita-eagle-speaker-serial-killer/176354136/
+- https://www.newspapers.com/article/the-daily-dispatch-neighbors-describe-su/176352880/
+- https://www.newspapers.com/article/the-ithaca-journal-neighbors-descriptio/176364046/
+- https://www.newspapers.com/article/the-wichita-eagle-air-force-recruits-28/176365910/
+- https://www.newspapers.com/article/the-mobile-register-military-records-pla/176364498/
+- https://www.wistv.com/story/6191143/former-btk-home-demolished/
+- https://www.newspapers.com/article/the-iola-register-request-for-dna-raisin/176376877/
+- https://www.kansas.com/news/special-reports/btk/article1003767.html
+- https://www.newspapers.com/article/the-wichita-eagle-who-is-btk/176378576/
+- https://www.newspapers.com/article/goldsboro-news-argus-btk-suspect-earned/176451202/
+- https://www.newspapers.com/article/the-wichita-eagle-raders-tour-of-duty-p/176599997/
+- https://www.newspapers.com/article/star-tribune-for-btk-serial-suspect-a-l/176612080/
+- https://www.newspapers.com/article/the-wichita-eagle-a-killer-confesses/176726201/
+- https://www.newspapers.com/article/the-wichita-eagle-the-victims-of-btk/176727173/
+- https://www.newspapers.com/article/the-wichita-eagle/176741458/
+- https://www.newspapers.com/article/portland-press-herald-friend-neighbor/176749015/
+- https://www.newspapers.com/article/the-tampa-tribune-serial-killer-suspect/176749680/
+- https://www.newspapers.com/article/the-kansas-city-star-college-connection/176752140/
+- https://www.newspapers.com/article/the-wichita-eagle-william-e-bill-rade/176761310/
+- https://www.newspapers.com/article/the-wichita-eagle-dorothea-mae-rader-obi/176761402/
+- https://lux.collections.yale.edu/view/person/94410cfe-986a-460e-a346-b4d5759573ca
+- https://www.newspapers.com/article/the-wichita-eagle-readers-still-want-ans/176814538/
+- https://www.newspapers.com/article/the-wichita-eagle-who-is-this-man-p7/176933024/
+- https://www.newspapers.com/article/the-bay-city-times-police-serial-killer/177092968/
+- https://www.newspapers.com/article/the-wichita-eagle-longshot-odds-dog-poli/177094364/
+- https://www.newspapers.com/article/the-sunday-oregonian-fear-grips-wichita/177094732/
+- https://www.newspapers.com/article/the-ann-arbor-news-family-man-and-serial/174236883/
+- https://www.newspapers.com/article/the-wichita-eagle-rader-gets-ten-life-te/177114731/
+- https://www.newspapers.com/article/the-forum-wichita-serial-killer-resurfac/177119250/
+- https://www.newspapers.com/article/the-wichita-beacon-talk-of-the-town/177042538/
+- https://www.newspapers.com/article/the-wichita-eagle-brother-told-police/177148955/
+- https://www.newspapers.com/article/the-wichita-eagle-wichita-state-universi/177181977/
+- https://www.newspapers.com/article/the-mercury-after-25-years-wichitas-ki/180996640/
+- https://www.newspapers.com/article/the-kansas-city-star-he-just-wanted-his/180998092/
+- https://www.newspapers.com/article/the-wichita-eagle-police-had-indication/180998571/
+- https://www.gadsdentimes.com/story/news/2005/03/18/btk-suspect-served-in-alabama/32299704007/
+- http://www.trutv.com/library/crime/serial_killers/unsolved/btk/13.html
+- https://www.newspapers.com/article/the-wichita-eagle-2-homicides-still-puzz/188638357/
+- https://www.newspapers.com/article/the-wichita-eagle-homicides-still-puzzle/188638509/
+- https://www.newspapers.com/article/the-wichita-eagle-two-timelines/188638106/
+- https://www.newspapers.com/article/jacksonville-journal-wichita-haunted-by/188638937/
+- https://www.newspapers.com/article/the-springfield-news-leader-btk-killers/188723526/
+- https://www.newspapers.com/article/the-salina-journal-2-murders-probed-at-w/188724130/
+- https://www.newspapers.com/article/the-wichita-eagle-btk-survivor-thats/188725392/
+- https://www.newspapers.com/article/the-wichita-eagle-victims/188725555/
+- https://www.newspapers.com/article/the-wichita-eagle-killer-left-many-clues/188726793/
+- https://www.newspapers.com/article/the-wichita-eagle-police-scooping-up-clu/188726877/
+- https://www.newspapers.com/article/the-wichita-eagle-missing-womans-car-is/188727114/
+- https://www.newspapers.com/article/the-wichita-eagle-friends-fear-the-worst/188727476/
+- https://www.newspapers.com/article/the-wichita-eagle-victims-son-learned-o/188731377/
+- https://www.newspapers.com/article/the-wichita-eagle-hedge/188731469/
+- https://www.newspapers.com/article/the-wichita-eagle-wichita-woman-found-st/188778158/
+- https://www.newspapers.com/article/the-wichita-eagle-slain-woman-was-pleasa/188778351/
+- https://www.newspapers.com/article/the-wichita-eagle-dorothea-and-william-r/176669465/
+- https://www.kansas.com/news/special-reports/btk/article1003779.html
+- https://www2.ljworld.com/news/2005/aug/18/graphic_details_emerge_btk_hearing/
+- https://www.newspapers.com/article/the-wichita-eagle-btk-probe-continues-h/189375148/
+- https://www.cbsnews.com/news/witnesses-detail-btk-brutality/
+- https://www.newspapers.com/article/the-wichita-eagle-the-puzzle-of-dennis-r/189631060/
+- https://www.newspapers.com/article/the-wichita-eagle-the-puzzle-of-dennis-r/189631132/
+- https://www.newspapers.com/article/the-wichita-eagle-the-puzzle-of-dennis-r/189631234/
+- https://www.kansas.com/news/special-reports/btk/article225087595.html
+- https://www.cbsnews.com/news/btk-out-of-the-shadows/
+- https://www.independent.co.uk/news/world/americas/crime/bryan-kohberger-btk-killer-dennis-rader-idaho-murders-b2274519.html
+- https://www.newstalkkzrg.com/2024/03/21/southwest-missouri-cold-case-solved-suspect-deceased/
+- https://www.newspapers.com/article/the-wichita-eagle-nancy-foxs-father-sue/191758127/
+- https://www.tampabay.com/archive/2005/06/28/killer-coldly-calmly-describes-murders/
+- https://www.oklahoman.com/story/news/2004/05/23/survivor-recalls-serial-killers-attack/61988446007/
+- https://variety.com/2025/tv/news/unknown-number-skye-borgman-kendra-licari-netflix-docs-1236543602/
+- https://edition.cnn.com/2005/LAW/06/27/rader.transcript/
+- https://edition.cnn.com/2005/LAW/03/02/btk.investigation/
+- https://time.com/archive/6671543/was-the-killer-next-door/
+- https://www.insideedition.com/look-case-btk-killer-50397
+- https://www.newspapers.com/article/the-kansas-city-star-the-man-who-survive/196236958/
+- https://www.newspapers.com/article/the-kansas-city-star-btk-victims-broth/196237056/
+- https://www.newspapers.com/article/the-hamilton-spectator-chilling-echo/196297969/
+- https://www.kansas.com/news/special-reports/btk/article1003603.html
+- https://www.newspapers.com/article/the-parsons-sun-man-believes-mother-vict/196392293/
+- https://www.cbsnews.com/news/book-em-the-anatomy-of-evil/
+- https://web.archive.org/web/20230829151217/https://www.yahoo.com/entertainment/btk-shares-bone-chilling-nancy-170000723.html
+- https://www.newspapers.com/article/lexington-herald-leader-police-followed/176339241/
+- https://www.investigationdiscovery.com/show/btk-chasing-a-serial-killer-investigation-discovery
+- https://www.seattletimes.com/nation-world/nation/her-father-is-the-btk-killer-shes-helping-to-close-more-cases/
+- https://www.nbclosangeles.com/news/national-international/evidence-insufficient-to-charge-btk-killer-in-oklahoma-cold-case-prosecutor-says/3222433/
+- https://www.abc.net.au/news/2024-05-19/btk-dennis-rader-word-puzzle-may-solve-cynthia-dawn-kinney-case/103856702
+- https://www.nine.com.au/world-news/btk-killer-dennis-rader-how-the-serial-killer-was-caught-kansas-crime-news-20190828-p5x9rp.html
+- https://www.theage.com.au/world/btk-serial-killer-caught-20050228-gdzom1.html
+- https://abcnews.com/US/btk-serial-killers-daughter-family-embracing-start-memoir/story?id=64514619
+- https://abcnews.com/GMA/LegalCenter/story?id=535740
+- https://abcnews.com/US/btk-serial-killers-daughter-living-normal-life-upended/story?id=60428529
