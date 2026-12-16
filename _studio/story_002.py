@@ -17,6 +17,7 @@ IMAGES = {
                                    "irvine", "court", "canberra", "corcoran", "nightstreet", "lab"]},
 }
 OUT = "Golden_State_Killer_full_documentary.mp4"
+TITLE = "The Golden State Killer"
 MAPS = {"ca": "extra/map_ca"}
 # used when a location photo could not be downloaded
 FALLBACK = {"exeter": "visalia", "auburn": "sacramento", "goleta": "danapoint", "ventura": "danapoint", "irvine": "danapoint",

@@ -49,7 +49,7 @@ def prepare(c):
         x = np.frombuffer(w.readframes(w.getnframes()), np.int16)
     cut = lambda k: 0 if k == 0 else len(x) if k == len(starts) - 1 else int(max(0, starts[k] - 0.12) * SR)
     lead = HOOK if c == 1 else 0.0
-    parts, new, t = [opening(lead, with_voice=bool(lead) and HOOK_NARR.exists())], [], lead
+    parts, new, t = [np.zeros(int(MONTAGE * SR), np.int16) if c == 1 else np.zeros(0, np.int16), opening(lead, with_voice=bool(lead) and HOOK_NARR.exists())], [], lead + (MONTAGE if c == 1 else 0.0)
     for k in range(len(starts) - 1):
         if k in drop: continue
         a, b = cut(k), cut(k + 1)
@@ -84,7 +84,19 @@ def opening(sec, with_voice=False):
         x *= 0.4; x[i:i + len(v)] += v[:max(0, n - i)]
     return np.clip(x, -30000, 30000).astype(np.int16)
 
+SEG = 0.5                                                         # seconds per picture in the teaser montage before the opening
+def montage_keys():
+    """The pictures of the teaser: story.MONTAGE if the story names them, else up to 9 photos of the case (no maps), 2.5D ones first."""
+    ims = ns["images"](); want = getattr(story, "MONTAGE", None)
+    if want: return [k for k in want if k in ims]
+    keys = [k for k, p in ims.items() if not any(x in k for x in ("map", "pmap", "attacks"))]
+    pos = {k: i for i, k in enumerate(keys)}
+    keys.sort(key=lambda k: (not (V / "depth" / f"{k}.png").exists(), pos[k] % 3, pos[k]))
+    return keys[:9]
+MONTAGE = round(len(montage_keys()) * SEG + 1.7, 2)               # cuts, then the case name on black
+
 GENS = ["gen:fog", "gen:rainglass", "gen:radar", "gen:blueprint", "gen:snow", "gen:city", "gen:highway"]   # backgrounds drawn in code (engine6.js), mixed in between the photographs
+NEXT = 3.6                                                                                            # seconds of the "up next" card at the end of every other chapter
 OUTRO = 9.0                                                                                           # seconds of the closing "Midnight Signal" card after the last chapter
 
 class BgPicker:
@@ -116,7 +128,8 @@ def convert_001(spec, ls):
     if k == "envelope": return {"k": "big", "lines": [spec.get("date", "")], "sub": spec.get("stamp"), "red": -1, "size": 70}
     if k == "map":
         pins = spec.get("pins") or []; cap = [f"{p[1]}: {p[2]}" if len(p) > 2 and p[2] else p[1] for p in pins][-2:]
-        return {"k": "scene", "date": spec.get("date") or (pins[-1][2] if pins and len(pins[-1]) > 2 else None), "cap": cap, "shots": None, "bg": bg}
+        place = {"vallejo": "vallejo", "bluerock": "vallejo", "herman": "benicia", "berryessa": "berryessa", "napa": "berryessa", "presidio": "gen:city", "diablo": "gen:fog"}
+        return {"k": "scene", "date": spec.get("date") or (pins[-1][2] if pins and len(pins[-1]) > 2 else None), "cap": cap, "shots": None, "bg": bg or place.get(spec.get("focus"))}
     if k == "cars":
         return {"k": "big", "lines": [spec.get("a", ""), "and", spec.get("b", "")], "sub": spec.get("clock"), "red": 2, "size": 84}
     if k == "cab":
@@ -170,7 +183,7 @@ def episode(c):
             count = min(count, len(keep) - used)
             sc = dict(sc if sc else base)
             if sc["k"] == "board" and len(pieces) > 1 and len(sc["items"]) == len(keep): sc.update(items=sc["items"][used:used + count], n0=used)
-            if not sc.get("bg") or sc["bg"] not in ns["images"](): sc["bg"] = picker.next()
+            if not sc.get("bg") or (sc["bg"] not in ns["images"]() and not str(sc["bg"]).startswith("gen:")): sc["bg"] = picker.next()
             if sc["k"] == "board" and NUM != "002":                      # alternate papers with points over a photograph
                 boards = sum(s["k"] in ("board", "points") for s in scenes)
                 if boards % 2 and not any(i.get("img") for i in sc["items"]): sc["k"] = "points"
@@ -185,12 +198,23 @@ def episode(c):
         (src / "hook.json").write_text(json.dumps(meta)); (src / "hook.png").write_bytes((src / f"{h['page']}.png").read_bytes())
         for s in scenes: s["from"] += 1; s["to"] += 1
         scenes.insert(0, {"k": "hook", "id": "hook", "pub": h["pub"], "quote": h["quote"], "who": h["who"], "len": HOOK + LEAD, "bg": bgs[0], "from": 0, "to": 1})
+        lines = [round(MONTAGE, 2)] + lines; text = [""] + text
+    if c == 1:                                                    # teaser montage before everything
+        for s in scenes: s["from"] += 1; s["to"] += 1
+        scenes.insert(0, {"k": "montage", "imgs": montage_keys(), "seg": SEG, "title": getattr(story, "TITLE", "Case file"), "sub": "A MIDNIGHT SIGNAL CASE FILE", "from": 0, "to": 1})
         lines = [0.0] + lines; text = [""] + text
     if c == LAST:                                                 # closing card with the page name, after a short pause
         k = len(lines); lines.append(round(end + LEAD + 1.0, 2)); text.append(""); scenes.append({"k": "outro", "from": k, "to": k + 1})
-    tail = 1.0 + OUTRO if c == LAST else 0.9
+        tail = 1.0 + OUTRO
+    else:                                                         # cliffhanger card: what the next chapter is about
+        nxt = ORDER[ORDER.index(c) + 1]
+        card = next((sp for sp, _ in story.CHAPTERS[nxt - 1] if sp["k"] == "chapter"), None)
+        k = len(lines); lines.append(round(end + LEAD + 0.5, 2)); text.append("")
+        scenes.append({"k": "next", "title": card["title"] if card else "The case continues", "sub": card.get("sub", "") if card else "", "from": k, "to": k + 1})
+        tail = 0.5 + NEXT
     title = next((s["title"] for s, _ in story.CHAPTERS[c - 1] if is_part(s)), getattr(story, "TITLE", "The Golden State Killer"))
-    return {"tag": title, "base": REL, "images": ims, "keys": story.KEYS, "text": text, "seed": c,
+    depth = {key: f"depth/{key}.png" for key in ims if (V / "depth" / f"{key}.png").exists()}
+    return {"tag": title, "base": REL, "images": ims, "depth": depth, "keys": story.KEYS, "text": text, "seed": c,
             "lines": lines, "scenes": scenes, "t_end": round(end + LEAD + tail, 2), "tail": tail}
 
 ns["episode"] = episode

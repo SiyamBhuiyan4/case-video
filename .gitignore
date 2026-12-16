@@ -2,3 +2,5 @@
 video/v3/
 __pycache__/
 .DS_Store
+_studio/models/
+video/peek/

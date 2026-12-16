@@ -11,7 +11,7 @@ const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x 
 const RED = '#d0171f', PAPER = '#ece4d2', INK = '#141211', GOLD = '#ffc94d', DIM = 'rgba(236,228,210,0.62)', BLUE = '#6fa8ff';
 const SANS = '"Avenir Next Condensed", "Helvetica Neue", sans-serif', SERIF = 'Georgia, serif', MONO = '"American Typewriter", "Courier New", monospace';
 let ctx, main, ep, img = {}, soft = {}, src = {}, maps = {}, grain, wood, cork, concrete, snow, cur = null, prevCanvas, prevKey = null;
-const sfx = new Map();
+const sfx = new Map(), depthImg = {};
 const sound = (kind, t) => sfx.set(`${kind}@${t.toFixed(2)}`, [kind, t]);
 
 const load = p => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('missing ' + p)); i.src = p; });
@@ -98,6 +98,7 @@ const shotTimes = (s, c) => (s.shots || []).map(([i, off]) => (c.at[i] ?? c.t0) 
 async function init(canvas, data) {
   main = canvas; ctx = canvas.getContext('2d'); ep = data;
   for (const [k, p] of Object.entries(ep.images)) img[k] = await load(ep.base + p);
+  for (const [k, p] of Object.entries(ep.depth || {})) if (img[k]) { try { depthImg[k] = await load(ep.base + p); } catch (e) { /* no depth: flat photo */ } }
   if (ep.scenes.some(s => s.k === 'map')) {
     ep.geo = await (await fetch('maps/index.json')).json();
     const need = new Set(ep.scenes.filter(s => s.k === 'map').flatMap(s => s.pins.map(p => p[0]).concat(s.from_ || [])));
@@ -148,13 +149,15 @@ function assignVariety() {
     if (s.k === 'board') { v.board = s.style || pick('board', BOARDS); v.crt = pick('crt', CRTS); }
     if (s.k === 'points') v.points = pick('points', POINTS);
     if (s.k === 'big') v.big = pick('big', BIGS);
-    if (s.k === 'photo') v.frame = pick('frame', FRAMES); });
+    if (s.k === 'photo') { v.frame = pick('frame', FRAMES); v.deep = !s.circle && !s.side && hasDepth(s.img) && pick('deep', [true, true, false]); } });
 }
 const graded = {};
 function gradedBg(key, look, sharp) {
   const id = key + '|' + look + '|' + (sharp ? 1 : 0); if (graded[id]) return graded[id];
   const im = sharp ? img[key] : soft[key], w = sharp ? 1440 : 960, h = sharp ? 810 : 540, c = canv(w, h), g = c.getContext('2d'), s = Math.max(w / im.width, h / im.height);
-  g.filter = LOOKS[look] || 'none'; g.drawImage(im, w / 2 - im.width * s / 2, h / 2 - im.height * s / 2, im.width * s, im.height * s); return graded[id] = c;
+  g.filter = LOOKS[look] || 'none'; g.drawImage(im, w / 2 - im.width * s / 2, h / 2 - im.height * s / 2, im.width * s, im.height * s);
+  const ks = Object.keys(graded); if (ks.length >= 24) { graded[ks[0]].width = graded[ks[0]].height = 0; delete graded[ks[0]]; }
+  return graded[id] = c;
 }
 function camMove(m, k, im) {
   const base = Math.max(W / im.width, H / im.height), d = Math.min(k, 12) / 12;
@@ -204,14 +207,48 @@ const GEN = {
       ctx.strokeStyle = i % 3 ? `rgba(255,70,60,${0.15 + d0 * 0.7})` : `rgba(255,245,225,${0.15 + d0 * 0.7})`; ctx.lineWidth = 1 + d0 * 7; ctx.beginPath(); ctx.moveTo(vx + dx * d0, vy + dy * d0 * 0.5); ctx.lineTo(vx + dx * d1, vy + dy * d1 * 0.5); ctx.stroke(); }
   },
 };
-// a real photograph (graded, camera moving) or a drawn background, darkened so text reads on top of it
+// ---------- 2.5D: a photo cut into depth layers (from video/depth/<key>.png) that the camera moves past at different speeds ----------
+const LW = 1600, LH = 900, layerCache = new Map();
+let scratch = null;                                    // work canvases reused for every photo, so building layers makes no garbage
+function depthLayers(key, look, sharp) {
+  const id = key + '|' + look + '|' + (sharp ? 1 : 0);
+  if (layerCache.has(id)) { const v = layerCache.get(id); layerCache.delete(id); layerCache.set(id, v); return v; }
+  if (!scratch) scratch = { full: canv(LW, LH), dep: canv(LW, LH), smear: canv(LW, LH), mid: canv(LW, LH), near: canv(LW, LH), f: canv(LW, LH) };
+  const X = scratch, src = img[key], D = depthImg[key], g2 = c => { const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.filter = 'none'; g.clearRect(0, 0, LW, LH); return g; };
+  const cover = (g, im, filter) => { const s = Math.max(LW / im.width, LH / im.height); g.filter = filter || 'none'; g.drawImage(im, LW / 2 - im.width * s / 2, LH / 2 - im.height * s / 2, im.width * s, im.height * s); g.filter = 'none'; };
+  cover(g2(X.full), src, (LOOKS[look] || 'none') + (sharp ? '' : ' blur(2px)'));
+  const dg = g2(X.dep); cover(dg, D, 'blur(2px)'); const dd = dg.getImageData(0, 0, LW, LH).data;
+  { const g = g2(X.smear); g.filter = 'blur(26px)'; g.drawImage(X.full, 0, 0); g.filter = 'none'; }
+  // a mask: white where depth is above t0 (soft edge up to t1)
+  const mask = (c, t0, t1) => { const g = g2(c), im = g.createImageData(LW, LH), p = im.data; for (let i = 0; i < p.length; i += 4) { p[i] = p[i + 1] = p[i + 2] = 255; p[i + 3] = 255 * clamp((dd[i] / 255 - t0) / (t1 - t0)); } g.putImageData(im, 0, 0); return c; };
+  const mNear = mask(X.near, 0.64, 0.76), mMid = mask(X.mid, 0.36, 0.48);
+  // one layer: the photo inside mask m; what lies in front of it (front) is replaced by a smear, so moving layers never show a sharp double
+  const layer = (m, front) => { const c = canv(LW, LH), g = c.getContext('2d'); g.drawImage(X.full, 0, 0);
+    if (front) { const fg = g2(X.f); fg.filter = 'blur(14px)'; fg.drawImage(front, 0, 0); fg.filter = 'none'; fg.globalCompositeOperation = 'source-in'; fg.drawImage(X.smear, 0, 0); fg.globalCompositeOperation = 'source-over'; g.drawImage(X.f, 0, 0); }
+    if (m) { g.globalCompositeOperation = 'destination-in'; g.drawImage(m, 0, 0); g.globalCompositeOperation = 'source-over'; } return c; };
+  const res = [[layer(null, mMid), 0], [layer(mMid, mNear), 0.5], [layer(mNear, null), 1]];
+  layerCache.set(id, res);
+  while (layerCache.size > 8) { const k0 = layerCache.keys().next().value; layerCache.get(k0).forEach(([c]) => { c.width = c.height = 0; }); layerCache.delete(k0); }   // free the memory at once
+  return res;
+}
+function drawDepth(key, look, move, k, sharp) {
+  const L = depthLayers(key, look, sharp), d = Math.min(k, 12) / 12, [s, dx, dy] = camMove(move, k, { width: LW, height: LH });
+  for (const [c, p] of L) {
+    const push = move === 'in' ? 0.09 * d : move === 'out' ? 0.09 * (1 - d) : move === 'drift' ? 0.05 * d : 0.03;
+    const sc = s * (1 + p * push), ox = dx * (1 + p * 0.85), oy = dy * (1 + p * 0.45);
+    ctx.drawImage(c, W / 2 - LW * sc / 2 + ox, H / 2 - LH * sc / 2 + oy, LW * sc, LH * sc);
+  }
+}
+const hasDepth = key => !!(key && depthImg[key] && img[key]);
+// a real photograph (graded, camera moving; in 2.5D when it has a depth map) or a drawn background, darkened so text reads on top of it
 function backdrop(t, k, key, shade = 0.6, sharp = false) {
   const v = (cur && cur._v) || { look: 'noir', move: 'in', fx: 'beam' };
   ctx.fillStyle = '#0d0b0a'; ctx.fillRect(0, 0, W, H);
   if (!key) return;
   if (key.startsWith('gen:')) { GEN[key.slice(4)](t, k); ctx.fillStyle = `rgba(8,8,12,${shade * 0.35})`; ctx.fillRect(0, 0, W, H); overlay(v.fx === 'beam' ? 'dust' : v.fx, t); return; }
-  const im = gradedBg(key, v.look, sharp), [s, dx, dy] = camMove(v.move, k, im);
-  ctx.drawImage(im, W / 2 - im.width * s / 2 + dx, H / 2 - im.height * s / 2 + dy, im.width * s, im.height * s);
+  if (hasDepth(key)) drawDepth(key, v.look, v.move, k, sharp);
+  else { const im = gradedBg(key, v.look, sharp), [s, dx, dy] = camMove(v.move, k, im);
+    ctx.drawImage(im, W / 2 - im.width * s / 2 + dx, H / 2 - im.height * s / 2 + dy, im.width * s, im.height * s); }
   ctx.fillStyle = `rgba(12,10,9,${shade})`; ctx.fillRect(0, 0, W, H);
   overlay(v.fx, t);
 }
@@ -449,10 +486,16 @@ const SCENES = {
   },
   // a place or a moment at night: real photograph, date, short lines; a gunshot is only a flash, darkness and the sound
   scene(s, c) {
-    backdrop(c.t, c.k, s.bg, 0.55);
-    ctx.fillStyle = 'rgba(10,18,40,0.5)'; ctx.fillRect(0, 0, W, H);
+    const deep = hasDepth(s.bg); backdrop(c.t, c.k, s.bg, deep ? 0.32 : 0.55, deep);
+    ctx.fillStyle = deep ? 'rgba(10,18,40,0.38)' : 'rgba(10,18,40,0.5)'; ctx.fillRect(0, 0, W, H);
     const shots = shotTimes(s, c);
     if (s.date) type(c.t, c.t0 + 0.3, s.date, W / 2, 130, 58, PAPER, { plate: RED });
+    const tm = /(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(s.date || '');   // a time of night in the date: a clock in the corner keeps running
+    if (tm) { const m0 = (+tm[1] % 12 + (/p/i.test(tm[3]) ? 12 : 0)) * 60 + +tm[2] - 4, m = m0 + Math.floor(Math.max(0, c.k) / 1.6), hh = Math.floor(m / 60) % 24, mm = m % 60;
+      const str = `${(hh % 12) || 12}:${String(mm).padStart(2, '0')} ${hh < 12 ? 'AM' : 'PM'}`, a = out(c.k / 0.6);
+      ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(8,6,6,0.85)'; ctx.fillRect(W - 420, 210, 330, 96); ctx.fillStyle = RED; ctx.fillRect(W - 420, 210, 8, 96);
+      ctx.shadowColor = '#ff3b30'; ctx.shadowBlur = 18; text(str, W - 250, 260, 58, '#ff5248', MONO, 700); ctx.restore();
+      for (let j = 1; j * 1.6 < c.dur; j++) sound('click', c.t0 + j * 1.6); }
     (s.cap || []).forEach((l, i) => { const due = dueAt(c, i, s.cap.length, 1, 2), next = s.cap[i + 1] ? dueAt(c, i + 1, s.cap.length, 1, 2) : 1e9; if (c.t >= due && c.t < next) type(c.t, due, l, W / 2, 540, 62, PAPER, { plate: 'rgba(12,10,9,0.9)' }); });
     shots.forEach(a => { sound('shot', a); const d = c.t - a; if (d < 0) return; if (d < 0.07) { ctx.fillStyle = 'rgba(255,240,215,0.9)'; ctx.fillRect(0, 0, W, H); } else if (d < 1.1) { ctx.fillStyle = `rgba(0,0,0,${0.92 * (1 - Math.max(0, d - 0.55) / 0.55)})`; ctx.fillRect(0, 0, W, H); } });
   },
@@ -467,6 +510,14 @@ const SCENES = {
     if (s.title) type(c.t, c.t0 + 0.2, s.title, W / 2, 200, 54, GOLD);
   },
   photo(s, c) {
+    if (s._v && s._v.deep) {      // 2.5D: the photo itself fills the screen and the camera moves through it
+      backdrop(c.t, c.k, s.img, 0.12, true); sound('shutter', c.t0 + 0.05); sound('whoosh', c.t0 + 0.1);
+      const g = ctx.createLinearGradient(0, H * 0.55, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.78)'); ctx.fillStyle = g; ctx.fillRect(0, H * 0.55, W, H * 0.45);
+      const lines = s.cap || (s.side ? [s.side.join('  ·  ')] : []);
+      lines.forEach((l, i) => type(c.t, dueAt(c, i, lines.length, 0.6, 1.6), l, 110, 820 + i * 66, i ? 36 : 44, i ? GOLD : '#fff', { left: true, plate: i ? null : 'rgba(208,23,31,0.92)', cps: 40, max: 1600 }));
+      (s.stamps || []).forEach((l, i) => stamp(c.t, dueAt(c, i, s.stamps.length, 1.6, 1.2), l, i % 2 ? 1580 : 1500, 170 + i * 120, 58, i % 2 ? 0.07 : -0.06));
+      return;
+    }
     backdrop(c.t, c.k, s.bg || s.img, 0.72);
     const side = !!s.side, z = 1 + 0.022 * Math.min(c.k, 12);
     ctx.save(); ctx.translate(side ? 640 : W / 2, 500); ctx.scale(z, z); ctx.translate(side ? -640 : -W / 2, -500);
@@ -542,6 +593,42 @@ const SCENES = {
     (s.cap || []).forEach((l, i) => { const due = dueAt(c, i, s.cap.length, 1, 2.5), next = s.cap[i + 1] ? dueAt(c, i + 1, s.cap.length, 1, 2.5) : 1e9; if (c.t >= due && c.t < next) type(c.t, due, l, W / 2, 950, 42, PAPER, { plate: INK }); });
     type(c.t, c.t0 + 0.3, s.title, W / 2, 72, 48, GOLD);
   },
+  // teaser before the opening: the strongest pictures of the case in hard cuts, then the case name
+  montage(s, c) {
+    const keys = s.imgs.filter(k => img[k]), seg = s.seg || 0.5, n = keys.length, endCuts = n * seg, k = c.k;
+    sound('riser', c.t0 + Math.max(0, endCuts - 1.0));
+    if (k < endCuts) {
+      const i = Math.floor(k / seg), kk = k - i * seg, key = keys[i], im = hasDepth(key) ? null : gradedBg(key, i % 2 ? 'mono' : 'blood', true);
+      sound(i % 3 === 2 ? 'glitch' : 'whoosh', c.t0 + i * seg); if (i % 2 === 0) sound('hit', c.t0 + i * seg);
+      const keep = cur; cur = { _v: { look: i % 2 ? 'mono' : 'blood', move: ['in', 'panL', 'out', 'panR', 'rise', 'drift'][i % 6], fx: 'none' } };
+      ctx.save(); const z = 1.1 - 0.1 * out(kk / seg); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
+      if (im) { const sc = Math.max(W / im.width, H / im.height) * 1.08; ctx.drawImage(im, W / 2 - im.width * sc / 2, H / 2 - im.height * sc / 2, im.width * sc, im.height * sc); } else drawDepth(key, cur._v.look, cur._v.move, kk * 6, true);
+      ctx.restore(); cur = keep;
+      if (kk < 0.09) { ctx.fillStyle = `rgba(255,250,240,${0.55 * (1 - kk / 0.09)})`; ctx.fillRect(0, 0, W, H); }
+      overlay('scan', c.t); vignette(0.75);
+      const fr = Math.floor(c.t * 30); if (rnd(fr) > 0.8) { ctx.save(); ctx.globalAlpha = 0.25; ctx.translate(-(fr * 131) % 256, -(fr * 71) % 256); ctx.fillStyle = ctx.createPattern(snow, 'repeat'); ctx.fillRect(0, 0, W + 256, H + 256); ctx.restore(); }
+      ctx.fillStyle = RED; ctx.fillRect(60, 60, 18, 18); text('REC', 92, 70, 30, '#ff5248', MONO, 700, 'left');
+      return;
+    }
+    const k2 = k - endCuts; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); sound('hit', c.t0 + endCuts + 0.25);
+    if (k2 > 0.25) { const p = out((k2 - 0.25) / 0.5), j = k2 < 0.6 ? (rnd(Math.floor(c.t * 30)) - 0.5) * 40 : 0;
+      ctx.save(); ctx.globalAlpha = p; ctx.letterSpacing = '10px'; ctx.shadowColor = 'rgba(255,82,72,0.5)'; ctx.shadowBlur = 30;
+      ctx.globalCompositeOperation = 'lighter'; text(s.title.toUpperCase(), W / 2 + j - 6, 520, 120, 'rgba(255,40,60,0.8)', SANS, 800); text(s.title.toUpperCase(), W / 2 + j + 6, 520, 120, 'rgba(40,200,255,0.8)', SANS, 800);
+      ctx.globalCompositeOperation = 'source-over'; text(s.title.toUpperCase(), W / 2 + j, 520, 120, '#fff', SANS, 800); ctx.restore();
+      if (s.sub) type(c.t, c.t0 + endCuts + 0.7, s.sub, W / 2, 640, 38, DIM, { cps: 40, cur: false }); }
+  },
+  // end of a chapter: what comes next, so the viewer stays
+  next(s, c) {
+    dark(c.t, '#0b0909'); overlay('scan', c.t); const k = c.k;
+    sound('riser', c.t0); sound('hit', c.t0 + 0.9);
+    type(c.t, c.t0 + 0.15, 'UP NEXT', W / 2, 330, 40, '#fff', { plate: RED, cps: 24, cur: false });
+    const p = out((k - 0.9) / 0.5); if (p > 0) { ctx.save(); ctx.globalAlpha = p; const z = 1.08 - 0.08 * p; ctx.translate(W / 2, 500); ctx.scale(z, z); ctx.shadowColor = '#000'; ctx.shadowBlur = 30;
+      let size = 112; ctx.font = `800 ${size}px ${SANS}`; const w = ctx.measureText(s.title.toUpperCase()).width; if (w > 1700) size *= 1700 / w; text(s.title.toUpperCase(), 0, 0, size, '#fff', SANS, 800); ctx.restore(); }
+    if (s.sub) type(c.t, c.t0 + 1.5, s.sub, W / 2, 620, 38, GOLD, { cps: 36 });
+    const wp = out((k - 1.2) / 0.8); if (wp > 0) { ctx.save(); ctx.strokeStyle = 'rgba(255,82,72,0.9)'; ctx.shadowColor = '#ff5248'; ctx.shadowBlur = 14; ctx.lineWidth = 4; ctx.beginPath();
+      for (let x = -460 * wp; x <= 460 * wp; x += 6) { const e = 1 - Math.abs(x) / 470, y = 740 + Math.sin(x * 0.05 - c.t * 8) * 22 * e * (0.4 + 0.6 * Math.abs(Math.sin(c.t * 2))); x <= -460 * wp + 1 ? ctx.moveTo(W / 2 + x, y) : ctx.lineTo(W / 2 + x, y); } ctx.stroke(); ctx.restore(); }
+    const end = clamp((k - (c.dur - 0.5)) / 0.5); if (end > 0) { ctx.fillStyle = `rgba(0,0,0,${end})`; ctx.fillRect(0, 0, W, H); }
+  },
   // the closing card: the page name, over a midnight sky with a radio tower sending out a signal
   outro(s, c) {
     const k = c.k, t = c.t; let g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#03050c'); g.addColorStop(0.62, '#0c1730'); g.addColorStop(1, '#16294a'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -587,21 +674,28 @@ function subtitles(t) {
   ctx.font = `700 42px ${SANS}`; const sp = ctx.measureText(' ').width, widths = part.map(w => ctx.measureText(w).width), w = widths.reduce((a, b) => a + b, 0) + sp * (part.length - 1);
   const x0 = W / 2 - Math.min(w, 1760) / 2, y = 1022;
   ctx.fillStyle = 'rgba(8,7,6,0.82)'; ctx.beginPath(); ctx.roundRect(x0 - 24, y - 34, Math.min(w, 1760) + 48, 68, 10); ctx.fill();
-  let x = x0; part.forEach((word, j) => { ctx.font = `700 42px ${SANS}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = isKey(word) ? GOLD : '#fff'; ctx.fillText(word, x, y); x += widths[j] + sp; });
+  const span = (part.join(' ').length + 1) / (total + 1) * (end - start), chars = part.map(w => w.length + 1), sum = chars.reduce((a, b) => a + b, 0);
+  let on = part.length - 1, run = acc; for (let j = 0; j < part.length; j++) { run += chars[j] / sum * span; if (t < run) { on = j; break; } }
+  let x = x0; part.forEach((word, j) => { ctx.font = `700 42px ${SANS}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    if (j === on) { ctx.fillStyle = RED; ctx.beginPath(); ctx.roundRect(x - 8, y - 27, widths[j] + 16, 54, 6); ctx.fill(); }
+    ctx.globalAlpha = j > on ? 0.55 : 1; ctx.fillStyle = j === on ? '#fff' : isKey(word) ? GOLD : '#fff'; ctx.fillText(word, x, y); ctx.globalAlpha = 1; x += widths[j] + sp; });
 }
 
 const sceneAt = t => { let i = 0; while (i + 1 < ep.scenes.length && t >= ep.lines[ep.scenes[i + 1].from]) i++; return i; };
 const bounds = i => [i ? ep.lines[ep.scenes[i].from] : 0, i + 1 < ep.scenes.length ? ep.lines[ep.scenes[i + 1].from] : ep.t_end];
 function drawScene(i, t) {
   const s = ep.scenes[i], [t0, t1] = bounds(i), at = ep.lines.slice(s.from, s.to).map(x => x + 0.2);
-  cur = s; ctx.save(); SCENES[s.k](s, { t, k: t - t0, dur: t1 - t0, t0, at }); ctx.restore();
+  cur = s; ctx.save();
+  if (t1 - t0 > 7 && !NO_PUNCH.includes(s.k)) { const k = t - t0, seg = Math.floor(k / 4), z = seg % 2 ? 1 + 0.045 * out((k - seg * 4) / 0.14) : 1 + 0.045 * (1 - out((k - seg * 4) / 0.14)) * (seg > 0);
+    ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2); }
+  SCENES[s.k](s, { t, k: t - t0, dur: t1 - t0, t0, at }); ctx.restore();
 }
-const TR = 0.5;
+const TR = 0.5, NO_PUNCH = ['map', 'source', 'doc', 'hook', 'outro', 'montage', 'next', 'title'];
 function frame(t) {
   const i = sceneAt(t), [t0] = bounds(i), k = t - t0, now = ep.scenes[i].k;
   if (i > 0 && k < TR) {
     if (prevKey !== i) { const keep = ctx; ctx = prevCanvas.getContext('2d'); ctx.clearRect(0, 0, W, H); drawScene(i - 1, t0 - 0.02); ctx = keep; prevKey = i; }
-    const p = ease(k / TR), kind = ep.scenes[i - 1].k === 'hook' ? 'flash' : (ep.scenes[i]._v && ep.scenes[i]._v.trans) || 'fade';
+    const p = ease(k / TR), kind = ['hook', 'montage'].includes(ep.scenes[i - 1].k) ? 'flash' : (ep.scenes[i]._v && ep.scenes[i]._v.trans) || 'fade';
     if (kind !== 'fade') sound(kind === 'flash' ? 'shutter' : kind === 'glitch' || kind === 'static' ? 'glitch' : 'whoosh', t0);
     ctx.drawImage(prevCanvas, 0, 0); ctx.save();
     if (kind === 'fade') { ctx.globalAlpha = p; layer(i, t); }
@@ -614,8 +708,8 @@ function frame(t) {
     else { if (p > 0.45) layer(i, t); ctx.fillStyle = `rgba(255,250,235,${1 - Math.abs(p - 0.45) * 2.2})`; ctx.fillRect(0, 0, W, H); }
     ctx.restore();
   } else drawScene(i, t);
-  if (ep.tag && !['map', 'source', 'doc', 'board', 'points', 'hook', 'title', 'outro'].includes(now)) { ctx.fillStyle = RED; ctx.fillRect(34, 30, 10, 40); text(ep.tag.toUpperCase(), 58, 51, 26, 'rgba(236,228,210,0.85)', SANS, 700, 'left'); }
-  ctx.fillStyle = RED; ctx.fillRect(0, 0, W * clamp(t / ep.t_end), 5);
+  if (ep.tag && !['map', 'source', 'doc', 'board', 'points', 'hook', 'title', 'outro', 'montage', 'next'].includes(now)) { ctx.fillStyle = RED; ctx.fillRect(34, 30, 10, 40); text(ep.tag.toUpperCase(), 58, 51, 26, 'rgba(236,228,210,0.85)', SANS, 700, 'left'); }
+  if (now !== 'montage') { ctx.fillStyle = RED; ctx.fillRect(0, 0, W * clamp(t / ep.t_end), 5); }
   const v = ctx.createRadialGradient(W / 2, H / 2, 640, W / 2, H / 2, 1240); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.4)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
   const n = Math.floor(t * 30); ctx.save(); ctx.translate(-(n * 97) % 256, -(n * 53) % 256); ctx.fillStyle = ctx.createPattern(grain, 'repeat'); ctx.fillRect(0, 0, W + 256, H + 256); ctx.restore();
   subtitles(t);

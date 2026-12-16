@@ -1,0 +1,14 @@
+Real audio of the Green River Killer case, checked 2026-12-16
+- Plea (5 Nov 2003) and sentencing (18 Dec 2003) were shown in full on King County's cable channel (CTV).
+  A King County government recording may be a public record: ask the King County Superior Court clerk or the
+  Prosecutor's Office for a copy and its terms. Not found online with a free licence.
+- News and CNN transcripts of his statement can be QUOTED as text on screen with the publisher's name (as the hook does),
+  but their audio and video are copyrighted.
+
+Shared real sounds (all cases): _studio/sfx/*.wav, from Wikimedia Commons, public domain or CC licences only.
+Source and licence of every file: _studio/sfx/credits.txt. CC BY / CC BY-SA files must be credited in the video description.
+A case can have its own recording: put it in video/sfx/<kind>.wav (kinds: night, siren, ring, typewriter, clock, rain, wind,
+thunder, steps, engine, dog, radio, shot, door). build2.py uses it before the shared one.
+
+Rule: no news-channel, documentary, podcast or audiobook audio. Those are copyrighted and get a YouTube claim or strike.
+Only use a recording when its source says public domain or gives a free licence, and write the source in credits.

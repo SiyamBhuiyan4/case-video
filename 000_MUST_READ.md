@@ -117,3 +117,45 @@ The Facebook and YouTube SEO pack is always a plain `.txt` file (`SEO_YouTube_Fa
 - Do not repeat the same background or the same card style again and again: scenes get different grades, moves, effects, board styles and transitions automatically (`assignVariety` in `engine6.js`). New scene types must follow this.
 - The user renders on a second PC and does not re-watch: `render_all.py` runs `verify.py` at the end of every case. A case is done only when it says `VERIFY OK`.
 - Mac join tools cannot join files from different encoders (frames got lost in 002). `bin/join` is now `concat` (decodes and re-encodes), `bin/flatten` just copies.
+
+## Hook and 2.5D editing rules (user, 2026-12-16): STRICT, every video from now on
+The goal: viewers are hooked in the first seconds and stay to the end. Follow these steps in order for every case.
+Everything marked (auto) is already built into `build3.py` / `engine6.js` / `build2.py`: do not remove it.
+
+### Step 1. Before writing: find the hook
+1. Find the single most shocking TRUE moment or quote of the case (from a source, with the publisher's name). It goes first, before any background.
+2. Write the question the video answers ("Who was he?", "How did a church president hide 10 murders?"). Thumbnail, title and the first 10 seconds must ask the same question.
+3. Write one promise line for the opening: "By the end of this video you will see ..." (a real thing the video shows later).
+
+### Step 2. Script rules (story_<nnn>.py)
+4. Strongest moment first, then the promise, then the story from the start.
+5. Every chapter ends on an open question or a cliffhanger line ("They had already spoken to him. They let him go."). Never end a chapter on a calm summary.
+6. Once per video, let the viewer play detective: show 2 or 3 suspects or clues, ask "Who would you arrest?", answer it minutes later. Ask for comments.
+7. A clue board that grows: each new clue is added to the same board through the video (planned for the board scenes).
+8. Nothing on screen stays the same for more than 3 to 5 seconds: a new picture, a zoom, a highlight or a sound.
+
+### Step 3. Pictures: 2.5D for every photo
+9. All photos are shown in 2.5D (auto): the photo is cut into depth layers and the camera moves past them at different speeds.
+   Run `python3 _studio/depth.py <case>` after adding photos. It writes `<case>/video/depth/<key>.png`. A photo without a depth map is shown flat, so never skip this.
+   Setup for depth.py: `pip install onnxruntime pillow numpy huggingface_hub` (Intel Mac: Python 3.11 and `onnxruntime<1.20`). The model is in `_studio/models/` (downloads itself if missing).
+10. Photo scenes with a depth map are shown full screen in 2.5D two times out of three (auto). Night scenes use the sharp 2.5D photo (auto).
+11. Real faces from source photos may be shown; never draw or generate a face (unchanged rule).
+
+### Step 4. Editing (auto, already in the engine)
+12. Teaser montage before the opening: 9 of the strongest photos in hard 0.5 s cuts with flashes, then the case name on black ("A MIDNIGHT SIGNAL CASE FILE"). Choose the photos with `MONTAGE = [...]` in the story file; otherwise the 2.5D photos are used.
+13. Opening hook card from a real source (hooks3.py), with a spoken hook line where possible (video/full/hook.txt).
+14. "UP NEXT" cliffhanger card at the end of every chapter except the last.
+15. Punch lines (big text, chapter titles, UP NEXT): the music drops out for about one second, then a deep hit.
+16. Jump zoom: in every scene longer than 7 seconds the picture punches in a little every 4 seconds.
+17. Word-by-word subtitles: the word being spoken gets a red box, key words are gold.
+18. A night scene whose date has a time ("AROUND 9:55 PM") shows a running clock in the corner.
+19. Midnight Signal closing card at the end (unchanged). Variety rules (unchanged): no background, card style or transition twice in a row.
+
+### Step 5. Real sound
+20. Real recordings beat synthesised ones. `python3 _studio/get_real_audio.py` fetches free recordings (night air, siren, phone, typewriter, clock, rain, wind ...) from Wikimedia Commons into `_studio/sfx/`, with source and licence in `_studio/sfx/credits.txt`.
+21. A case can have its own recordings in `<case>/video/sfx/<kind>.wav`. Each case folder has `video/REAL_AUDIO_NOTES.txt`: what real audio of that case exists and whether it may be used.
+22. Never use audio from news channels, documentaries, podcasts or audiobooks (copyright claims and strikes). Only public domain or freely licensed recordings, credited in the description.
+
+### Step 6. Check, then render
+23. `python3 _studio/build3.py <case> stills` and look at every still. Look at a few frames of a 2.5D scene with `build3.py <case> peek <chapter> <seconds...>`: no torn edges, no double images.
+24. Render with `python3 _studio/render_all.py <case>` (see README.md). A case is done only when it prints `VERIFY OK`.

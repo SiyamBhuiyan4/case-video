@@ -1,2 +1,4 @@
 shot.wav | File:Gunshots 8.ogg | aradlaw | Public domain
 door.wav | File:Closing an old door.ogg | ezwa | Public domain
+dog.wav | File:Barking dog in Rome.ogg | Nicholas Gemini | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Barking_dog_in_Rome.ogg
+clock.wav | File:Alarm clock ticking.ogg | ezwa | Public domain | https://commons.wikimedia.org/wiki/File:Alarm_clock_ticking.ogg

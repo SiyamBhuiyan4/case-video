@@ -1,0 +1,14 @@
+Real audio of the Zodiac case, checked 2026-12-16
+- No recording of the killer's voice exists in any official source.
+- FBI file 9-HQ-49911 (about 1,037 pages) is public domain, as documents, on Wikimedia Commons (FBIZodiacFile1..5.pdf)
+  and archive.org (item "ZodiacKiller", Public Domain Mark). Usable as page images, not audio.
+- Fan-site recordings (zodiackillerfacts.com, e.g. the "Goldcatcher" tape) have no clear licence and their owners have
+  threatened legal action against reposting. Do not use.
+
+Shared real sounds (all cases): _studio/sfx/*.wav, from Wikimedia Commons, public domain or CC licences only.
+Source and licence of every file: _studio/sfx/credits.txt. CC BY / CC BY-SA files must be credited in the video description.
+A case can have its own recording: put it in video/sfx/<kind>.wav (kinds: night, siren, ring, typewriter, clock, rain, wind,
+thunder, steps, engine, dog, radio, shot, door). build2.py uses it before the shared one.
+
+Rule: no news-channel, documentary, podcast or audiobook audio. Those are copyrighted and get a YouTube claim or strike.
+Only use a recording when its source says public domain or gives a free licence, and write the source in credits.

@@ -76,11 +76,11 @@ def voice(c):
 
 def draw(c, frames, only=None):
     ep = episode(c); (FULL / f"ch{c}.ep.json").write_text(json.dumps(ep))
-    tmp = Path(tempfile.mkdtemp(prefix=f"chrome{c}_")); done, errors, sounds = threading.Event(), [], {}
+    tmp = Path(tempfile.mkdtemp(prefix=f"chrome{c}_")); done, errors, sounds = threading.Event(), [], {}; seen = [time.time()]
     class H(SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
         def do_POST(self):
-            body = self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            body = self.rfile.read(int(self.headers.get("Content-Length", "0"))); seen[0] = time.time()
             if self.path.startswith("/frame/"): (frames / f"frame_{int(self.path[7:]):05d}.jpg").write_bytes(body)
             elif self.path == "/sounds": sounds.update(json.loads(body))
             else:
@@ -94,7 +94,10 @@ def draw(c, frames, only=None):
     proc = subprocess.Popen([CHROME, "--headless=new", *(["--no-sandbox", "--disable-dev-shm-usage"] if platform.system() == "Linux" else []), "--no-first-run", f"--user-data-dir={tmp}", "--window-size=1920,1080", url],
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
-        if not done.wait(timeout=14400) or errors: sys.exit(f"ch{c} render failed: {errors[:1] or 'timeout'}")
+        start = time.time()                                       # watchdog: a crashed Chrome page sends nothing, so stop after 5 quiet minutes
+        while not done.wait(timeout=10):
+            if time.time() - seen[0] > 300 or time.time() - start > 6 * 3600: break
+        if not done.is_set() or errors: sys.exit(f"ch{c} render failed: {errors[:1] or 'Chrome stopped answering (out of memory?)'}")
     finally:
         proc.terminate()
         try: proc.wait(timeout=10)
@@ -116,7 +119,8 @@ LEVEL = {"shot": 30000, "ring": 9000, "steps": 6000, "glass": 12000, "siren": 45
          "skid": 14000, "engine": 7000, "clock": 4500, "shutter": 7000, "crickets": 1300, "rain": 1500}
 
 def sample(kind):
-    p = STUDIO / "sfx" / f"{kind}.wav"
+    p = V / "sfx" / f"{kind}.wav"                                         # a real recording for this case wins over the shared one
+    if not p.exists(): p = STUDIO / "sfx" / f"{kind}.wav"
     if not p.exists(): return None
     with wave.open(str(p)) as w:
         x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float)
@@ -216,7 +220,11 @@ def mix(c, ep, sounds, path):
     ends = [ep["lines"][s["from"]] for s in ep["scenes"][1:]] + [ep["t_end"]]
     for s, e in zip(ep["scenes"], ends):                                  # tension under the night scenes
         a = ep["lines"][s["from"]]; d = e - a
-        if s["k"] in ("night", "dishes") and d > 1:
+        if s["k"] in ("night", "dishes", "scene") and d > 1:
+            amb = sample("night")                                         # real night air under the scene, when there is a recording
+            if amb is not None:
+                x = np.tile(amb, int(d * SR) // len(amb) + 1)[:int(d * SR)].copy(); n = min(len(x) // 2, int(0.8 * SR)); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
+                add(bed, a, x, LEVEL.get("night", 1600))
             u = U(d); rise = np.minimum(1, u / d * 1.3) * np.minimum(1, (d - u) / 0.6)
             add(bed, a, rise * (tone(u, 311.1) + 0.8 * tone(u, 329.6)) * (0.6 + 0.4 * tone(u, 5.5)), 170)
             t = 0.2
@@ -228,8 +236,16 @@ def mix(c, ep, sounds, path):
         return cache[kind]
     for kind, at in sounds["sfx"]:
         if kind.startswith("type:"):
+            tw = clip("typewriter")
+            if tw is not None and "keys" not in cache:                    # single key strikes cut out of the real typewriter recording
+                hop = SR // 100; e = np.array([np.abs(tw[i:i + hop]).max() for i in range(0, len(tw) - hop, hop)])
+                on = [i * hop for i in range(1, len(e)) if e[i] > 0.35 and e[i - 1] < e[i] * 0.5]
+                cache["keys"] = [tw[max(0, o - 60):o + int(0.07 * SR)] for o in on if o + int(0.07 * SR) < len(tw)][:60]
+            strikes = cache.get("keys") if tw is not None else None
             u = U(0.02)
-            for k in range(0, int(kind[5:]) * 26 // 10, 3): add(fx, at + k / 30, np.convolve(rng.standard_normal(len(u)), np.ones(3) / 3, "same") * np.exp(-300 * u), 1100)
+            for j, k in enumerate(range(0, int(kind[5:]) * 26 // 10, 3)):
+                if strikes: add(fx, at + k / 30, strikes[int(rng.integers(len(strikes)))], 2600)
+                else: add(fx, at + k / 30, np.convolve(rng.standard_normal(len(u)), np.ones(3) / 3, "same") * np.exp(-300 * u), 1100)
             continue
         name, _, dur = kind.partition(":")
         if name in ("crickets", "rain"):
@@ -244,6 +260,16 @@ def mix(c, ep, sounds, path):
             if g is None: x = x / max(1e-9, np.abs(x).max()); g = LEVEL.get(name, 6000)
         else: g = LEVEL.get(name, GAIN.get(name, 6000) * 2)
         add(fx, at - (0.2 if name == "whoosh" else 0), x, g)
+    duck = np.ones(total, np.float32); last = -99.0; booms = []                     # punch lines: the music drops out for a moment, then a deep hit
+    for s in ep["scenes"]:
+        a = ep["lines"][s["from"]]
+        if s["k"] in ("big", "next", "title") and a - last > 25 and a > 3:
+            i0, i1, i2 = int((a - 1.0) * SR), int((a - 0.15) * SR), min(total, int((a + 1.4) * SR))
+            duck[i0:i1] = np.linspace(1, 0.04, i1 - i0); duck[i1:i2] = np.linspace(0.04, 1, i2 - i1) ** 2
+            booms.append(a); last = a
+    bed *= duck; fx *= np.maximum(duck, 0.35)
+    u = U(1.6); boom = np.sin(2 * np.pi * (52 * u - 9 * u * u)) * np.exp(-2.4 * u)
+    for a in booms: add(fx, a, boom, 9000)
     v = voice * (0.84 * 32767 / np.percentile(np.abs(voice), 99.9))
     speech = np.zeros(total, np.float32); i = int(LEAD * SR); speech[i:i + len(v)] = v[:total - i]
     hop = SR // 20; env = np.array([np.abs(speech[k:k + hop]).max() if k < total else 0 for k in range(0, total, hop)])

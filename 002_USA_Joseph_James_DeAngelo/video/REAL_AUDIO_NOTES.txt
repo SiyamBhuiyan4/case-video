@@ -1,0 +1,13 @@
+Real audio of the Golden State Killer case, checked 2026-12-16
+- The 2001 phone call ("Remember when we played?") was played by ABC/Good Morning America; that clip is ABC's copyright. Do not use.
+- DeAngelo's 7+ hour police interview: a MuckRock public-records request to Sacramento exists; no release found. If the
+  Sacramento DA ever publishes it, an official government release may be usable (check its terms first).
+- Sentencing statement, 21 August 2020 ("I'm truly sorry"): broadcast pool footage, owned by the networks. Do not use.
+
+Shared real sounds (all cases): _studio/sfx/*.wav, from Wikimedia Commons, public domain or CC licences only.
+Source and licence of every file: _studio/sfx/credits.txt. CC BY / CC BY-SA files must be credited in the video description.
+A case can have its own recording: put it in video/sfx/<kind>.wav (kinds: night, siren, ring, typewriter, clock, rain, wind,
+thunder, steps, engine, dog, radio, shot, door). build2.py uses it before the shared one.
+
+Rule: no news-channel, documentary, podcast or audiobook audio. Those are copyrighted and get a YouTube claim or strike.
+Only use a recording when its source says public domain or gives a free licence, and write the source in credits.

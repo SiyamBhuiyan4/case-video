@@ -1,0 +1,13 @@
+Real audio of the Ted Bundy case, checked 2026-12-16
+- The 1979 Miami trial was the first nationally televised trial. The footage belongs to the TV stations. Do not use.
+- State Archives of Florida (floridamemory.com) holds photos from the trials (e.g. items 103267, 133904, 144979).
+  Florida Memory photos are often free to use; check each item's rights line before using one.
+- "Conversations with a Killer" (the Michaud/Aynesworth tapes) is copyrighted. Do not use.
+
+Shared real sounds (all cases): _studio/sfx/*.wav, from Wikimedia Commons, public domain or CC licences only.
+Source and licence of every file: _studio/sfx/credits.txt. CC BY / CC BY-SA files must be credited in the video description.
+A case can have its own recording: put it in video/sfx/<kind>.wav (kinds: night, siren, ring, typewriter, clock, rain, wind,
+thunder, steps, engine, dog, radio, shot, door). build2.py uses it before the shared one.
+
+Rule: no news-channel, documentary, podcast or audiobook audio. Those are copyrighted and get a YouTube claim or strike.
+Only use a recording when its source says public domain or gives a free licence, and write the source in credits.
