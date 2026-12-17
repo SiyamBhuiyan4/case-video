@@ -4,6 +4,8 @@ The owner wants you to do this job from start to finish without asking. Read thi
 
 ## Job now (2026-12-17): render case 006 (Night Stalker) in TWO versions, 2.5D and 2D
 
+Update: case 006 now has a spoken opening that starts at 0.4 s (no silent start). If you already rendered chapter 1 before this update, nothing needs deleting: `render_all.py` sees the code changed and renders it again.
+
 The owner will watch both and choose one style for the next cases.
 
 ### Steps (run them in order, from the repo folder)

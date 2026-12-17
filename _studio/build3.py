@@ -51,7 +51,8 @@ def prepare(c):
         x = np.frombuffer(w.readframes(w.getnframes()), np.int16)
     cut = lambda k: 0 if k == 0 else len(x) if k == len(starts) - 1 else int(max(0, starts[k] - 0.12) * SR)
     lead = HOOK if c == 1 else 0.0
-    parts, new, t = [np.zeros(int(MONTAGE * SR), np.int16) if c == 1 else np.zeros(0, np.int16), opening(lead, with_voice=bool(lead) and HOOK_NARR.exists())], [], lead + (MONTAGE if c == 1 else 0.0)
+    parts, new, t = [np.zeros(int(MONTAGE * SR), np.int16) if c == 1 else np.zeros(0, np.int16), opening(lead, with_voice=bool(lead) and HOOK_NARR.exists() and not EARLY)], [], lead + (MONTAGE if c == 1 else 0.0)
+    if c == 1 and EARLY: parts = [early_voice(np.concatenate(parts))]
     for k in range(len(starts) - 1):
         if k in drop: continue
         a, b = cut(k), cut(k + 1)
@@ -86,6 +87,17 @@ def opening(sec, with_voice=False):
         x *= 0.4; x[i:i + len(v)] += v[:max(0, n - i)]
     return np.clip(x, -30000, 30000).astype(np.int16)
 
+def early_voice(head):
+    """Style 2: no silent start. The spoken opening line begins VOICE_AT seconds in, over the montage, and runs on under the quote card."""
+    with wave.open(str(HOOK_NARR)) as w:
+        assert w.getframerate() == SR and w.getnchannels() == 1
+        v = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float)
+    with wave.open(str(OLD / "ch1.wav")) as w:
+        ref = np.percentile(np.abs(np.frombuffer(w.readframes(w.getnframes()), np.int16)), 99.9)
+    v *= ref / max(1.0, np.percentile(np.abs(v), 99.9)); x = head.astype(float) * 0.4; i = int(VOICE_AT * SR)
+    x[i:i + len(v)] += v[:max(0, len(x) - i)]
+    return np.clip(x, -30000, 30000).astype(np.int16)
+
 SEG = 0.5                                                         # seconds per picture in the teaser montage before the opening
 def montage_keys():
     """The pictures of the teaser: story.MONTAGE if the story names them, else up to 9 photos of the case (no maps), 2.5D ones first."""
@@ -96,6 +108,10 @@ def montage_keys():
     keys.sort(key=lambda k: (not (V / "depth" / f"{k}.png").exists(), pos[k] % 3, pos[k]))
     return keys[:9]
 MONTAGE = round(len(montage_keys()) * SEG + 1.7, 2)               # cuts, then the case name on black
+VOICE_AT = 0.4                                                    # style 2: the spoken opening starts this many seconds into the video, over the montage
+EARLY = getattr(story, "STYLE", 1) >= 2 and NUM in HOOKS and HOOK_NARR.exists() and HOOK_T.exists()
+if EARLY:                                                         # the quote card only needs to last until the spoken opening has finished
+    HOOK = round(max(4.5, VOICE_AT + json.loads(HOOK_T.read_text())["end"] + 0.5 - MONTAGE), 2)
 
 GENS = ["gen:fog", "gen:rainglass", "gen:radar", "gen:blueprint", "gen:snow", "gen:city", "gen:highway"]   # backgrounds drawn in code (engine6.js), mixed in between the photographs
 NEXT = 3.6                                                                                            # seconds of the "up next" card at the end of every other chapter
