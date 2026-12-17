@@ -1,0 +1,67 @@
+# START HERE (for the Claude on the render PC, Ubuntu)
+
+The owner wants you to do this job from start to finish without asking. Read this whole file first.
+
+## Job now (2026-12-17): render case 006 (Night Stalker) in TWO versions, 2.5D and 2D
+
+The owner will watch both and choose one style for the next cases.
+
+### Steps (run them in order, from the repo folder)
+
+1. Get the latest files:
+
+       git pull
+
+2. Software (only once; skip anything already installed):
+
+       sudo apt update && sudo apt install -y ffmpeg python3-numpy python3-pip git wget
+       wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb && sudo apt install -y ./google-chrome-stable_current_amd64.deb
+       pip install onnxruntime pillow numpy huggingface_hub
+
+   If pip says "externally managed environment", use:
+   `pip install --break-system-packages onnxruntime pillow numpy huggingface_hub`
+
+   All of this is free. 2.5D uses the free model "Depth Anything V2 Small" (Apache-2.0). It downloads by itself once (about 100 MB), then works offline. No account, no API key, no GPU needed.
+
+3. Check the 2.5D depth maps (they are already in the repo):
+
+       cd _studio
+       python3 depth.py 006
+
+   It should say `0 new depth maps, 15 in ...`. If it makes new ones, that is also fine.
+
+4. Render the 2.5D version:
+
+       python3 render_all.py 006
+
+5. Render the 2D version:
+
+       python3 render_all.py 006 --2d
+
+   If the PC has RAM to spare, steps 4 and 5 can run at the same time in two terminals. They use different folders (`video/v3/` and `video/v3_2d/`) and never overwrite each other.
+
+6. Each render must end with `VERIFY OK`.
+   - If it says `VERIFY FAILED`, read the problems, fix the cause, then run the same command again.
+   - A finished chapter is skipped automatically on a re-run.
+   - Do not report a version as done before it says `VERIFY OK`.
+
+7. When both say `VERIFY OK`, tell the owner the path and size of both videos:
+   - `006_USA_Richard_Ramirez/Night_Stalker_full_documentary.mp4` (2.5D)
+   - `006_USA_Richard_Ramirez/Night_Stalker_full_documentary_2D.mp4` (2D)
+
+   Also tell the owner the YouTube text is ready in `006_USA_Richard_Ramirez/SEO_YouTube_Facebook.txt` and `credits_for_description.txt`.
+
+### Time
+
+About 15 minutes of video. Roughly 30 to 50 minutes per version on this PC.
+
+### Rules (strict)
+
+- Do NOT render cases 001 to 005 again. Their look did not change.
+- Do NOT run `voice.py`. The voice is already recorded in `video/full/`, so no Gemini key is needed.
+- Do NOT delete anything.
+- Do NOT push anything to GitHub. The owner collects the mp4 files.
+- Never print or look for API keys.
+- Never draw or generate faces. Real photos already in the case are fine.
+
+More detail: `README.md` (render steps) and `000_MUST_READ.md` Step 7 (what edit style 2 is).
