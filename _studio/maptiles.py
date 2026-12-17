@@ -20,6 +20,8 @@ PLACES = {
     "goldengate": (37.8199, -122.4783), "losangeles": (34.0522, -118.2437),
 }
 
+PLACES.update({'milwaukee': (43.0389, -87.9065), 'bath': (41.177, -81.636), 'westallis': (43.0167, -88.007), 'chicago': (41.8781, -87.6298), 'portage': (43.5391, -89.4626)})   # case 007
+
 def tile(z, x, y):
     p = CACHE / f"{z}_{x}_{y}.jpg"
     if not p.exists():

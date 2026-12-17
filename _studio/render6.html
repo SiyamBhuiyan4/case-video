@@ -12,6 +12,7 @@
   const only = q.get('only') ? q.get('only').split(',').map(Number) : null;
   const total = only ? only.length : Math.ceil(ep.t_end * fps), pending = new Set();
   for (let i = 0; i < total; i++) {
+    if (Scene.prepare) await Scene.prepare(only ? only[i] : i / fps);   // loads real clip pictures needed at this time
     Scene.render(only ? only[i] : i / fps);
     const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.9));
     const p = fetch(`/frame/${i}`, { method: 'POST', body: blob }).then(() => pending.delete(p));

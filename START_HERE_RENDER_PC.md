@@ -2,6 +2,17 @@
 
 The owner wants you to do this job from start to finish without asking. Read this whole file first.
 
+## NEW JOB (2026-12-18): case 007 (Jeffrey Dahmer), 2.5D only
+
+After `git pull` (and the one-time software setup in the steps below), run from `_studio`:
+
+    python3 depth.py 007          # check only: should say 0 new depth maps (they are in the repo)
+    python3 render_all.py 007     # 2.5D -> 007_USA_Jeffrey_Dahmer/Jeffrey_Dahmer_full_documentary.mp4
+
+It must end with `VERIFY OK`. Voice is already recorded. The owner chose 2.5D for case 007 onward, so no `--2d` render is needed for 007. Then report the path and size. Same rules as below (no voice.py, no deleting, no git push).
+
+This update also adds real footage / real recording scenes and smaller fixes. Case 006 will be rendered again by `render_all.py 006` because the code changed; that is fine if the owner asks for it, otherwise render 007 first.
+
 ## Job now (2026-12-17): render case 006 (Night Stalker) in TWO versions, 2.5D and 2D
 
 Update: case 006 now has a spoken opening that starts at 0.4 s (no silent start). If you already rendered chapter 1 before this update, nothing needs deleting: `render_all.py` sees the code changed and renders it again.

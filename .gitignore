@@ -5,3 +5,4 @@ __pycache__/
 _studio/models/
 video/peek/
 video/v3_2d/
+video/clipframes/

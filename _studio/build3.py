@@ -42,10 +42,11 @@ def is_part(spec):
 def prepare(c):
     """Cut the spoken 'Part N' lines out of the recorded voice and, for the first chapter, leave room for the opening."""
     T = json.loads((OLD / f"ch{c}.times.json").read_text()); starts = T["starts"] + [T["end"]]
-    drop, i = set(), 0
+    drop, i, clip_after = set(), 0, {}
     for spec, ls in story.CHAPTERS[c - 1]:
         if is_part(spec): drop.update(range(i, i + len(ls)))
         i += len(ls)
+        if spec["k"] == "clip": clip_after[i - 1] = spec            # the real footage plays right after the scene's last narration line
     with wave.open(str(OLD / f"ch{c}.wav")) as w:
         assert w.getframerate() == SR and w.getnchannels() == 1
         x = np.frombuffer(w.readframes(w.getnframes()), np.int16)
@@ -57,6 +58,8 @@ def prepare(c):
         if k in drop: continue
         a, b = cut(k), cut(k + 1)
         new.append(t + max(0.0, starts[k] - a / SR)); parts.append(x[a:b]); t += (b - a) / SR
+        if k in clip_after:                                          # a real clip: its own sound goes into the voice track, and it gets its own subtitle line
+            g = clip_audio(clip_after[k], x); new.append(t + 0.15); parts.append(g); t += len(g) / SR
     y = np.concatenate(parts)
     with wave.open(str(NEW / f"ch{c}.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(y.tobytes())
@@ -86,6 +89,41 @@ def opening(sec, with_voice=False):
         v *= ref / max(1.0, np.percentile(np.abs(v), 99.9)); i = int(NARR_AT * SR)
         x *= 0.4; x[i:i + len(v)] += v[:max(0, n - i)]
     return np.clip(x, -30000, 30000).astype(np.int16)
+
+def _ffmpeg():
+    import shutil, os
+    f = os.environ.get("FFMPEG") or ns.get("FFMPEG") or shutil.which("ffmpeg")
+    if not f: sys.exit("ffmpeg is needed for real clips: sudo apt install -y ffmpeg (or set FFMPEG)")
+    return f
+
+def clip_audio(spec, narration):
+    """The real sound of a clip (spec: file under video/, start, dur), as loud as the narration, with short fades and a small pause after."""
+    import subprocess
+    raw = subprocess.run([_ffmpeg(), "-v", "error", "-ss", str(spec["start"]), "-t", str(spec["dur"]), "-i", str(V / spec["file"]), "-vn", "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"],
+                         check=True, capture_output=True).stdout
+    a = np.frombuffer(raw, np.int16).astype(float)
+    if len(a) == 0: sys.exit(f"clip {spec['file']}: no sound at {spec['start']} s")
+    a *= np.percentile(np.abs(narration), 99.9) * spec.get("gain", 0.9) / max(1.0, np.percentile(np.abs(a), 99.9))
+    f = int(0.06 * SR); a[:f] *= np.linspace(0, 1, f); a[-f:] *= np.linspace(1, 0, f)
+    return np.clip(np.concatenate([np.zeros(int(0.15 * SR)), a, np.zeros(int(0.45 * SR))]), -30000, 30000).astype(np.int16)
+
+def clip_frames(spec):
+    """Cuts the clip into pictures once (video/clipframes/<name>/f_00001.jpg ..., 25 per second) for the engine to draw."""
+    import subprocess
+    if Path(spec["file"]).suffix.lower() in (".mp3", ".wav", ".m4a", ".ogg", ".oga", ".flac", ".opus"):   # audio only: a real waveform over a photo
+        import subprocess
+        raw = subprocess.run([_ffmpeg(), "-v", "error", "-ss", str(spec["start"]), "-t", str(spec["dur"]), "-i", str(V / spec["file"]), "-ac", "1", "-ar", "8000", "-f", "s16le", "-"],
+                             check=True, capture_output=True).stdout
+        a = np.abs(np.frombuffer(raw, np.int16).astype(float)); n = len(a) // 160
+        env = a[:n * 160].reshape(n, 160).mean(1); env = env / max(1.0, np.percentile(env, 98))
+        return {"audio": True, "env": [round(float(min(1.0, v)), 2) for v in env], "fps": 50}
+    name = f"{Path(spec['file']).stem}_{spec['start']}_{spec['dur']}".replace(".", "-"); d = V / "clipframes" / name
+    if not (d / "done").exists():
+        d.mkdir(parents=True, exist_ok=True)
+        subprocess.run([_ffmpeg(), "-v", "error", "-y", "-ss", str(spec["start"]), "-t", str(spec["dur"] + 0.7), "-i", str(V / spec["file"]), "-an",
+                        "-vf", "fps=25,scale=1280:-2", "-q:v", "3", str(d / "f_%05d.jpg")], check=True)
+        (d / "done").write_text("ok")
+    return {"dir": f"clipframes/{name}/", "nf": len(list(d.glob("f_*.jpg"))), "fps": 25}
 
 def early_voice(head):
     """Style 2: no silent start. The spoken opening line begins VOICE_AT seconds in, over the montage, and runs on under the quote card."""
@@ -209,6 +247,7 @@ def episode(c):
                 if boards % 2 and not any(i.get("img") for i in sc["items"]): sc["k"] = "points"
             sc.update({"from": n, "to": n + count}); scenes.append(sc); n += count; used += count
         text += keep
+        if spec["k"] == "clip": text.append(spec.get("said", "")); scenes[-1]["to"] += 1; n += 1; scenes[-1].update(clip_frames(spec))
     assert n == len(new) == len(text), (c, n, len(new), len(text))
     lines = [0.0] + [round(s + LEAD, 2) for s in new[1:]] if c != 1 else [round(s + LEAD, 2) for s in new]
     ims = ns["images"]()
@@ -233,7 +272,13 @@ def episode(c):
         scenes.append({"k": "next", "title": card["title"] if card else "The case continues", "sub": card.get("sub", "") if card else "", "from": k, "to": k + 1})
         tail = 0.5 + NEXT
     title = next((s["title"] for s, _ in story.CHAPTERS[c - 1] if is_part(s)), getattr(story, "TITLE", "The Golden State Killer"))
-    depth = {} if FLAT else {key: f"depth/{key}.png" for key in ims if (V / "depth" / f"{key}.png").exists()}
+    def big_enough(key):                                          # style 2: a tiny photo (old yearbook scans) blown up full screen is a blur, so it stays a framed flat photo
+        if getattr(story, "STYLE", 1) < 2: return True
+        try:
+            from PIL import Image
+            with Image.open(V / ims[key]) as im: return im.size[1] >= 600
+        except Exception: return True
+    depth = {} if FLAT else {key: f"depth/{key}.png" for key in ims if (V / "depth" / f"{key}.png").exists() and big_enough(key)}
     return {"tag": title, "base": REL, "images": ims, "depth": depth, "keys": story.KEYS, "text": text, "seed": c, "style": getattr(story, "STYLE", 1), "focus": getattr(story, "FOCUS", {}),
             "lines": lines, "scenes": scenes, "t_end": round(end + LEAD + tail, 2), "tail": tail}
 

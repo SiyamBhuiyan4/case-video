@@ -1,0 +1,30 @@
+CASE 007, JEFFREY DAHMER: REAL VIDEO AND AUDIO (checked 2026-12-17)
+
+Result: no real recording of this case that is free to reuse was found. No files in video/clips/ or video/sfx/.
+
+What exists, and why it is not used:
+- Dahmer interviews (Inside Edition 1993, Dateline NBC with Stone Phillips 1994), court footage of the 1992 trial and sentencing:
+  owned by TV networks and news agencies. Not public domain, not free licence. Never use.
+- The Milwaukee police tape of Glenda Cleveland's call (released 1991): a City of Milwaukee record. Wisconsin local government
+  records are not public domain like US federal works, and the copies online are news-channel uploads. Not used.
+- Netflix "Conversations with a Killer: The Jeffrey Dahmer Tapes" (2022, defence lawyer's recordings): copyrighted. Never use.
+- FBI Vault release on Dahmer (vault.fbi.gov/jeffrey-dahmer, about 1,200 pages): US federal work, public domain, but documents only
+  (no audio or video). The site blocks automated access from this Mac (Cloudflare), so no page images were taken from it.
+
+Searched:
+- Internet Archive (advancedsearch, title "dahmer", with and without licence filter): only podcasts, film uploads, TikTok/YouTube
+  copies and books, almost all with no licence or NC/ND licences. Item "dahmer_202412" carries a public-domain mark but is an
+  uploaded film, not a real record, and the mark cannot be trusted. Item "jeffrey-dahmer-milwaukee-police-department-photos" has no
+  licence. Nothing usable.
+- Wikimedia Commons: no audio or video of the case.
+
+Used instead (call style, 000_MUST_READ.md step 5b):
+- Chapter 5: Dahmer's statement to the court before sentencing, Milwaukee, February 17, 1992:
+  "I hope that God can forgive me. I know the families cannot forgive me.
+   I feel so bad for what I did to those poor families. I understand their rightful hate."
+  Source: Associated Press report in the Deseret News, 17 February 1992 (captured in video/sources/ds_sentence.png).
+  Spoken in the second voice with a telephone sound, on screen as "RE-ENACTED · WORDS FROM THE RECORD".
+- Chapter 1 (quote card, not a call): "For what I did I should be dead." (to the arresting officers, July 22, 1991; Wikipedia record).
+
+Real documents shown instead: the FBI's own article on the case (public domain US federal work) and seven Associated Press /
+Deseret News reports from 1991 to 1994 (headlines and short quoted lines, for news reporting and commentary).

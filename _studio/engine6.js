@@ -660,6 +660,33 @@ const SCENES = {
     focus(q.page, q.soft, q.rows, c.k * Math.max(1, 4.8 / c.dur), { zoomAt: 0.7, s0: 0.74, cx0: 760, cy0: Math.max(520, q.rows[0].y - 160), fill: 1500, sMax: 2.3 });
     header(c.t, c.t0, 'SOURCE', s.pub); sound('paper', c.t0 + 0.05); sound('marker', c.t0 + 2.2 / Math.max(1, 4.8 / c.dur));
   },
+  clip(s, c) {
+    if (s.audio) {                                     // a real recording with no picture: the place photo, a live waveform of the real sound, the words below
+      const at = ep.lines[s.to - 1]; backdrop(c.t, c.k, s.bg, 0.62, true);
+      ctx.fillStyle = 'rgba(6,6,8,0.55)'; ctx.fillRect(0, 300, W, 420);
+      const f = (c.t - at) * s.fps, n = 96, bw = 1400 / n;
+      for (let j = 0; j < n; j++) { const idx = Math.floor(f - (n - 1 - j) * 1.5), v = c.t >= at && idx >= 0 && idx < s.env.length ? s.env[idx] : 0.03;
+        const h = 8 + v * 240; ctx.fillStyle = j > n - 6 ? RED : 'rgba(255,255,255,0.85)'; ctx.fillRect(260 + j * bw, 510 - h / 2, bw * 0.6, h); }
+      ctx.fillStyle = RED; ctx.fillRect(W / 2 - 250, 330, 500, 64); text(c.t < at ? 'REAL RECORDING' : '● REAL RECORDING', W / 2, 363, 40, '#fff', SANS, 800, 'center');
+      if (s.who) text(s.who, W / 2, 670, 34, YEL, SERIF, 400, 'center');
+      if (s.tag) realTag(c.t, c.t0, s.tag); return;
+    }
+    const at = ep.lines[s.to - 1], im = clipCache.get(s.dir + 'f_' + String(clipIndex(s, c.t) + 1).padStart(5, '0') + '.jpg');
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+    if (im) {
+      const pre = c.t < at, z = pre ? 1.0 + 0.04 * clamp(c.k / Math.max(0.5, at - c.t0)) : 1.0;
+      const sc = Math.max(W / im.width, H / im.height), fit = Math.min(W / im.width, H / im.height);
+      if (fit < sc * 0.86) { ctx.save(); ctx.filter = 'blur(28px) brightness(0.45)'; ctx.drawImage(im, 0, 0, im.width, im.height, -60, -60, W + 120, H + 120); ctx.restore(); }
+      const k = fit < sc * 0.86 ? fit : sc, w = im.width * k * z, h = im.height * k * z;
+      ctx.save(); if (pre) ctx.filter = 'grayscale(0.6) brightness(0.5)'; ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); ctx.restore();
+    }
+    if (c.t < at) { const a = clamp((c.t - c.t0 - 0.3) / 0.5);
+      ctx.globalAlpha = a; ctx.fillStyle = RED; ctx.fillRect(W / 2 - 230, 470, 460, 74); text('REAL FOOTAGE', W / 2, 509, 46, '#fff', SANS, 800, 'center');
+      if (s.who) text(s.who, W / 2, 590, 34, YEL, SERIF, 400, 'center'); ctx.globalAlpha = 1; }
+    else { ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(70, 120, 11, 0, TAU); ctx.globalAlpha = 0.5 + 0.5 * Math.round((Math.sin(c.t * 5) + 1) / 2); ctx.fill(); ctx.globalAlpha = 1;
+      text('REAL FOOTAGE', 94, 121, 28, '#fff', SANS, 800, 'left'); }
+    if (s.tag) realTag(c.t, c.t0, s.tag);
+  },
   quote(s, c) {
     backdrop(c.t, c.k, s.bg, 0.78);
     let size = 66, rows = wrap(s.text, size, MONO, 400, 1500); while (rows.length * size * 1.5 > 520) rows = wrap(s.text, --size, MONO, 400, 1500);
@@ -898,5 +925,14 @@ let zoomLayer;
 function layerCanvas(i, t) { zoomLayer = zoomLayer || canv(W, H); const keep = ctx; ctx = zoomLayer.getContext('2d'); ctx.clearRect(0, 0, W, H); drawScene(i, t); ctx = keep; return zoomLayer; }
 function layer(i, t) { ctx.drawImage(layerCanvas(i, t), 0, 0); }
 function sounds() { sfx.clear(); for (let t = 0; t < ep.t_end; t += 0.2) frame(t); prevKey = null; return { sfx: [...sfx.values()] }; }
-window.Scene = { init, render: frame, sounds };
+// real footage (scene kind "clip"): pictures cut by build3.py, loaded just before the frame that needs them
+const clipCache = new Map();
+function clipIndex(s, t) { const at = ep.lines[s.to - 1]; return Math.max(0, Math.min(s.nf - 1, Math.floor((t - at) * s.fps))); }
+async function prepare(t) {
+  const i = sceneAt(t), want = [];
+  for (const j of [i - 1, i]) { const s = ep.scenes[j]; if (!s || s.k !== 'clip' || s.audio) continue; const [, t1] = bounds(j); want.push(s.dir + 'f_' + String(clipIndex(s, Math.min(t, t1 - 0.02)) + 1).padStart(5, '0') + '.jpg'); }
+  for (const f of want) if (!clipCache.has(f)) { try { clipCache.set(f, await load(ep.base + f)); } catch (e) { clipCache.set(f, null); } }
+  if (clipCache.size > 40) for (const k of [...clipCache.keys()].slice(0, clipCache.size - 40)) if (!want.includes(k)) clipCache.delete(k);
+}
+window.Scene = { init, render: frame, sounds, prepare };
 })();

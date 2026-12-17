@@ -52,3 +52,13 @@ MAPS = {
         ("On August the thirtieth, Ramirez took a bus", 1, dict(focus="tucson", from_="losangeles", pins=[["losangeles", "Los Angeles", "", True], ["tucson", "Tucson, Arizona", "August 30, 1985", False]])),
     ],
 }
+
+# case 007 (from 007_USA_Jeffrey_Dahmer/video/hooks_entry.json)
+HOOKS["007"] = dict(page='fbi_handcuff', rects=[[107.0625, 540.0, 385.90625, 20]], pub='FBI  ·  SERIAL KILLERS, PART 7', quote='“A handcuff could be seen dangling from his wrist.”', who="The FBI's account of the night Jeffrey Dahmer was caught, July 22, 1991")
+MAPS["007"] = [
+    ('Monday, July the twenty-second, 1991.', 1, {'focus': 'milwaukee', 'zoom': 10.8, 'pins': [['milwaukee', 'Milwaukee, Wisconsin', 'July 22, 1991', False]]}),
+    ('Jeffrey Lionel Dahmer was born in Milwaukee', 1, {'focus': 'bath', 'from_': 'milwaukee', 'pins': [['milwaukee', 'Milwaukee', 'born 1960', True], ['bath', 'Bath Township, Ohio', '1968', False]]}),
+    ('In December 1981, the family sent him', 1, {'focus': 'westallis', 'from_': 'bath', 'zoom': 10.6, 'pins': [['bath', 'Ohio', '', True], ['westallis', 'West Allis', 'December 1981', False]]}),
+    ('After that, the killing came faster.', 1, {'focus': 'chicago', 'from_': 'milwaukee', 'zoom': 8.4, 'pins': [['milwaukee', 'Milwaukee', '', True], ['chicago', 'Chicago', 'June 30, 1991', False]]}),
+    ('Dahmer went to the Columbia Correctional Institution', 1, {'focus': 'portage', 'from_': 'milwaukee', 'zoom': 9.0, 'pins': [['milwaukee', 'Milwaukee', '', True], ['portage', 'Portage, Wisconsin', '1992 to 1994', False]]}),
+]
