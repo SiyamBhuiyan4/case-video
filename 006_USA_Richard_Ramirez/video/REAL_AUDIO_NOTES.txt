@@ -1,0 +1,18 @@
+CASE 006, RICHARD RAMIREZ: REAL AUDIO (checked 2026-12-16)
+
+Recordings of Richard Ramirez speaking exist (1985 to 1989 court footage, later prison interviews),
+but the known copies are owned by TV news stations, documentary makers (for example the 2021 Netflix series)
+and podcasts. None of them is public domain or under a free licence that allows commercial use.
+Do not use them: they bring copyright claims and strikes.
+
+Searched: Internet Archive (public domain and Creative Commons items) and Wikimedia Commons (audio files).
+Found on Internet Archive: only podcast episodes and unrelated uploads, mostly NC or ND licences. None is a real recording of the case.
+Wikimedia Commons: no audio of the case found.
+
+Used instead (the call style, see 000_MUST_READ.md step 5b):
+- Chapter 5: his words to reporters after the death sentence, 1989:
+  "Big deal. Death always went with the territory. See you in Disneyland."
+  Source: Los Angeles Magazine, 15 May 2017 (captured in video/sources/lamag_disney.png) and the Wikipedia record.
+  Spoken in a second voice with a telephone sound, on screen as "RE-ENACTED · WORDS FROM THE RECORD".
+
+If a free recording turns up later, put it in video/sfx/ and note its source and licence here.

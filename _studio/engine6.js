@@ -84,7 +84,12 @@ function focus(page, soft, rows, a, o) {
     const pad = 12 / s;
     ctx.save(); ctx.beginPath(); rows.forEach(r => ctx.rect(r.x - pad, r.y - pad * 0.6, r.w + pad * 2, r.h + pad * 1.6)); ctx.clip(); ctx.drawImage(page, 0, 0); ctx.restore();
   }
-  underline(rows, ease((a - o.zoomAt - 1.5) / 1.6), 7 / s);
+  if (ep.style >= 2) {                                 // style 2: a yellow marker sweeps across the quoted line
+    let left = rows.reduce((n, r) => n + r.w, 0) * ease((a - o.zoomAt - 1.4) / 1.4), pad = 6 / s;
+    ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(255,214,0,0.9)';
+    rows.forEach(r => { const w = Math.min(r.w, left); left -= w; if (w > 0) ctx.fillRect(r.x - pad, r.y - pad * 0.5, w + pad * 2, r.h + pad); });
+    ctx.globalCompositeOperation = 'source-over';
+  } else underline(rows, ease((a - o.zoomAt - 1.5) / 1.6), 7 / s);
   ctx.restore();
 }
 function header(t, t0, tag, s) {
@@ -95,6 +100,71 @@ function header(t, t0, tag, s) {
 
 const shotTimes = (s, c) => (s.shots || []).map(([i, off]) => (c.at[i] ?? c.t0) + off);
 
+// ---------- style 2 (case 006 on, STYLE = 2 in the story file): fast cuts, labels, name behind the person, headline cards, light leaks ----------
+// Cases 001-005 have no style in their episode file, so none of this changes them.
+const S2 = () => (ep.style || 1) >= 2;
+const YEL = '#ffd21f';
+let SHOT = null, BETWEEN = null;                      // SHOT: the current cut inside a scene; BETWEEN: drawn between the far and near 2.5D layers
+// framings a scene cuts through: wide, medium, close, detail (zoom, x, y: -1..1 = how far towards an edge)
+const FRAMINGS = [[1.0, 0, 0], [1.3, -0.6, -0.25], [1.62, 0.55, -0.35], [1.95, -0.35, 0.45], [1.32, 0.7, 0.3], [1.55, -0.7, -0.5]];
+const FACE_FRAMINGS = [[1.0, 0, 0], [1.14, 0, -0.15], [1.26, 0.12, -0.2], [1.08, -0.12, 0]];   // a person: stay on the upper part, never crop to a shirt
+const CUT_KINDS = ['scene', 'big', 'points', 'counter', 'photo', 'quote', 'headline'];
+const MONTHS = { JANUARY: 'JAN', FEBRUARY: 'FEB', MARCH: 'MAR', APRIL: 'APR', MAY: 'MAY', JUNE: 'JUN', JULY: 'JUL', AUGUST: 'AUG', SEPTEMBER: 'SEP', OCTOBER: 'OCT', NOVEMBER: 'NOV', DECEMBER: 'DEC' };
+// "AUGUST 31, 1985  ·  AROUND 7:45 AM" -> day "31 AUG 1985", rest "AROUND 7:45 AM"
+function parseDate(str) {
+  const [a, ...r] = String(str || '').split('·').map(x => x.trim()), m = /^([A-Z]+)\s+(\d{1,2}),\s*(\d{4})$/i.exec(a);
+  return { day: m && MONTHS[m[1].toUpperCase()] ? `${m[2]} ${MONTHS[m[1].toUpperCase()]} ${m[3]}` : a, rest: r.join(' · ') };
+}
+// date chip, top left: a red bar runs ahead and the date types in behind it
+function dateChip(t, t0, s, y = 150) {
+  const k = t - t0; if (k <= 0 || !s) return; sound('click', t0);
+  ctx.font = `800 46px ${SANS}`; const w = ctx.measureText(s).width + 44, p = out(k / 0.45), x = 60;
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 20; ctx.fillStyle = 'rgba(14,12,11,0.92)'; ctx.fillRect(x, y - 36, w * p, 72); ctx.shadowColor = 'transparent';
+  ctx.fillStyle = RED; ctx.fillRect(x + w * p - 10, y - 36, 10, 72);
+  ctx.beginPath(); ctx.rect(x, y - 40, w * p - 10, 80); ctx.clip(); text(s, x + 22, y + 2, 46, '#fff', SANS, 800, 'left'); ctx.restore();
+}
+// place name, bottom left, typed letter by letter
+function placeLabel(t, t0, s) {
+  const k = t - t0; if (k <= 0 || !s) return; const n = Math.min(s.length, Math.floor(k * 34)); if (!n) return;
+  ctx.save(); ctx.letterSpacing = '3px'; ctx.shadowColor = '#000'; ctx.shadowBlur = 14; ctx.fillStyle = RED; ctx.fillRect(60, 905, 6, 46);
+  text(s.toUpperCase().slice(0, n), 82, 930, 38, '#fff', SANS, 800, 'left'); ctx.restore();
+  if (k < s.length / 34 + 0.1) sound('type:' + Math.round(s.length / 34 * 10), t0);
+}
+// green digital clock under the date chip (the time keeps running)
+function lcdClock(t, c, timeStr, y = 245) {
+  const tm = /(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(timeStr || ''); if (!tm) return false;
+  const m0 = (+tm[1] % 12 + (/p/i.test(tm[3]) ? 12 : 0)) * 60 + +tm[2], m = m0 + Math.floor(Math.max(0, c.k - 0.8) / 1.6), hh = Math.floor(m / 60) % 24, mm = m % 60;
+  const a = out((c.k - 0.8) / 0.5); if (a <= 0) return true;
+  ctx.save(); ctx.globalAlpha = a; ctx.shadowColor = '#39ff6a'; ctx.shadowBlur = 22;
+  text('≈', 64, y + 2, 48, '#5dff86', SANS, 700, 'left'); text(`${(hh % 12) || 12}:${String(mm).padStart(2, '0')} ${hh < 12 ? 'AM' : 'PM'}`, 104, y, 52, '#5dff86', '"Courier New", monospace', 700, 'left'); ctx.restore();
+  for (let j = 1; j * 1.6 < c.dur; j++) sound('click', c.t0 + 0.8 + j * 1.6);
+  return true;
+}
+// a name tag: red plate with the name, a short yellow line under it (age, role)
+function nameTag(t, t0, name, sub, x, y, align = 'left') {
+  const k = t - t0; if (k <= 0) return; const p = out(k / 0.35); sound('whoosh', t0);
+  ctx.save(); ctx.font = `800 40px ${SANS}`; const w = ctx.measureText(name.toUpperCase()).width + 36, x0 = align === 'left' ? x - (1 - p) * 60 : x - w + (1 - p) * 60;
+  ctx.globalAlpha = clamp(k / 0.2); ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 18; ctx.fillStyle = 'rgba(190,20,28,0.95)'; ctx.fillRect(x0, y - 30, w, 60); ctx.shadowColor = 'transparent';
+  text(name.toUpperCase(), x0 + 18, y + 2, 40, '#fff', SANS, 800, 'left');
+  if (sub) type(t, t0 + 0.3, sub, align === 'left' ? x0 + 4 : x0 + w - 4 - ctx.measureText(sub).width, y + 58, 32, YEL, { left: true, cps: 40, cur: false });
+  ctx.restore();
+}
+// a key word that pops over the picture in big yellow letters
+function wordPop(t, t0, word, dur = 2.2) {
+  const k = t - t0; if (k <= 0 || k > dur) return; sound('hit', t0);
+  const a = Math.min(clamp(k / 0.12), clamp((dur - k) / 0.3)), sc = 1.25 - 0.25 * back(k / 0.35) + 0.03 * k;
+  let size = 170; ctx.font = `800 ${size}px ${SANS}`; const w = ctx.measureText(word).width; if (w > 1600) size *= 1600 / w;
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(W / 2, 470); ctx.scale(sc, sc); ctx.letterSpacing = '4px'; ctx.shadowColor = 'rgba(0,0,0,0.9)'; ctx.shadowBlur = 40;
+  text(word, 0, 0, size, YEL, SANS, 800); ctx.restore();
+}
+// a small "REAL PHOTO · ..." note, top right
+function realTag(t, t0, s) {
+  const a = out((t - t0) / 0.5); if (a <= 0 || !s) return;
+  ctx.save(); ctx.globalAlpha = a * 0.92; ctx.letterSpacing = '2px'; ctx.font = `700 26px ${SANS}`; const w = ctx.measureText(s.toUpperCase()).width;
+  ctx.fillStyle = 'rgba(10,9,8,0.75)'; ctx.fillRect(W - 76 - w, 96, w + 46, 44); ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(W - 58 - w, 118, 6, 0, TAU); ctx.fill();
+  text(s.toUpperCase(), W - 44, 119, 26, '#fff', SANS, 700, 'right'); ctx.restore();
+}
+
 async function init(canvas, data) {
   main = canvas; ctx = canvas.getContext('2d'); ep = data;
   for (const [k, p] of Object.entries(ep.images)) img[k] = await load(ep.base + p);
@@ -103,7 +173,9 @@ async function init(canvas, data) {
     ep.geo = await (await fetch('maps/index.json')).json();
     const need = new Set(ep.scenes.filter(s => s.k === 'map').flatMap(s => s.pins.map(p => p[0]).concat(s.from_ || [])));
     const layers = [ep.geo.base, ...[...need].flatMap(k => ep.geo.places[k].levels)];
-    for (const l of layers) maps[l.file] = feather(await load('maps/' + l.file), l === ep.geo.base ? 0 : 90);
+    for (const l of layers) { let im = await load('maps/' + l.file);
+      if (S2()) { let mk = null; try { mk = await load('maps/mask/' + l.file.replace(/\.jpg$/, '.png')); } catch (e) { /* no mask: only black is removed */ } im = unblack(im, mk); }
+      maps[l.file] = feather(im, l === ep.geo.base ? 0 : 90); }
   }
   for (const s of ep.scenes) if (s.id && !src[s.id]) {
     const page = await load(`${ep.base}sources/${s.id}.png`), meta = await (await fetch(`${ep.base}sources/${s.id}.json`)).json();
@@ -123,6 +195,11 @@ async function init(canvas, data) {
   snow = canv(256, 256); g = snow.getContext('2d'); const sd = g.createImageData(256, 256); let q = 11; for (let i = 0; i < sd.data.length; i += 4) { q = (q * 16807) % 2147483647; sd.data[i] = sd.data[i + 1] = sd.data[i + 2] = q % 255; sd.data[i + 3] = 255; } g.putImageData(sd, 0, 0);
   assignVariety();
 }
+// style 2: satellite tiles with no data come back pure black; make them see-through so the ocean colour shows instead of black blocks
+// mk: maps/mask/<name>.png from clean_maps.py (white = real imagery, black = blank, flat or smeared tiles)
+function unblack(im, mk) { const c = canv(im.width, im.height), g = c.getContext('2d'); g.drawImage(im, 0, 0); const d = g.getImageData(0, 0, c.width, c.height), p = d.data;
+  let m = null; if (mk) { const mc = canv(im.width, im.height), mg = mc.getContext('2d'); mg.drawImage(mk, 0, 0, im.width, im.height); m = mg.getImageData(0, 0, im.width, im.height).data; }
+  for (let i = 0; i < p.length; i += 4) { if (p[i] + p[i + 1] + p[i + 2] < 40) p[i + 3] = 0; else if (m) p[i + 3] = m[i]; } g.putImageData(d, 0, 0); return c; }
 function feather(im, m) {
   if (!m) return im;
   const c = canv(im.width, im.height), g = c.getContext('2d'); g.drawImage(im, 0, 0); g.globalCompositeOperation = 'destination-out';
@@ -139,23 +216,26 @@ const LOOKS = {
 const LOOK_NAMES = Object.keys(LOOKS), MOVES = ['in', 'panL', 'out', 'panR', 'rise', 'drift'], FXS = ['beam', 'rain', 'dust', 'scan', 'flicker', 'fog', 'bokeh', 'none'];
 const BOARDS = ['desk', 'cork', 'tags', 'crt', 'strips'], POINTS = ['left', 'right', 'center'], BIGS = ['slam', 'glitch', 'wipe'], FRAMES = ['plain', 'polaroid', 'clip', 'tape', 'film'];
 const TRANS = ['fade', 'zoom', 'wipe', 'flash', 'slide', 'glitch', 'iris', 'static'], CRTS = ['green', 'amber'];
+const TRANS2 = ['leak', 'whip', 'leak2', 'zoom', 'glitch', 'whip2'];   // style 2: light leaks and whip pans between scenes, hard cuts inside them
 function assignVariety() {
   const bags = {};
   const pick = (cat, list) => { const b = bags[cat] = bags[cat] || { rest: [], last: null, round: 0 };
     if (!b.rest.length) { b.round++; b.rest = list.map((x, j) => [rnd(ep.seed * 31 + j * 17 + b.round * 101 + cat.length * 7), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]); if (b.rest[0] === b.last && b.rest.length > 1) b.rest.push(b.rest.shift()); }
     return b.last = b.rest.shift(); };
   ep.scenes.forEach((s, i) => { const v = s._v = { look: pick('look', LOOK_NAMES), move: pick('move', MOVES), fx: pick('fx', FXS) };
-    if (i) v.trans = pick('trans', TRANS);
+    if (i) v.trans = pick('trans', S2() ? TRANS2 : TRANS);
     if (s.k === 'board') { v.board = s.style || pick('board', BOARDS); v.crt = pick('crt', CRTS); }
     if (s.k === 'points') v.points = pick('points', POINTS);
     if (s.k === 'big') v.big = pick('big', BIGS);
+    if (s.k === 'photo' && S2()) v.look = 'noir';
     if (s.k === 'photo') { v.frame = pick('frame', FRAMES); v.deep = !s.circle && !s.side && hasDepth(s.img) && pick('deep', [true, true, false]); } });
 }
 const graded = {};
 function gradedBg(key, look, sharp) {
   const id = key + '|' + look + '|' + (sharp ? 1 : 0); if (graded[id]) return graded[id];
   const im = sharp ? img[key] : soft[key], w = sharp ? 1440 : 960, h = sharp ? 810 : 540, c = canv(w, h), g = c.getContext('2d'), s = Math.max(w / im.width, h / im.height);
-  g.filter = LOOKS[look] || 'none'; g.drawImage(im, w / 2 - im.width * s / 2, h / 2 - im.height * s / 2, im.width * s, im.height * s);
+  const fy = (ep.focus || {})[key] ?? 0.5, ih = im.height * s, y = Math.min(0, Math.max(h - ih, h / 2 - ih * fy));
+  g.filter = LOOKS[look] || 'none'; g.drawImage(im, w / 2 - im.width * s / 2, y, im.width * s, ih);
   const ks = Object.keys(graded); if (ks.length >= 24) { graded[ks[0]].width = graded[ks[0]].height = 0; delete graded[ks[0]]; }
   return graded[id] = c;
 }
@@ -215,7 +295,8 @@ function depthLayers(key, look, sharp) {
   if (layerCache.has(id)) { const v = layerCache.get(id); layerCache.delete(id); layerCache.set(id, v); return v; }
   if (!scratch) scratch = { full: canv(LW, LH), dep: canv(LW, LH), smear: canv(LW, LH), mid: canv(LW, LH), near: canv(LW, LH), f: canv(LW, LH) };
   const X = scratch, src = img[key], D = depthImg[key], g2 = c => { const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.filter = 'none'; g.clearRect(0, 0, LW, LH); return g; };
-  const cover = (g, im, filter) => { const s = Math.max(LW / im.width, LH / im.height); g.filter = filter || 'none'; g.drawImage(im, LW / 2 - im.width * s / 2, LH / 2 - im.height * s / 2, im.width * s, im.height * s); g.filter = 'none'; };
+  const fy = (ep.focus || {})[key] ?? 0.5;            // a tall photo: keep this height of it in frame (0 = top), e.g. the face in a mug shot
+  const cover = (g, im, filter) => { const s = Math.max(LW / im.width, LH / im.height), h = im.height * s, y = Math.min(0, Math.max(LH - h, LH / 2 - h * fy)); g.filter = filter || 'none'; g.drawImage(im, LW / 2 - im.width * s / 2, y, im.width * s, h); g.filter = 'none'; };
   cover(g2(X.full), src, (LOOKS[look] || 'none') + (sharp ? '' : ' blur(2px)'));
   const dg = g2(X.dep); cover(dg, D, 'blur(2px)'); const dd = dg.getImageData(0, 0, LW, LH).data;
   { const g = g2(X.smear); g.filter = 'blur(26px)'; g.drawImage(X.full, 0, 0); g.filter = 'none'; }
@@ -233,11 +314,12 @@ function depthLayers(key, look, sharp) {
 }
 function drawDepth(key, look, move, k, sharp) {
   const L = depthLayers(key, look, sharp), d = Math.min(k, 12) / 12, [s, dx, dy] = camMove(move, k, { width: LW, height: LH });
-  for (const [c, p] of L) {
+  L.forEach(([c, p], j) => {
     const push = move === 'in' ? 0.09 * d : move === 'out' ? 0.09 * (1 - d) : move === 'drift' ? 0.05 * d : 0.03;
     const sc = s * (1 + p * push), ox = dx * (1 + p * 0.85), oy = dy * (1 + p * 0.45);
+    if (j === 1 && BETWEEN) { const f = ctx.filter; ctx.filter = 'none'; BETWEEN(); ctx.filter = f; }   // e.g. a name behind the person
     ctx.drawImage(c, W / 2 - LW * sc / 2 + ox, H / 2 - LH * sc / 2 + oy, LW * sc, LH * sc);
-  }
+  });
 }
 const hasDepth = key => !!(key && depthImg[key] && img[key]);
 // a real photograph (graded, camera moving; in 2.5D when it has a depth map) or a drawn background, darkened so text reads on top of it
@@ -246,9 +328,19 @@ function backdrop(t, k, key, shade = 0.6, sharp = false) {
   ctx.fillStyle = '#0d0b0a'; ctx.fillRect(0, 0, W, H);
   if (!key) return;
   if (key.startsWith('gen:')) { GEN[key.slice(4)](t, k); ctx.fillStyle = `rgba(8,8,12,${shade * 0.35})`; ctx.fillRect(0, 0, W, H); overlay(v.fx === 'beam' ? 'dust' : v.fx, t); return; }
+  ctx.save();
+  if (SHOT) {                                         // style 2: a new framing (and maybe a new photo) every cut, a slow push inside the cut
+    if (cur && cur.bgs && cur.bgs.length && key === cur.bg) key = cur.bgs[SHOT.n % cur.bgs.length];
+    const [z0, fx, fy] = SHOT.f, z = z0 * (1 + 0.03 * SHOT.k);
+    ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2 - fx * W / 2 * (1 - 1 / z) * 0.9, -H / 2 - fy * H / 2 * (1 - 1 / z) * 0.9);
+    if (SHOT.pull && SHOT.k < 0.3) ctx.filter = `blur(${(1 - SHOT.k / 0.3) * 12}px)`;   // focus pull: blurred, then sharp
+    k = SHOT.k * 1.6 + SHOT.n * 3;
+  }
   if (hasDepth(key)) drawDepth(key, v.look, v.move, k, sharp);
   else { const im = gradedBg(key, v.look, sharp), [s, dx, dy] = camMove(v.move, k, im);
-    ctx.drawImage(im, W / 2 - im.width * s / 2 + dx, H / 2 - im.height * s / 2 + dy, im.width * s, im.height * s); }
+    if (BETWEEN) { ctx.drawImage(im, W / 2 - im.width * s / 2 + dx, H / 2 - im.height * s / 2 + dy, im.width * s, im.height * s); ctx.filter = 'none'; BETWEEN(); }
+    else ctx.drawImage(im, W / 2 - im.width * s / 2 + dx, H / 2 - im.height * s / 2 + dy, im.width * s, im.height * s); }
+  ctx.restore();
   ctx.fillStyle = `rgba(12,10,9,${shade})`; ctx.fillRect(0, 0, W, H);
   overlay(v.fx, t);
 }
@@ -399,12 +491,12 @@ function map(s, c) {
   else { const start = merc(39.5, -98); const b = 1 - Math.pow(1 - a, 2.2); Z = lerp(4.35, zEnd, a); cam = [lerp(start[0], to[0], b), lerp(start[1], to[1], b)]; }
   Z += 0.035 * Math.max(0, c.k - flight);
   const S = 2 ** Z, sx = x => W / 2 + (x - cam[0]) * S, sy = y => H / 2 + (y - cam[1]) * S;
-  ctx.fillStyle = '#0a1018'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = S2() ? '#16222b' : '#0a1018'; ctx.fillRect(0, 0, W, H);   // style 2: ocean colour, so sea with no satellite tiles does not show as black blocks
   const layers = [ep.geo.base, ...[...new Set([s.from_, ...s.pins.map(p => p[0])].filter(Boolean))].flatMap(k => P(k).levels)].sort((p, q) => p.z - q.z);
   for (const l of layers) { const k = 2 ** (Z - l.z), alpha = l.z === 5 ? 1 : clamp((Z - (l.z - 1.9)) / 0.8); if (alpha <= 0) continue;
     const x = sx(l.x0 * 256 / 2 ** l.z), y = sy(l.y0 * 256 / 2 ** l.z), w = l.w * k, h = l.h * k; if (x > W || y > H || x + w < 0 || y + h < 0) continue;
-    ctx.globalAlpha = alpha; ctx.drawImage(maps[l.file], x, y, w, h); ctx.globalAlpha = 1; }
-  ctx.fillStyle = 'rgba(8,14,26,0.30)'; ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = alpha; if (S2()) ctx.filter = 'saturate(0.45) brightness(0.6) contrast(1.2)'; ctx.drawImage(maps[l.file], x, y, w, h); ctx.filter = 'none'; ctx.globalAlpha = 1; }
+  ctx.fillStyle = S2() ? 'rgba(10,26,48,0.38)' : 'rgba(8,14,26,0.30)'; ctx.fillRect(0, 0, W, H);   // style 2: a dark night map, the red pins and labels glow on it
   if (from) { const p = ease((a - 0.1) / 0.8), mx = (from[0] + to[0]) / 2, my = (from[1] + to[1]) / 2 - Math.hypot(to[0] - from[0], to[1] - from[1]) * 0.22;
     ctx.strokeStyle = '#ff3b30'; ctx.lineWidth = 7; ctx.setLineDash([22, 14]); ctx.lineDashOffset = -c.t * 30; ctx.shadowColor = '#ff3b30'; ctx.shadowBlur = 16; ctx.beginPath();
     for (let q = 0; q <= p + 0.001; q += 0.02) { const u = 1 - q, x = u * u * from[0] + 2 * u * q * mx + q * q * to[0], y = u * u * from[1] + 2 * u * q * my + q * q * to[1]; q ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y)); } ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur = 0; }
@@ -489,6 +581,17 @@ const SCENES = {
     const deep = hasDepth(s.bg); backdrop(c.t, c.k, s.bg, deep ? 0.32 : 0.55, deep);
     ctx.fillStyle = deep ? 'rgba(10,18,40,0.38)' : 'rgba(10,18,40,0.5)'; ctx.fillRect(0, 0, W, H);
     const shots = shotTimes(s, c);
+    if (S2()) {                                       // style 2: date chip, green clock, place typed bottom left, names as tags
+      const d = parseDate(s.date); dateChip(c.t, c.t0 + 0.15, d.day);
+      realTag(c.t, c.t0 + 0.6, s.tag);
+      if (!lcdClock(c.t, c, d.rest) && d.rest) type(c.t, c.t0 + 0.7, d.rest, 64, 228, 32, YEL, { left: true, cps: 40, cur: false });
+      const caps = s.cap || [], place = s.place || caps[0], names = s.place ? caps : caps.slice(1);
+      placeLabel(c.t, c.t0 + 0.9, place);
+      names.forEach((l, i) => { const [nm, ...rest] = l.split(/,\s*/), sub = rest.map(x => /^\d+$/.test(x) ? x + ' YEARS OLD' : x.toUpperCase()).join('  ·  ');   // "Peter Pan, 66, is killed" -> PETER PAN / 66 YEARS OLD · IS KILLED
+        nameTag(c.t, dueAt(c, i, names.length, 1.8, 1.6), nm, sub, 60, 690 - (names.length - 1 - i) * 118); });
+      shots.forEach(a => { sound('shot', a); const dd = c.t - a; if (dd < 0) return; if (dd < 0.07) { ctx.fillStyle = 'rgba(255,240,215,0.9)'; ctx.fillRect(0, 0, W, H); } else if (dd < 1.1) { ctx.fillStyle = `rgba(0,0,0,${0.92 * (1 - Math.max(0, dd - 0.55) / 0.55)})`; ctx.fillRect(0, 0, W, H); } });
+      return;
+    }
     if (s.date) type(c.t, c.t0 + 0.3, s.date, W / 2, 130, 58, PAPER, { plate: RED });
     const tm = /(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(s.date || '');   // a time of night in the date: a clock in the corner keeps running
     if (tm) { const m0 = (+tm[1] % 12 + (/p/i.test(tm[3]) ? 12 : 0)) * 60 + +tm[2] - 4, m = m0 + Math.floor(Math.max(0, c.k) / 1.6), hh = Math.floor(m / 60) % 24, mm = m % 60;
@@ -502,14 +605,29 @@ const SCENES = {
   counter(s, c) {
     backdrop(c.t, c.k, s.bg, 0.76);
     const n = s.items.length;
-    s.items.forEach(([num, label], i) => { const t0 = dueAt(c, i, n, 0.3, 1.2), k = c.t - t0; if (k < 0) return; sound('hit', t0);
-      const x = W / 2 + (i - (n - 1) / 2) * (1700 / n), v = Math.round(num * out(k / 1.1));
-      ctx.save(); ctx.globalAlpha = out(k / 0.3); ctx.shadowColor = '#000'; ctx.shadowBlur = 30; text(String(v) + (s.plus && i === s.plus - 1 ? '+' : ''), x, 480, 250, i % 2 ? '#fff' : '#ff5248', SANS, 800);
+    s.items.forEach(([num, label, fmt], i) => { const t0 = dueAt(c, i, n, 0.3, 1.2), k = c.t - t0; if (k < 0) return; sound('hit', t0);
+      const f = fmt || {}, x = W / 2 + (i - (n - 1) / 2) * (1700 / n), v = (num * out(k / 1.1)).toFixed(f.dec || 0);   // fmt: {pre: '$', suf: 'M', dec: 1}
+      ctx.save(); ctx.globalAlpha = out(k / 0.3); ctx.shadowColor = '#000'; ctx.shadowBlur = 30; text((f.pre || '') + v + (f.suf || '') + (s.plus && i === s.plus - 1 ? '+' : ''), x, 480, 250, i % 2 ? '#fff' : '#ff5248', SANS, 800);
       ctx.fillStyle = GOLD; ctx.fillRect(x - 100 * out(k / 0.6), 630, 200 * out(k / 0.6), 6);
       wrap(label, 44, SANS, 700, 1500 / n).forEach((r, j) => text(r, x, 696 + j * 52, 44, '#fff', SANS, 700)); ctx.restore(); });
     if (s.title) type(c.t, c.t0 + 0.2, s.title, W / 2, 200, 54, GOLD);
   },
   photo(s, c) {
+    if (S2() && hasDepth(s.img)) {   // style 2: full screen 2.5D, the name fades in BEHIND the person, a name tag and a REAL PHOTO note
+      if (s.name) BETWEEN = () => { const a = clamp((c.k - 0.3) / 1.0); if (a <= 0) return; ctx.save(); ctx.globalAlpha = a * 0.96; ctx.letterSpacing = '6px';
+        let size = 190; ctx.font = `800 ${size}px ${SANS}`; const nm = s.name.toUpperCase(), w = ctx.measureText(nm).width + 6 * nm.length; if (w > 1600) size *= 1600 / w;
+        ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 30; text(s.name.toUpperCase(), W / 2, 300, size, '#fff', SANS, 800); ctx.restore(); };
+      backdrop(c.t, c.k, s.img, 0.1, true); BETWEEN = null; sound('shutter', c.t0 + 0.05);
+      const g = ctx.createLinearGradient(0, H * 0.5, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.8)'); ctx.fillStyle = g; ctx.fillRect(0, H * 0.5, W, H * 0.5);
+      realTag(c.t, c.t0 + 0.4, s.tag);
+      const lines = s.side || s.cap || [];
+      if (lines.length) nameTag(c.t, c.t0 + 1.2, lines[0], lines.slice(1, 2).join(''), 60, 760);
+      const more = lines.slice(2);                     // further facts: one at a time on the same line
+      more.forEach((l, i) => { const d0 = dueAt(c, i, more.length, 2.4, 1.6), d1 = i + 1 < more.length ? dueAt(c, i + 1, more.length, 2.4, 1.6) : 1e9;
+        if (c.t >= d0 && c.t < d1) type(c.t, d0, l, 64, 880, 34, PAPER, { left: true, cps: 40, plate: 'rgba(12,10,9,0.85)', max: 1100 }); });
+      (s.stamps || []).forEach((l, i) => stamp(c.t, dueAt(c, i, s.stamps.length, 1.6, 1.2), l, i % 2 ? 1580 : 1500, 230 + i * 120, 58, i % 2 ? 0.07 : -0.06));
+      return;
+    }
     if (s._v && s._v.deep) {      // 2.5D: the photo itself fills the screen and the camera moves through it
       backdrop(c.t, c.k, s.img, 0.12, true); sound('shutter', c.t0 + 0.05); sound('whoosh', c.t0 + 0.1);
       const g = ctx.createLinearGradient(0, H * 0.55, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.78)'); ctx.fillStyle = g; ctx.fillRect(0, H * 0.55, W, H * 0.45);
@@ -592,6 +710,48 @@ const SCENES = {
     for (let l = 1; l < 6; l++) sound('pin', c.t0 + l * Math.max(4, c.dur * 0.6) / 6);
     (s.cap || []).forEach((l, i) => { const due = dueAt(c, i, s.cap.length, 1, 2.5), next = s.cap[i + 1] ? dueAt(c, i + 1, s.cap.length, 1, 2.5) : 1e9; if (c.t >= due && c.t < next) type(c.t, due, l, W / 2, 950, 42, PAPER, { plate: INK }); });
     type(c.t, c.t0 + 0.3, s.title, W / 2, 72, 48, GOLD);
+  },
+  // style 2: a real headline as a card (publisher, the headline word for word, key words marked in yellow), optionally a real photo beside it
+  headline(s, c) {
+    backdrop(c.t, c.k, s.bg, 0.8); vignette(0.6);
+    sound('paper', c.t0 + 0.05); sound('marker', c.t0 + 1.1);
+    const im = s.img && img[s.img], cw = im ? 1040 : 1260, cx = im ? 640 : W / 2, a = out(c.k / 0.5), z = 1 + 0.012 * Math.min(c.k, 10);
+    let size = 76, rows = wrap(s.title, size, SERIF, 700, cw - 120); while (rows.length > 4 && size > 50) rows = wrap(s.title, size -= 4, SERIF, 700, cw - 120);
+    const lh = size * 1.22, ch = 190 + rows.length * lh + 70;
+    ctx.save(); ctx.translate(cx, 500 + (1 - a) * 80); ctx.scale(z, z); ctx.rotate(-0.018); ctx.globalAlpha = a;
+    ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = 60; ctx.shadowOffsetY = 26; ctx.fillStyle = '#f5f2ea'; ctx.fillRect(-cw / 2, -ch / 2, cw, ch); ctx.shadowColor = 'transparent';
+    ctx.letterSpacing = '3px'; text(s.pub.toUpperCase(), -cw / 2 + 60, -ch / 2 + 70, 30, '#b3121b', SANS, 800, 'left'); ctx.letterSpacing = '0px';
+    ctx.fillStyle = 'rgba(20,18,16,0.18)'; ctx.fillRect(-cw / 2 + 60, -ch / 2 + 108, cw - 120, 2);
+    const mark = new Set((s.mark || []).map(w => w.toLowerCase())), y0 = -ch / 2 + 170 + size * 0.5, hp = ease((c.k - 1.1) / 0.9);
+    rows.forEach((r, j) => { const y = y0 + j * lh; let x = -cw / 2 + 60; ctx.font = `700 ${size}px ${SERIF}`; const sp = ctx.measureText(' ').width;
+      r.split(' ').forEach(wd => { const w = ctx.measureText(wd).width, bare = wd.replace(/[^A-Za-z0-9’'-]/g, '').toLowerCase();
+        if (mark.has(bare) && hp > 0) { ctx.fillStyle = 'rgba(255,214,0,0.85)'; ctx.fillRect(x - 6, y - size * 0.52, (w + 12) * hp, size * 1.02); }
+        text(wd, x, y, size, '#151311', SERIF, 700, 'left'); x += w + sp; }); });
+    if (s.date) text(s.date, -cw / 2 + 60, ch / 2 - 48, 26, 'rgba(20,18,16,0.6)', MONO, 400, 'left');
+    ctx.restore();
+    if (im) { const k2 = c.k - 0.5; if (k2 > 0) { frameBox(im, 1500, 470, 560, 640, k2, 'polaroid'); if (s.who) nameTag(c.t, c.t0 + 1.4, s.who, s.whoSub || '', 1240, 840); } }
+    text('COURTESY: ' + s.pub.toUpperCase(), W - 36, H - 128, 22, 'rgba(255,255,255,0.75)', SANS, 600, 'right');
+  },
+  // words from the record heard as a phone call (re-enacted in a second voice with a telephone sound; always labelled, never a face)
+  call(s, c) {
+    backdrop(c.t, c.k, s.bg, 0.88); ctx.fillStyle = 'rgba(3,5,9,0.6)'; ctx.fillRect(0, 0, W, H);
+    sound('pickup', c.t0 + 0.02); sound('hangup', c.t0 + Math.max(0.5, c.dur - 1.0));
+    const a = out(c.k / 0.5), live = c.k < c.dur - 1.0, sec = Math.floor(Math.max(0, c.k));
+    ctx.save(); ctx.globalAlpha = a;
+    ctx.fillStyle = 'rgba(10,10,12,0.9)'; ctx.beginPath(); ctx.roundRect(W / 2 - 560, 150, 1120, 700, 36); ctx.fill();
+    ctx.strokeStyle = 'rgba(236,228,210,0.18)'; ctx.lineWidth = 2; ctx.stroke();
+    if (!live || Math.floor(c.t * 2) % 2 === 0) { ctx.fillStyle = live ? '#ff3b30' : '#777'; ctx.beginPath(); ctx.arc(W / 2 - 250, 232, 13, 0, TAU); ctx.fill(); }
+    text(live ? 'CALL CONNECTED' : 'CALL ENDED', W / 2 - 220, 233, 34, live ? '#ff5248' : '#999', MONO, 700, 'left');
+    text(`${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`, W / 2 + 440, 233, 40, PAPER, MONO, 700, 'right');
+    ctx.fillStyle = 'rgba(236,228,210,0.12)'; ctx.fillRect(W / 2 - 480, 285, 960, 2);
+    let sz = 76; ctx.font = `800 ${sz}px ${SANS}`; const w = ctx.measureText(s.who).width; if (w > 960) sz *= 960 / w;
+    text(s.who, W / 2, 380, sz, '#fff', SANS, 800);
+    if (s.when) text(s.when, W / 2, 458, 36, GOLD, MONO, 400);
+    const n = 56, bw = 12, gap = 6, x0 = W / 2 - n * (bw + gap) / 2;
+    for (let i = 0; i < n; i++) { const env = live ? 0.25 + 0.75 * Math.abs(Math.sin(c.t * 7.3 + i * 0.5) * Math.sin(c.t * 2.1 + i * 0.23)) : 0.04, h = 10 + 150 * env * (0.5 + 0.5 * rnd(i + Math.floor(c.t * 12) * 57));
+      ctx.fillStyle = i % 9 === 4 ? '#ff5248' : 'rgba(236,228,210,0.85)'; ctx.fillRect(x0 + i * (bw + gap), 610 - h / 2, bw, h); }
+    ctx.restore();
+    type(c.t, c.t0 + 0.4, s.note || 'RE-ENACTED  ·  WORDS FROM THE RECORD', W / 2, 800, 30, GOLD, { plate: 'rgba(0,0,0,0.6)', cps: 50 });
   },
   // teaser before the opening: the strongest pictures of the case in hard cuts, then the case name
   montage(s, c) {
@@ -685,12 +845,29 @@ const sceneAt = t => { let i = 0; while (i + 1 < ep.scenes.length && t >= ep.lin
 const bounds = i => [i ? ep.lines[ep.scenes[i].from] : 0, i + 1 < ep.scenes.length ? ep.lines[ep.scenes[i + 1].from] : ep.t_end];
 function drawScene(i, t) {
   const s = ep.scenes[i], [t0, t1] = bounds(i), at = ep.lines.slice(s.from, s.to).map(x => x + 0.2);
-  cur = s; ctx.save();
-  if (t1 - t0 > 7 && !NO_PUNCH.includes(s.k)) { const k = t - t0, seg = Math.floor(k / 4), z = seg % 2 ? 1 + 0.045 * out((k - seg * 4) / 0.14) : 1 + 0.045 * (1 - out((k - seg * 4) / 0.14)) * (seg > 0);
+  cur = s; ctx.save(); SHOT = null;
+  if (S2() && CUT_KINDS.includes(s.k)) {               // style 2: the picture cuts to a new framing every 1.9 s (opening) or 2.7 s, like a real edit
+    const len = s.shot || (ep.seed === 1 && t0 < 75 ? 1.9 : 2.7), k = t - t0, n = Math.floor(k / len), face = s.k === 'photo';
+    const list = face ? FACE_FRAMINGS : FRAMINGS, off = Math.floor(rnd(i * 13 + ep.seed) * list.length);
+    SHOT = { n, k: k - n * len, f: list[(n + (n ? off : 0)) % list.length], pull: n === 0 ? i < 4 : n % 3 === 1 };
+    for (let j = 1; j * len < t1 - t0 - 0.6; j++) if (j % 4 === 0) sound('whoosh', t0 + j * len);   // a whoosh on about one cut in four, not every cut
+  }
+  if (S2() && s.word) { const [wd, li] = Array.isArray(s.word) ? s.word : [s.word, 0]; SCENES[s.k](s, { t, k: t - t0, dur: t1 - t0, t0, at }); SHOT = null;
+    wordPop(t, (at[li] ?? t0) + 0.6, wd); ctx.restore(); return; }
+  if (!S2() && t1 - t0 > 7 && !NO_PUNCH.includes(s.k)) { const k = t - t0, seg = Math.floor(k / 4), z = seg % 2 ? 1 + 0.045 * out((k - seg * 4) / 0.14) : 1 + 0.045 * (1 - out((k - seg * 4) / 0.14)) * (seg > 0);
     ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2); }
-  SCENES[s.k](s, { t, k: t - t0, dur: t1 - t0, t0, at }); ctx.restore();
+  SCENES[s.k](s, { t, k: t - t0, dur: t1 - t0, t0, at }); SHOT = null; ctx.restore();
 }
-const TR = 0.5, NO_PUNCH = ['map', 'source', 'doc', 'hook', 'outro', 'montage', 'next', 'title'];
+// style 2 transitions: a light-leak burn (orange, or red-pink) and a whip pan with motion blur
+function leak(p, warm) {
+  const a = clamp(1 - Math.abs(p - 0.45) * 2.3); if (a <= 0) return;
+  const x = lerp(-W * 0.6, W * 1.2, p), g = ctx.createLinearGradient(x - 900, 0, x + 900, H * 0.4);
+  const c1 = warm ? '255,120,20' : '255,50,90', c2 = warm ? '255,226,90' : '255,160,90';
+  g.addColorStop(0, `rgba(${c1},0)`); g.addColorStop(0.4, `rgba(${c1},${0.85 * a})`); g.addColorStop(0.6, `rgba(${c2},${0.95 * a})`); g.addColorStop(1, `rgba(${c2},0)`);
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = `rgba(255,240,210,${0.55 * a * a})`; ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+const TR = 0.5, NO_PUNCH = ['map', 'source', 'doc', 'hook', 'outro', 'montage', 'next', 'title', 'call'];
 function frame(t) {
   const i = sceneAt(t), [t0] = bounds(i), k = t - t0, now = ep.scenes[i].k;
   if (i > 0 && k < TR) {
@@ -698,7 +875,10 @@ function frame(t) {
     const p = ease(k / TR), kind = ['hook', 'montage'].includes(ep.scenes[i - 1].k) ? 'flash' : (ep.scenes[i]._v && ep.scenes[i]._v.trans) || 'fade';
     if (kind !== 'fade') sound(kind === 'flash' ? 'shutter' : kind === 'glitch' || kind === 'static' ? 'glitch' : 'whoosh', t0);
     ctx.drawImage(prevCanvas, 0, 0); ctx.save();
-    if (kind === 'fade') { ctx.globalAlpha = p; layer(i, t); }
+    if (kind === 'leak' || kind === 'leak2') { if (p > 0.42) layer(i, t); leak(p, kind === 'leak'); }
+    else if (kind === 'whip' || kind === 'whip2') { const d = kind === 'whip' ? 1 : -1, b = Math.sin(Math.PI * p) * 26; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+      ctx.filter = `blur(${b}px)`; ctx.drawImage(prevCanvas, -d * p * W, 0); ctx.translate(d * (1 - p) * W, 0); layer(i, t); ctx.filter = 'none'; }
+    else if (kind === 'fade') { ctx.globalAlpha = p; layer(i, t); }
     else if (kind === 'zoom') { ctx.globalAlpha = p; ctx.translate(W / 2, H / 2); ctx.scale(1.12 - 0.12 * p, 1.12 - 0.12 * p); ctx.translate(-W / 2, -H / 2); layer(i, t); }
     else if (kind === 'wipe') { ctx.beginPath(); ctx.moveTo(-300, 0); ctx.lineTo(p * (W + 600) - 300, 0); ctx.lineTo(p * (W + 600) - 600, H); ctx.lineTo(-300, H); ctx.clip(); layer(i, t); ctx.restore(); ctx.save(); ctx.strokeStyle = RED; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(p * (W + 600) - 300, 0); ctx.lineTo(p * (W + 600) - 600, H); ctx.stroke(); }
     else if (kind === 'slide') { ctx.drawImage(prevCanvas, -p * W * 0.25, 0); ctx.translate((1 - p) * W, 0); layer(i, t); ctx.restore(); ctx.save(); ctx.fillStyle = `rgba(0,0,0,${0.5 * (1 - p)})`; ctx.fillRect((1 - p) * W - 40, 0, 40, H); }

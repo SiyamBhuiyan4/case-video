@@ -8,6 +8,8 @@ HOOKS = {
                 quote="“Linked to at least 30 murders.”", who="Ted Bundy, across the United States"),
     "005": dict(page="cnn_hook", rects=[[179, 540, 369, 18], [138, 558, 52, 18]], pub="CNN  ·  5 November 2003",
                 quote="“I killed so many women, I have a hard time keeping them straight.”", who="Gary Ridgway, in his statement to the court"),
+    "006": dict(page="lamag_hook", rects=[[245, 540, 199, 24]], pub="LOS ANGELES MAGAZINE  ·  15 May 2017",
+                quote="“He looked right at me.”", who="James Romero, 13, the night he saw the Night Stalker"),
 }
 # (text at the start of the narration line to cover, number of lines, map scene)
 MAPS = {
@@ -39,5 +41,14 @@ MAPS = {
         ("Near Seattle's airport ran", 1, dict(focus="seatac", zoom=11.2, pins=[["seatac", "The Strip", "Pacific Highway South", False]])),
         ("On July the fifteenth, 1982", 1, dict(focus="kent", from_="seatac", zoom=11.2, pins=[["seatac", "The Strip", "", True], ["kent", "Kent", "July 15, 1982", False]])),
         ("Ridgway is held at", 1, dict(focus="wallawalla", from_="seattle", pins=[["wallawalla", "Walla Walla", "Washington State Penitentiary", False]])),
+    ],
+    "006": [
+        ("Saturday, August the thirty-first, 1985.", 1, dict(focus="boyleheights", zoom=10.4, pins=[["boyleheights", "East Los Angeles", "August 31, 1985", False]])),
+        ("Ricardo Leyva Muñoz Ramirez was born", 1, dict(focus="elpaso", pins=[["elpaso", "El Paso, Texas", "born 1960", False]])),
+        ("In 1982, at twenty-two, he moved", 1, dict(focus="losangeles", from_="elpaso", pins=[["elpaso", "El Paso", "", True], ["losangeles", "Los Angeles", "1982", False]])),
+        ("On March the seventeenth, 1985, he waited", 1, dict(focus="rosemead", zoom=11.0, pins=[["rosemead", "Rosemead", "March 17, 1985", False]])),
+        ("Then he went north. On August the eighteenth", 1, dict(focus="sanfrancisco", from_="losangeles", pins=[["losangeles", "Los Angeles", "", True], ["sanfrancisco", "San Francisco", "August 18, 1985", False]])),
+        ("On August the twenty-fourth, he drove", 1, dict(focus="missionviejo", from_="losangeles", zoom=10.8, pins=[["losangeles", "Los Angeles", "", True], ["missionviejo", "Mission Viejo", "August 24, 1985", False]])),
+        ("On August the thirtieth, Ramirez took a bus", 1, dict(focus="tucson", from_="losangeles", pins=[["losangeles", "Los Angeles", "", True], ["tucson", "Tucson, Arizona", "August 30, 1985", False]])),
     ],
 }

@@ -64,6 +64,14 @@ def episode(c):
 def voice(c):
     lines = [l for _, ls in story.CHAPTERS[c - 1] for l in ls]
     txt = FULL / f"ch{c}.txt"; new = "\n".join(lines) + "\n"
+    calls, i = [], 0
+    for spec, ls in story.CHAPTERS[c - 1]:
+        if spec["k"] == "call": calls += range(i, i + len(ls))
+        i += len(ls)
+    cj = FULL / f"ch{c}.calls.json"; was = cj.read_text() if cj.exists() else "[]"
+    if json.dumps(calls) != was:
+        for e in ("wav", "times.json", "raw.wav"): (FULL / f"ch{c}.{e}").unlink(missing_ok=True)
+        cj.write_text(json.dumps(calls)) if calls else cj.unlink(missing_ok=True)
     if txt.exists() and txt.read_text() != new:
         (FULL / f"ch{c}.wav").unlink(missing_ok=True); (FULL / f"ch{c}.times.json").unlink(missing_ok=True)
     txt.write_text(new)
@@ -195,6 +203,11 @@ def synth(kind, dur, rng):
         return x
     if kind == "marker": u = U(1.4); return noise(u, 3) * np.sin(np.pi * u / 1.4) * (0.5 + 0.5 * np.abs(tone(u, 9)))
     if kind == "pin": u = U(0.18); return tone(u, 880) * np.exp(-28 * u) + noise(u, 3) * np.exp(-60 * u)
+    if kind == "pickup": u = U(0.5); return noise(u, 2) * np.exp(-90 * u) * 2.5 + 0.25 * tone(u, 350) * (u > 0.08) * np.exp(-5 * u)
+    if kind == "hangup":
+        x = np.zeros(int(1.6 * SR)); u = U(0.25); put(x, 0, noise(U(0.08), 2) * np.exp(-80 * U(0.08)) * 2.5)
+        for at in (0.35, 0.95): put(x, at, (tone(u, 480) + tone(u, 620)) * 0.35)
+        return x
     if kind == "click": u = U(0.06); return noise(u, 2) * np.exp(-110 * u) * 2
     if kind == "glitch": u = U(0.4); return np.sign(tone(u, 70 + 900 * (np.floor(u * 25) % 4) / 4)) * (np.sin(2 * np.pi * 25 * u) > 0) * np.exp(-4 * u)
     if kind == "splash": u = U(0.9); return noise(u, 7) * np.exp(-7 * u) * 3 + tone(u, 45) * np.exp(-6 * u)
@@ -275,7 +288,15 @@ def mix(c, ep, sounds, path):
     hop = SR // 20; env = np.array([np.abs(speech[k:k + hop]).max() if k < total else 0 for k in range(0, total, hop)])
     talk = np.convolve(np.clip(env / 5000, 0, 1), np.ones(7) / 7, "same")
     talk = np.interp(np.arange(total), np.arange(len(talk)) * hop, talk).astype(np.float32)
-    m = bed * (1 - 0.45 * talk) + fx * (1 - 0.22 * talk)
+    if ep.get("style", 1) >= 2:                                          # style 2: the music bed never drops to silence under the voice
+        u = np.arange(total) / SR; shimmer = np.zeros(total, np.float32)
+        for n, start in enumerate(np.arange(0, ep["t_end"], 8.0)):        # a soft high pad on top of the low chord, so it sounds like music, not a hum
+            f = [220.0, 196.0, 174.6, 207.7][(n + c) % 4]; v = U(10); env = np.minimum(1, v / 2.5) * np.minimum(1, (10 - v) / 2.5)
+            add(shimmer, start, env * (tone(v, f) + 0.5 * tone(v, f * 1.5) + 0.25 * tone(v, f * 2.003)) * (0.7 + 0.3 * tone(v, 0.4)), 95)
+        bed = bed * 1.15 + shimmer * duck                              # the punch-line silence still drops it
+        m = bed * (1 - 0.35 * talk) + fx * (1 - 0.22 * talk)
+    else:
+        m = bed * (1 - 0.45 * talk) + fx * (1 - 0.22 * talk)
     t = np.arange(total, dtype=np.float32) / SR
     m *= np.minimum(1, t / 1.5) * np.minimum(1, (ep["t_end"] - t) / 1.5)
     m += speech

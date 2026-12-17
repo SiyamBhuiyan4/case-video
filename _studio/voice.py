@@ -6,6 +6,8 @@ import numpy as np
 D, NAME = Path(sys.argv[1]), sys.argv[2]
 LINES = [l.strip() for l in (D / f"{NAME}.txt").read_text().split("\n") if l.strip()]
 WAV, TIMES = D / f"{NAME}.wav", D / f"{NAME}.times.json"
+CALLS = D / f"{NAME}.calls.json"   # indexes of lines heard as a phone call (a re-enactment in a second voice), written by build2.py
+CALLERS = set(json.loads(CALLS.read_text())) if CALLS.exists() else set()
 
 def gemini(model, body, soft=False):
     req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
@@ -26,8 +28,20 @@ def gemini(model, body, soft=False):
     return res["candidates"][0]["content"]["parts"]
 
 if not WAV.exists():
-    parts = gemini(os.environ.get("TTS_MODEL", "gemini-3.8-flash-tts"), {"contents": [{"parts": [{"text": "\n".join(LINES)}]}], "generationConfig": {
-        "responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Charon"}}}}})
+    if CALLERS:                                                   # one request, two speakers: the narrator and the voice on the phone
+        runs = []                                                 # consecutive lines of one speaker form one part
+        for i, l in enumerate(LINES):
+            who = "Caller" if i in CALLERS else "Narrator"
+            if runs and runs[-1][0] == who: runs[-1][1].append(l)
+            else: runs.append((who, [l]))
+        text = [{"text": "\n".join(ls), "speechMetadata": {"speaker": who}} for who, ls in runs]
+        speech = {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [
+            {"speaker": "Narrator", "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Charon"}}},
+            {"speaker": "Caller", "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": os.environ.get("CALL_VOICE", "Algenib")}}}]}}
+    else:
+        text, speech = "\n".join(LINES), {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Charon"}}}
+    parts = gemini(os.environ.get("TTS_MODEL", "gemini-3.8-flash-tts"), {"contents": [{"parts": text if isinstance(text, list) else [{"text": text}]}], "generationConfig": {
+        "responseModalities": ["AUDIO"], "speechConfig": speech}})
     audio = base64.b64decode(next(p["inlineData"] for p in parts if "inlineData" in p)["data"])
     if audio[:4] == b"RIFF":
         WAV.write_bytes(audio)
@@ -42,5 +56,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from align import align
 starts, end = align(WAV, LINES)
 assert len(starts) == len(LINES) and all(b > a for a, b in zip(starts, starts[1:])), starts
+RAW = D / f"{NAME}.raw.wav"
+if CALLERS and not RAW.exists():                                 # telephone sound on the caller's lines only: 300-3400 Hz, a little grit, line hiss
+    RAW.write_bytes(WAV.read_bytes()); y = x.copy(); bounds = starts + [end]; rng = np.random.default_rng(7)
+    for i in sorted(CALLERS):
+        a, b = max(0, int((bounds[i] - 0.05) * sr)), min(len(x), int((bounds[i + 1] - 0.02) * sr))
+        seg = x[a:b]; f = np.fft.rfftfreq(len(seg), 1 / sr); F = np.fft.rfft(seg)
+        F *= 1 / (1 + (300 / np.maximum(f, 1)) ** 4) / (1 + (f / 3400) ** 6); z = np.fft.irfft(F, len(seg))
+        z = np.tanh(z / (np.abs(z).max() + 1) * 2.2) * np.abs(seg).max() * 0.9 + rng.standard_normal(len(seg)) * 140
+        r = min(len(seg) // 4, int(0.04 * sr)); w = np.ones(len(seg)); w[:r] = np.linspace(0, 1, r); w[len(seg) - r:] = np.linspace(1, 0, r)
+        y[a:b] = seg * (1 - w) + z * w
+    with wave.open(str(WAV), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(np.clip(y, -32767, 32767).astype(np.int16).tobytes())
+    print("phone sound on lines", sorted(CALLERS))
 TIMES.write_text(json.dumps({"starts": starts, "end": end}))
 print(starts)

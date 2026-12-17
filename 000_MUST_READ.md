@@ -159,3 +159,27 @@ Everything marked (auto) is already built into `build3.py` / `engine6.js` / `bui
 ### Step 6. Check, then render
 23. `python3 _studio/build3.py <case> stills` and look at every still. Look at a few frames of a 2.5D scene with `build3.py <case> peek <chapter> <seconds...>`: no torn edges, no double images.
 24. Render with `python3 _studio/render_all.py <case>` (see README.md). A case is done only when it prints `VERIFY OK`.
+
+### Step 5b. Confessions and quotes as a phone call (user, 2026-12-16)
+25. Real recordings first: for every case, search for a real recording of the confession or of the killer speaking (Wikimedia Commons, Internet Archive, FBI Vault, court or police releases). Save it in `<case>/video/sfx/` only if it is public domain or freely licensed for commercial use (not NC, not ND), and write source and licence in `video/REAL_AUDIO_NOTES.txt`. News, documentary and podcast copies are never used.
+26. When no usable recording exists, use the call style: a scene `S("call", who="<who said it>", when="<to whom, when>", bg=...)` whose lines are the exact words from the record (court record, statement, letter, quoted interview), never invented or changed. The words are spoken in a second voice (`CALL_VOICE`, default Algenib) in the same TTS request as the narrator, and only those lines get a telephone sound (pickup click, 300-3400 Hz, line hiss, hang-up tone).
+27. The call screen always shows "RE-ENACTED · WORDS FROM THE RECORD" and never shows a face. The narrator says before it who said the words and where. Never make it sound like a real recording of the person; never imitate the real person's voice.
+28. At most two or three call scenes per video, for the strongest words (a confession, a taunt, a threat).
+
+### Step 7. Edit style 2 (user, 2026-12-17): STRICT from case 006 on. Studied from 11 reference documentaries the user chose.
+Put `STYLE = 2` in the story file. All of this is then automatic in `engine6.js` / `build3.py` / `build2.py`; cases 001-005 have no STYLE and keep their look.
+29. Pace: inside a scene the picture cuts to a new framing (wide, medium, close, detail) every 1.9 s in the first 75 s of the video and every 2.7 s after that. A slow push runs inside every cut. Never leave one framing on screen longer than 3 s. Use `bgs=[...]` on a scene to cut between several photos of the SAME place.
+30. Opening template (first 10 s of the story): focus pull from blur to sharp, a date chip typed top left ("31 AUG 1985"), the place typed bottom left, then the person: name tag with age. Night scenes do this automatically from `date=`, `place=` (or the first `cap`) and the other `cap` lines ("Peter Pan, 66, is killed" becomes a red name tag with "66 YEARS OLD · IS KILLED").
+31. A time in the date ("AROUND 7:45 AM") shows as a green digital clock that keeps running.
+32. People: a full-screen 2.5D photo with `name="..."` puts the name in huge letters BEHIND the person (between the depth layers). Add `tag="Real photo · who, when"` (shown top right) and a name tag from `side=[name, age, ...]`. For tall photos set `FOCUS = {"key": 0.27}` in the story so the face stays in frame (0 = top of the photo).
+33. Proof on screen: `S("headline", pub=, date=, title=<the real headline word for word, copied from the captured page title>, mark=[words to mark yellow], img=<optional real photo>, who=)`. Source captures now get a yellow marker sweep instead of a red underline. Never type a headline from memory: copy it from `video/sources/<name>.json` "title" or the page itself.
+34. Key word pop: `word=["ONE FINGERPRINT", <line index>]` shows a big yellow word over the picture for about 2 s. At most one per scene and only on photo or night scenes, about one per chapter.
+35. Numbers: counter items can have a format, e.g. `[1.8, "the cost of the trial", {"pre": "$", "suf": "M", "dec": 1}]`.
+36. Transitions between scenes: light leak (orange or red), whip pan, zoom, glitch. Inside a scene: hard cuts only. A whoosh on about one cut in four, never on every cut.
+37. Place photos are recent photos: give them `tag="<place> today"` so nobody thinks they are from the time of the crime. A satellite photo that is mostly sea is not a good background: use a drawn one (`gen:city`, `gen:highway`, `gen:fog`) instead.
+38. Maps (style 2): dark night grade; satellite tiles with no data are made see-through so they never show as black blocks.
+39. Sound: the music bed never drops to silence under the voice (a soft high pad on top of the low chord). Punch-line silences still happen.
+40. Not allowed, even though the reference videos use it: AI-generated footage of people (faces). Use real photos in 2.5D, empty places, documents and maps instead.
+41. Check: `build3.py <case> stills` for every chapter and look at every still; `build3.py <case> peek <chapter> <seconds...>` for a 2.5D person, a map flight and a transition.
+42. Two versions for the owner to compare (case 006 first): `render_all.py <case>` makes the 2.5D video, `render_all.py <case> --2d` makes the 2D one (`<name>_2D.mp4`, its chapters in `video/v3_2d/`). Same edit, the only change is flat photos. When the owner picks one, use that for the next cases.
+43. New map places: after `maptiles.py` makes the mosaics, run `python3 clean_maps.py <file names>` so the style 2 map hides blank, flat and smeared satellite tiles (`maps/mask/*.png`, tiny files). Check one map frame with `peek`.

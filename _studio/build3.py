@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """build3.py <case> <stills|render|join|sample> [chapters]   the new visual style (engine6.js), reusing the recorded voice."""
-import json, sys, wave
+import json, os, sys, wave
 from pathlib import Path
 import numpy as np
 
 STUDIO3 = Path(__file__).resolve().parent
 NUM, STEP, REST = sys.argv[1], sys.argv[2], sys.argv[3:]
 code = (STUDIO3 / "build2.py").read_text()
-code = code[:code.index("def join():")].replace("{REL}full/ch{c}.ep.json", "{REL}v3/ch{c}.ep.json")
+FLAT = os.environ.get("FLAT") == "1"                              # FLAT=1: the 2D version (photos stay flat, no depth layers), kept apart in video/v3_2d
+SUB = "v3_2d" if FLAT else "v3"
+code = code[:code.index("def join():")].replace("{REL}full/ch{c}.ep.json", "{REL}" + SUB + "/ch{c}.ep.json")
 sys.argv = ["build3", NUM, "none"]
 ns = {"__file__": str(STUDIO3 / "build2.py"), "__name__": "build3base"}
 exec(compile(code, "build2.py", "exec"), ns)
@@ -19,7 +21,7 @@ if len(ORDER) > N:                                                # case 001: tw
     story.CHAPTERS = story.CHAPTERS + [EXTRA[9], EXTRA[10]]
     N = ns["N"] = len(ORDER)
 LAST = ORDER[-1]
-OLD = V / "full"; NEW = V / "v3"; NEW.mkdir(exist_ok=True)
+OLD = V / "full"; NEW = V / SUB; NEW.mkdir(exist_ok=True)
 ns["FULL"] = NEW; story.PAGE = "render6.html"
 HOOK_NARR = OLD / "hook.wav"; HOOK_T = OLD / "hook.times.json"    # optional: a spoken opening line (video/full/hook.txt, made with voice.py)
 NARR_AT = 0.8                                                     # seconds into the narration track where the opening line starts
@@ -152,10 +154,12 @@ def convert(spec, ls):
     if k == "board": return {"k": "board", "title": spec.get("title"), "items": [{"label": i["label"], "img": i.get("img")} for i in spec["items"]]}
     if k == "stage":
         chips = spec.get("chips") or []
-        if chips: return {"k": "board", "title": spec.get("title"), "items": [{"label": x} for x in chips]}
-        return {"k": "big", "lines": [spec.get("title", "")], "bg": spec.get("bg")}
+        extra = {a: spec[a] for a in ("bg", "bgs", "word") if a in spec} if getattr(story, "STYLE", 1) >= 2 else ({"bg": spec.get("bg")} if not chips else {})
+        if chips: return {"k": "board", "title": spec.get("title"), "items": [{"label": x} for x in chips], **extra}
+        return {"k": "big", "lines": [spec.get("title", "")], **extra}
     if k == "symbol": return {"k": "big", "lines": [spec["label"]], "sub": spec.get("sub"), "red": 0, "bg": spec.get("bg")}
-    if k == "night": return {"k": "scene", "date": spec.get("date"), "cap": spec.get("cap"), "shots": spec.get("shots"), "bg": spec.get("bg")}
+    if k == "night": return {"k": "scene", "date": spec.get("date"), "cap": spec.get("cap"), "shots": spec.get("shots"), "bg": spec.get("bg"),
+                             **{a: spec[a] for a in ("place", "bgs", "word", "shot") if a in spec}}   # style 2 extras
     if k == "dishes": return {"k": "big", "lines": spec.get("cap") or ["Dishes against the doors"], "red": -1, "size": 72}
     if k == "map":
         out = {a: spec[a] for a in ("pins", "focus", "date") if a in spec}
@@ -213,8 +217,8 @@ def episode(c):
         scenes.append({"k": "next", "title": card["title"] if card else "The case continues", "sub": card.get("sub", "") if card else "", "from": k, "to": k + 1})
         tail = 0.5 + NEXT
     title = next((s["title"] for s, _ in story.CHAPTERS[c - 1] if is_part(s)), getattr(story, "TITLE", "The Golden State Killer"))
-    depth = {key: f"depth/{key}.png" for key in ims if (V / "depth" / f"{key}.png").exists()}
-    return {"tag": title, "base": REL, "images": ims, "depth": depth, "keys": story.KEYS, "text": text, "seed": c,
+    depth = {} if FLAT else {key: f"depth/{key}.png" for key in ims if (V / "depth" / f"{key}.png").exists()}
+    return {"tag": title, "base": REL, "images": ims, "depth": depth, "keys": story.KEYS, "text": text, "seed": c, "style": getattr(story, "STYLE", 1), "focus": getattr(story, "FOCUS", {}),
             "lines": lines, "scenes": scenes, "t_end": round(end + LEAD + tail, 2), "tail": tail}
 
 ns["episode"] = episode
@@ -231,7 +235,7 @@ def sample(seconds=125):
 
 def join():
     import subprocess
-    out = CASE / story.OUT
+    out = CASE / (story.OUT.replace(".mp4", "_2D.mp4") if FLAT else story.OUT)
     parts = [str(NEW / f"ch{c}.mp4") for c in ORDER]
     tmp = NEW / "joined.mp4"
     ns["join_files"](parts, tmp)
