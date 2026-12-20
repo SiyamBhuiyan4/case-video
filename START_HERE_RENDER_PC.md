@@ -1,5 +1,7 @@
 # START HERE (for the Claude on the render PC, Ubuntu)
 
+> **HOLD (2026-12-20): do NOT render cases 008, 009, 010, 011 yet.** The owner decided to upgrade their scripts, visuals and voice first. A later commit will remove this notice and say which case is ready. Until then do nothing for 008 to 011 (cases 001 to 007 stay as they are).
+
 The owner wants you to do this job from start to finish without asking. Read this whole file first.
 
 ## NEW JOB (2026-12-20): cases 008, 009, 010, 011, 2.5D only, edit style 2 (exactly like case 007)
