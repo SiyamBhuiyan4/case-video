@@ -27,6 +27,7 @@ def gemini(model, body, soft=False):
     if "content" not in res.get("candidates", [{}])[0]: sys.exit("no audio: " + json.dumps(res)[:700])
     return res["candidates"][0]["content"]["parts"]
 
+STYLE = (D / f"{NAME}.style.txt").read_text().strip() if (D / f"{NAME}.style.txt").exists() else os.environ.get("VOICE_STYLE", "")   # optional spoken-tone direction for the model; never printed
 if not WAV.exists():
     if CALLERS:                                                   # one request, two speakers: the narrator and the voice on the phone
         runs = []                                                 # consecutive lines of one speaker form one part
@@ -35,11 +36,12 @@ if not WAV.exists():
             if runs and runs[-1][0] == who: runs[-1][1].append(l)
             else: runs.append((who, [l]))
         text = [{"text": "\n".join(ls), "speechMetadata": {"speaker": who}} for who, ls in runs]
+        if STYLE: text[0]["text"] = STYLE + "\n\n" + text[0]["text"]
         speech = {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [
             {"speaker": "Narrator", "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Charon"}}},
             {"speaker": "Caller", "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": os.environ.get("CALL_VOICE", "Algenib")}}}]}}
     else:
-        text, speech = "\n".join(LINES), {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Charon"}}}
+        text, speech = (STYLE + "\n\n" if STYLE else "") + "\n".join(LINES), {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Charon"}}}
     parts = gemini(os.environ.get("TTS_MODEL", "gemini-3.8-flash-tts"), {"contents": [{"parts": text if isinstance(text, list) else [{"text": text}]}], "generationConfig": {
         "responseModalities": ["AUDIO"], "speechConfig": speech}})
     audio = base64.b64decode(next(p["inlineData"] for p in parts if "inlineData" in p)["data"])
@@ -49,6 +51,28 @@ if not WAV.exists():
         with wave.open(str(WAV), "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(audio)
 
+def trim_style(wav, first_line):
+    """The model reads the tone direction aloud before the narration. Find where the real first line starts (local speech model) and cut everything before it."""
+    import re
+    from faster_whisper import WhisperModel
+    with wave.open(str(wav)) as w:
+        sr, ch = w.getframerate(), w.getnchannels(); y = np.frombuffer(w.readframes(w.getnframes()), np.int16)
+    z = y.astype(np.float32) / 32768
+    if ch == 2: z = z.reshape(-1, 2).mean(1)
+    z16 = z[(np.arange(int(len(z) * 16000 / sr)) * sr / 16000).astype(int)]
+    segs, _ = WhisperModel("base.en", device="cpu", compute_type="int8").transcribe(z16, language="en", beam_size=1, word_timestamps=True)
+    words = [(re.sub(r"[^a-z0-9]", "", w_.word.lower()), w_.start) for sg in segs for w_ in sg.words]
+    want = [re.sub(r"[^a-z0-9]", "", t.lower()) for t in first_line.split()][:4]
+    for i in range(len(words)):
+        hit = sum(1 for k in range(min(4, len(want))) if i + k < len(words) and words[i + k][0] == want[k])
+        if hit >= min(3, len(want)) - (1 if len(want) >= 3 else 0) and hit >= 2:
+            cut = max(0.0, words[i][1] - 0.25); break
+    else: sys.exit("could not find where the narration starts after the tone direction; read the wav before using it")
+    print(f"  tone direction removed: first {cut:.1f}s")
+    ys = y.reshape(-1, ch)[int(cut * sr):] if ch == 2 else y[int(cut * sr):]
+    with wave.open(str(wav), "wb") as w:
+        w.setnchannels(ch); w.setsampwidth(2); w.setframerate(sr); w.writeframes(ys.tobytes())
+if STYLE and not TIMES.exists(): trim_style(WAV, LINES[0])
 with wave.open(str(WAV)) as w:
     sr = w.getframerate(); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float)
 print(f"voice: {len(x) / sr:.1f}s")

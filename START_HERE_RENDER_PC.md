@@ -1,6 +1,6 @@
 # START HERE (for the Claude on the render PC, Ubuntu)
 
-> **HOLD (2026-12-20): do NOT render cases 008, 009, 010, 011 yet.** The owner decided to upgrade their scripts, visuals and voice first. A later commit will remove this notice and say which case is ready. Until then do nothing for 008 to 011 (cases 001 to 007 stay as they are).
+> **STATUS (2026-12-20): case 008 (John Wayne Gacy) is READY: render it now, exactly as in the job below (`git pull`, `cd _studio`, `python3 depth.py 008` should say 0 new maps, then `python3 render_all.py 008`, which must end with `VERIFY OK`).** It is the upgraded version (new script, new voice, more real photos and documents). **HOLD: do NOT render 009, 010, 011 yet.** Their scripts and voices are being upgraded too, and a later commit will say when each is ready. Cases 001 to 007 stay as they are.
 
 The owner wants you to do this job from start to finish without asking. Read this whole file first.
 

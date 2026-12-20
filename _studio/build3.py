@@ -170,7 +170,8 @@ class BgPicker:
 def backgrounds():
     skip = ("map", "sketch", "composites", "pmap", "mad_", "attacks", "mug", "police", "maggiore", "parkcity")
     res = ns["images"]()
-    return [k for k, p in res.items() if not any(s in k for s in skip) and "extra/" in p] or list(res)
+    nobg = set(getattr(story, "NOBG", ()))                    # photos that must only appear as themselves (victims, documents), never as a random backdrop
+    return [k for k, p in res.items() if not any(s in k for s in skip) and k not in nobg and "extra/" in p] or list(res)
 
 def convert_001(spec, ls):
     """Case 001 was written for the older engine. Its scene types that engine6 does not draw become an equivalent new-style scene."""
