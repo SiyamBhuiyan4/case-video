@@ -1,0 +1,17 @@
+CASE 010, EDMUND KEMPER: REAL VIDEO AND AUDIO (checked 2026-12-17)
+
+Result: no freely licensed (public domain / CC BY / CC BY-SA) real audio or video recording of Edmund Kemper speaking was confirmed for commercial documentary reuse.
+
+What exists, and why it is not used directly:
+- Documentary and TV prison interviews (e.g., 1984 "Murder: No Apparent Motive", 1991 interviews, KCRA-TV 1973 news coverage, YouTube clips such as watch?v=tTnEY8y-p7M, watch?v=ZzxTgn0BWpM, watch?v=j8IfslxOmF0): owned by television stations, documentary filmmakers, and news archives. Not public domain, not free license. Never use broadcast/documentary copies directly.
+- FBI Behavioral Science Unit prison interview tapes (late 1970s–1980s with Robert Ressler and John Douglas): not released as public-domain audio files on fbi.gov; transcripts and excerpts are documented in criminological literature.
+- Kemper's Blind Project audiobook recordings (more than 5,000 hours recorded at California Medical Facility): protected by book/publishing copyrights of the underlying works and Blind Project distribution rules.
+- Internet Archive / YouTube copies: check each item carefully; uploaded TV documentaries and news clips remain copyrighted.
+
+Used instead (call style, 000_MUST_READ.md step 5b, and quote cards):
+- Official 2017 California Board of Parole Hearings transcript PDF (http://edmundkemperstories.com/wp-content/uploads/2019/03/Kemper-B52453-2017-07-25.pdf) and verified historical quotes from archival_record.md / FBI BSU literature:
+  1. 1964 juvenile arrest quote: "I just wanted to see what it felt like to shoot Grandma."
+  2. 1973 sentencing response to Judge Harry Brauer: "Death by torture."
+  3. Solo Vacaville interview remark to FBI Agent Robert Ressler: "If I went apeshit in here, you'd be in a lot of trouble, wouldn't you? I could screw your head off and place it on the table to greet the guard."
+
+If a verified public-domain recording (e.g., an official uncopyrighted court or federal release) is acquired later, save it in video/sfx/ or video/clips/ and document source URL and license here.
