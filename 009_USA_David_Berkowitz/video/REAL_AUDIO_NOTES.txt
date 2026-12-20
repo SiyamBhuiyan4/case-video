@@ -1,0 +1,34 @@
+CASE 009, DAVID BERKOWITZ: REAL AUDIO AND VIDEO (checked 2026-12-17)
+
+Recordings of David Berkowitz exist (1977 to 1979 news footage, later prison interviews such as the 1993 TV
+interview, the 1998 video "Son of Hope", and the 2025 Netflix series "Conversations with a Killer: The Son of Sam Tapes").
+All known copies are owned by TV news stations, documentary makers or Netflix. None is public domain or under a
+free licence that allows commercial use. Do not use them.
+
+Searched:
+- Wikimedia Commons (Category:David Berkowitz and searches "Son of Sam", "David Berkowitz"): only
+  "File:David berkowitz.ogg", which is a 2006 spoken reading of the Wikipedia article by a volunteer
+  (CC BY-SA 3.0). It is not a recording of the case, so it is not used.
+- Internet Archive (advancedsearch, public domain and Creative Commons items): only radio shows, podcasts and
+  music, almost all NC or ND licences, none a real recording of the case.
+- FBI Vault: the case was a New York City and state case, not federal; no Berkowitz file found
+  (vault.fbi.gov search is behind a bot check; no FBI release of Berkowitz audio or video is known).
+- U.S. National Archives: no Berkowitz recordings found. Two 1970s DOCUMERICA photos of the New York skyline
+  (public domain) are used as backgrounds instead.
+
+Nothing free was downloaded: video/clips/ and video/sfx/ are empty on purpose.
+
+Used instead (the call style, 000_MUST_READ step 5b), two call scenes, exact words from the record:
+1. Chapter 3, the first letter (found at the Bronx scene, April 17, 1977):
+   "But I am a monster. I am the Son of Sam. I am a little brat."
+   "Attention all police: Shoot me first, shoot to kill, or else. Keep out of my way or you will die!"
+   Source: the letter text in the Wikipedia record (archival_record.md); the first line is also on the
+   New York Post page captured in video/sources/nyp_monster.png.
+2. Chapter 3, the letter to Jimmy Breslin (May 30, 1977):
+   "Please inform all the detectives working the case that I wish them the best of luck."
+   "Keep Em digging, drive on, think positive, get off your butts, knock on coffins, etc."
+   "Upon my capture I promise to buy all the guys working on the case a new pair of shoes if I can get up the money."
+   Source: Associated Press via Las Vegas Sun, 20 September 2019 (video/sources/ap_shoes.png), word for word.
+Both are shown as "RE-ENACTED · WORDS FROM THE RECORD"; the narrator says before each one where the words come from.
+
+If a free recording turns up later, put it in video/sfx/ or video/clips/ and note its source and licence here.

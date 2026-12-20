@@ -1,0 +1,183 @@
+{
+ "hook": {
+  "page": "ap_keenan",
+  "rects": [
+   [
+    65.578125,
+    540.0,
+    146.59375,
+    19
+   ]
+  ],
+  "pub": "ASSOCIATED PRESS  ·  20 September 2019",
+  "quote": "“I am the Son of Sam.”",
+  "who": "David Berkowitz to Chief of Detectives John Keenan, August 1977"
+ },
+ "maps": [
+  [
+   "Wednesday, August the tenth, 1977.",
+   1,
+   {
+    "focus": "yonkers",
+    "zoom": 11.0,
+    "pins": [
+     [
+      "yonkers",
+      "Pine Street, Yonkers",
+      "August 10, 1977",
+      false
+     ]
+    ]
+   }
+  ],
+  [
+   "July the twenty-ninth, 1976, at about ten past one",
+   1,
+   {
+    "focus": "pelhambay",
+    "from_": "yonkers",
+    "zoom": 11.2,
+    "pins": [
+     [
+      "yonkers",
+      "Yonkers",
+      "",
+      true
+     ],
+     [
+      "pelhambay",
+      "Pelham Bay, the Bronx",
+      "July 29, 1976",
+      false
+     ]
+    ]
+   }
+  ],
+  [
+   "Three months later, in Flushing, Queens",
+   1,
+   {
+    "focus": "flushing",
+    "from_": "pelhambay",
+    "zoom": 11.0,
+    "pins": [
+     [
+      "pelhambay",
+      "Pelham Bay",
+      "",
+      true
+     ],
+     [
+      "flushing",
+      "Flushing, Queens",
+      "October 23, 1976",
+      false
+     ]
+    ]
+   }
+  ],
+  [
+   "On January the thirtieth, 1977, Christine Freund",
+   1,
+   {
+    "focus": "foresthills",
+    "from_": "flushing",
+    "zoom": 11.2,
+    "pins": [
+     [
+      "flushing",
+      "Flushing",
+      "",
+      true
+     ],
+     [
+      "foresthills",
+      "Forest Hills, Queens",
+      "January 30, 1977",
+      false
+     ]
+    ]
+   }
+  ],
+  [
+   "Early on July the thirty-first, Stacy Moskowitz",
+   1,
+   {
+    "focus": "bathbeach",
+    "from_": "bayside",
+    "zoom": 10.6,
+    "pins": [
+     [
+      "bayside",
+      "Bayside",
+      "",
+      true
+     ],
+     [
+      "bathbeach",
+      "Bath Beach, Brooklyn",
+      "July 31, 1977",
+      false
+     ]
+    ]
+   }
+  ],
+  [
+   "On August the ninth, Detective James Justis",
+   1,
+   {
+    "focus": "yonkers",
+    "from_": "bathbeach",
+    "zoom": 10.2,
+    "pins": [
+     [
+      "bathbeach",
+      "Brooklyn",
+      "",
+      true
+     ],
+     [
+      "yonkers",
+      "Yonkers",
+      "August 9, 1977",
+      false
+     ]
+    ]
+   }
+  ]
+ ],
+ "places": {
+  "yonkers": [
+   40.9375,
+   -73.9005
+  ],
+  "pelhambay": [
+   40.8467,
+   -73.8318
+  ],
+  "flushing": [
+   40.7686,
+   -73.8152
+  ],
+  "foresthills": [
+   40.7195,
+   -73.8448
+  ],
+  "bayside": [
+   40.763,
+   -73.7695
+  ],
+  "bathbeach": [
+   40.5988,
+   -74.005
+  ],
+  "coopcity": [
+   40.874,
+   -73.829
+  ],
+  "hutch": [
+   40.859,
+   -73.83
+  ]
+ }
+}
