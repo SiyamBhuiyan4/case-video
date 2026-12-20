@@ -1,0 +1,32 @@
+{
+ "url": "https://www.cnn.com/2002/LAW/10/09/wuornos.execution/index.html",
+ "phrase": "Wuornos was pronounced dead at 9:47 a.m. ET, said Sterling Ivey, a spokesman for the Florida Department of Corrections.",
+ "scale": 2,
+ "rects": [
+  [
+   144.265625,
+   344.4375,
+   216.1875,
+   18
+  ],
+  [
+   144.265625,
+   362.4375,
+   217.296875,
+   18
+  ],
+  [
+   144.265625,
+   380.4375,
+   167.53125,
+   18
+  ],
+  [
+   144.265625,
+   398.4375,
+   175.5,
+   18
+  ]
+ ],
+ "title": "CNN.com - Wuornos' last words: 'I'll be back' - Oct. 9, 2002"
+}

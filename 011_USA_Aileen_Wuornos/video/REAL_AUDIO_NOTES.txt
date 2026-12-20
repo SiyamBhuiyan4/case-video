@@ -1,0 +1,17 @@
+CASE 011, AILEEN WUORNOS: REAL VIDEO AND AUDIO (checked 2026-12-17)
+
+Result: no freely licensed (public domain / CC BY / CC BY-SA) real audio or video recording of Aileen Wuornos speaking was found for commercial documentary reuse.
+
+What exists, and why it is not used directly:
+- Nick Broomfield documentary interviews ("Aileen Wuornos: The Selling of a Serial Killer", 1992; "Aileen: Life and Death of a Serial Killer", 2003): copyrighted commercial films. Never use.
+- Court TV / TV news footage of the 1992 Volusia County trial and television interviews (e.g., Dateline NBC): broadcast-owned/copyrighted. Never use.
+- Police videotaped confession (January 16, 1991) and recorded jail calls with Tyria Moore (January 14–16, 1991): Florida state/local law enforcement records circulated online via news broadcasts and documentaries; not released under a clean US federal public-domain or Creative Commons license.
+- CBC Radio/TV archive item (cbc.ca/player/Shows/ID/2618107281/): broadcast-copyrighted.
+
+Used instead (call style, 000_MUST_READ.md step 5b, and quote cards):
+- Exact verbatim words from Florida Supreme Court opinions (Wuornos v. State, https://law.justia.com/cases/florida/supreme-court/1995/81466-0.html and 1994/79484-0.html), archival_record.md, and verified AP/CNN execution reports:
+  1. Recorded jail call response to Tyria Moore (Jan 1991): "I'm not gonna let you go to jail... Listen, if I have to confess, I will."
+  2. Statement to the court (archival_record.md): claims of prison mistreatment and waiving appeals.
+  3. Final words before execution (Oct 9, 2002): "I'd just like to say I'm sailing with the rock, and I'll be back like Independence Day, with Jesus, June 6th, like the movie, big mother ship and all, I'll be back."
+
+If a verified public-domain audio/video file is found later, place it in video/sfx/ or video/clips/ and document source URL and license here.
