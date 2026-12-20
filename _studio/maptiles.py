@@ -1,5 +1,5 @@
 """maptiles.py : builds satellite map layers (USGS National Map, public domain) for every place used in the videos."""
-import io, json, math, sys, urllib.request, ssl, time
+import io, json, math, sys, urllib.request, urllib.error, ssl, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image
@@ -22,6 +22,16 @@ PLACES = {
 
 PLACES.update({'milwaukee': (43.0389, -87.9065), 'bath': (41.177, -81.636), 'westallis': (43.0167, -88.007), 'chicago': (41.8781, -87.6298), 'portage': (43.5391, -89.4626)})   # case 007
 
+PLACES.update({   # cases 008 to 011
+    'desplaines': (42.0334, -87.8834), 'waterloo': (42.4928, -92.3426), 'norwood': (41.9867, -87.8061), 'grundy': (41.4372, -88.2208), 'statevillemap': (41.5128, -88.1007),
+    'yonkers': (40.9375, -73.9005), 'pelhambay': (40.8467, -73.8318), 'flushing': (40.7686, -73.8152), 'foresthills': (40.7195, -73.8448),
+    'bayside': (40.763, -73.7695), 'bathbeach': (40.5988, -74.005), 'coopcity': (40.874, -73.829), 'hutch': (40.859, -73.83),
+    'pueblo': (38.2544, -104.6091), 'santacruz': (36.9741, -122.0308), 'aptos': (36.9772, -121.8994), 'berkeley': (37.8715, -122.273),
+    'northfork': (37.2274, -119.5112), 'vacaville': (38.3566, -121.9877), 'atascadero': (35.4894, -120.6707), 'burbank': (34.1808, -118.309),
+    'troymi': (42.6064, -83.1498), 'daytona': (29.2108, -81.0228), 'orangesprings': (29.4961, -81.9345), 'ocala': (29.1872, -82.1401),
+    'portorange': (29.1383, -81.007), 'deland': (29.0283, -81.3031),
+})
+
 def tile(z, x, y):
     p = CACHE / f"{z}_{x}_{y}.jpg"
     if not p.exists():
@@ -29,6 +39,11 @@ def tile(z, x, y):
             try:
                 data = urllib.request.urlopen(urllib.request.Request(URL.format(z=z, x=x, y=y), headers={"User-Agent": "documentary-map/1.0"}), timeout=60, context=CTX).read()
                 Image.open(io.BytesIO(data)).load(); p.write_bytes(data); break
+            except urllib.error.HTTPError as e:
+                if e.code == 404:                       # no imagery for this tile: use a blank one (clean_maps.py makes it see-through)
+                    Image.new("RGB", (256, 256), (0, 0, 0)).save(p, quality=90); break
+                if attempt == 4: raise
+                time.sleep(3 * (attempt + 1))
             except Exception:
                 if attempt == 4: raise
                 time.sleep(3 * (attempt + 1))

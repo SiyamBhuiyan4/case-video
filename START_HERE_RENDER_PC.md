@@ -2,6 +2,57 @@
 
 The owner wants you to do this job from start to finish without asking. Read this whole file first.
 
+## NEW JOB (2026-12-20): cases 008, 009, 010, 011, 2.5D only, edit style 2 (exactly like case 007)
+
+Four new full documentaries. Everything they need is in the repo: story, voice, 2.5D depth maps, source captures, photos, satellite maps, thumbnail, YouTube and Facebook text. You only render. Voice is already recorded: **never run voice.py, no Gemini key is needed.**
+
+| Case | Video it makes | Length |
+|---|---|---|
+| 008 John Wayne Gacy | `008_USA_John_Wayne_Gacy/John_Wayne_Gacy_full_documentary.mp4` | about 17 min |
+| 009 David Berkowitz | `009_USA_David_Berkowitz/Son_of_Sam_full_documentary.mp4` | about 16 min |
+| 010 Edmund Kemper | `010_USA_Edmund_Kemper/Edmund_Kemper_full_documentary.mp4` | about 14 min |
+| 011 Aileen Wuornos | `011_USA_Aileen_Wuornos/Aileen_Wuornos_full_documentary.mp4` | about 13 min |
+
+### Steps (run in this order, from the repo folder)
+
+1. Get the latest files: `git pull`
+2. Software, only once (skip what is installed): see the "Software" lines in step 2 of the case 006 job below (ffmpeg, Chrome, `pip install onnxruntime pillow numpy huggingface_hub`).
+3. Check the depth maps (they are in the repo, this only checks): `cd _studio`, then `python3 depth.py 008`, `python3 depth.py 009`, `python3 depth.py 010`, `python3 depth.py 011`. Each should say `0 new depth maps`. If one makes new maps, that is fine too.
+4. Optional but recommended, look at the preview stills of one case before the long render: `python3 render_all.py 008 --stills`, then open a few files in `008_USA_John_Wayne_Gacy/video/v3/stills/ch1/`. You should see the opening quote card, a map fly-in, name tags, a source page with a yellow or red mark, chapter cards. If a still is black or says "missing", read the error and fix the cause.
+5. Render each case. One after the other, or two at the same time in two terminals if the PC has RAM to spare (they use different folders):
+
+       python3 render_all.py 008
+       python3 render_all.py 009
+       python3 render_all.py 010
+       python3 render_all.py 011
+
+   Each command renders chapters 1 to 5, joins them, and must end with `VERIFY OK`. If it says `VERIFY FAILED`, read the problems, fix the cause, run the same command again (finished chapters are skipped). Do not report a case as done before `VERIFY OK`.
+6. When every case says `VERIFY OK`, tell the owner the path and size of each mp4. Also tell the owner that each case folder has `SEO_YouTube_Facebook.txt`, `credits_for_description.txt` and `thumbnail.jpg`, and that the chapter times in the SEO file have to be filled in from the finished video (the SEO file says "fill after render"). If you can, write the real chapter start times into each SEO file under "Chapters (fill after render)" (the chapter titles are listed there; the start of each chapter is the sum of the earlier `video/v3/chN.mp4` durations, use `ffprobe`).
+
+### How case 007 and these cases were edited (what the render does for you, so you can check it)
+Same as case 007 (see `000_MUST_READ.md`, Step 7, rules 29 to 45). `STYLE = 2` is set in each `_studio/story_0NN.py`, so all of it is automatic:
+- A spoken opening (`video/full/hook.wav`) starts 0.4 s into the video over a montage of the strongest photos, then the quote card from a real source page, then the story. The voice must be heard from the first second (check with `build3.py <case> peek 1 1`).
+- Cuts inside every scene to a new framing every 1.9 s (first 75 s) and every 2.7 s after that, with a slow push in each cut. Light-leak and whip-pan transitions between scenes.
+- Date chip top left, place typed bottom left, green running clock for night times, red name tags with age, people in 2.5D with the name behind them.
+- Real source pages with a yellow marker sweep, real headline cards with the key words marked, key-word pops, counters.
+- Dark night-style satellite maps with pins and routes (`_studio/maps`, built from public domain USGS tiles; blank tiles are made see-through by `maps/mask`).
+- Word-by-word subtitles (spoken word in a red box, key words gold), music bed that never drops to silence under the voice, "UP NEXT" card at the end of every chapter but the last, "Midnight Signal" closing card at the end.
+- "Call" scenes are re-enactments of exact words from the record, in a second voice with a telephone sound, and always show "RE-ENACTED · WORDS FROM THE RECORD". They never show a face.
+- Never draw or generate a face. Real source photos with faces are shown as they are.
+
+### Things that are special in these four cases
+- 008 Gacy, 009 Berkowitz, 010 Kemper, 011 Wuornos: no real audio or video is used (none was free to reuse), so there is no `clip` scene. That is intended.
+- 011 is shorter on purpose (the facts decide the length, no padding).
+- Voices: each case was recorded with Gemini voice Charon. Models used: 008 `gemini-3.8-flash-lite-tts`, 009 `gemini-3.8-flash-tts`, 010 `gemini-2.5-flash-preview-tts` (chapter 3 with the call scene: `gemini-3.8-flash-tts`), 011 `gemini-3.8-flash-tts`. This only matters if the owner later asks for a voice to be redone.
+- The Google "safety" filter refuses some violent or abuse wording in narration. The scripts were softened for that. If a script is ever edited, keep the wording plain and avoid graphic words.
+
+### Rules (strict, same as before)
+- Do NOT run `voice.py`. Do NOT delete anything. Do NOT push anything to GitHub. The owner collects the mp4 files.
+- Do NOT render cases 001 to 007 again unless the owner asks.
+- Never print or look for API keys. Never draw or generate faces.
+
+---
+
 ## NEW JOB (2026-12-18): case 007 (Jeffrey Dahmer), 2.5D only
 
 After `git pull` (and the one-time software setup in the steps below), run from `_studio`:

@@ -2,6 +2,9 @@
 
 **Claude on the render PC: open `START_HERE_RENDER_PC.md` first and follow it.**
 
+## NEWEST (2026-12-20): render cases 008, 009, 010, 011 (2.5D, edit style 2, like case 007). The exact steps are at the top of `START_HERE_RENDER_PC.md`: `git pull`, `cd _studio`, then `python3 render_all.py 008` (then 009, 010, 011). Each must end with `VERIFY OK`.
+
+
 ## NEW (2026-12-17): case 006 (Night Stalker) in edit style 2. Render ONLY case 006.
 
 Run these on the Ubuntu PC, in this order. Everything is free: no account, no API key, no limit.
