@@ -1,0 +1,17 @@
+CASE 008, JOHN WAYNE GACY: REAL VIDEO AND AUDIO (checked 2026-12-17)
+
+Result: no real recording of John Wayne Gacy speaking that is free to reuse (public domain or CC BY / CC BY-SA) was found.
+
+What exists, and why it is not used:
+- Defense team / investigator audio recordings (e.g., Netflix "Conversations with a Killer: The John Wayne Gacy Tapes", 2022) and TV news interviews (1980s–1994 prison interviews, Mike Royko / Walter Jacobson / NBC / CBS / WGN broadcasts): copyrighted by networks, documentary producers, and defense archives. Never use.
+- FBI Vault release on John Wayne Gacy (vault.fbi.gov/john-wayne-gacy): US federal FOIA files are documents/PDFs only (no audio or video recordings of Gacy), and vault.fbi.gov is behind a Cloudflare anti-bot check.
+- Trial recordings / Cook County Circuit Court records (1980): State of Illinois court audio/video from 1980 is not released under an open public domain / CC license online; news clips are broadcast-owned.
+
+Used instead (call style, 000_MUST_READ.md step 5b, or quote cards):
+- Verbatim quotes verified in court opinions (People v. Gacy, 103 Ill. 2d 1, https://law.justia.com/cases/illinois/supreme-court/1984/53212-6.html), TIME (8 January 1979, video/sources/time_hook.png), Chicago Sun-Times, and Deseret News / AP (10 May 1994).
+- Example documented quotes from archival_record.md / sources:
+  1. Handcuff trick line to victims: "The trick is, you have to have the key."
+  2. Robert Piest's last words to his mother (TIME, 8 Jan 1979): "Mom, wait a minute... I've got to talk to a contractor about a summer job."
+  3. Final statement before execution (Deseret News / AP, 10 May 1994): "Kiss my ass."
+
+If a free public-domain recording turns up later, place it in video/sfx/ or video/clips/ and log its source URL and license here.
