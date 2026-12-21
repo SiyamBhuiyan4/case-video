@@ -1,0 +1,308 @@
+# Sources, Evidence Provenance & Citations — Robert Pickton
+
+This document lists the verified public sources, archival permalinks, law-enforcement/court references, journalism citations, and image/media provenance for this case folder.
+
+## 1. Primary Archival & Encyclopedic Sources
+
+- **Wikipedia Case Article:** [Robert Pickton](https://en.wikipedia.org/wiki/Robert_Pickton)
+- **Immutable Revision Permalink:** [https://en.wikipedia.org/w/index.php?oldid=1387635661](https://en.wikipedia.org/w/index.php?oldid=1387635661)
+- **Wikidata Knowledge Graph Record:** [Q952917](https://www.wikidata.org/wiki/Q952917)
+- **Wikimedia Commons Media Archive:** [Search Commons for Robert Pickton](https://commons.wikimedia.org/w/index.php?search=Robert%20Pickton&title=Special:MediaSearch&type=image)
+
+## 2. Downloaded Visual Evidence & Media Provenance (5 files)
+
+| Local File | Description / Caption | Dimensions | License | Original Source Page |
+|---|---|---|---|---|
+| `media/01_RobertPickton.jpg` | RobertPickton | 336×283 | Fair use | [File Page](https://en.wikipedia.org/wiki/File:RobertPickton.jpg) |
+| `media/02_CBC_Ottawa_Broadcast_Centre_-_06a.jpg` | Related Case Context (Canadian Broadcasting Corporation): CBC Ottawa Broadcast Centre, 181 Queen Street, Ottawa | 2987×3456 | CC BY-SA 4.0 | [File Page](https://commons.wikimedia.org/wiki/File:CBC_Ottawa_Broadcast_Centre_-_06a.jpg) |
+| `media/03_Downtown_Eastside_dusk_view_2018.jpg` | Related Case Context (Downtown Eastside): Downtown Eastside | 2736×1824 | CC BY-SA 4.0 | [File Page](https://commons.wikimedia.org/wiki/File:Downtown_Eastside_dusk_view_2018.jpg) |
+| `media/04_Crab_park.jpg` | Related Case Context (Missing Women Commission of Inquiry): Crab park | 1024×768 | CC BY-SA 3.0 | [File Page](https://commons.wikimedia.org/wiki/File:Crab_park.jpg) |
+| `media/05_JEFO-Pigs.jpg` | Related Case Context (Pig farming): Pigs on a farm | 300×218 | Public domain | [File Page](https://commons.wikimedia.org/wiki/File:JEFO-Pigs.jpg) |
+
+## 3. Official Government, Law Enforcement & Legal References (13)
+
+- http://www.qp.gov.bc.ca/statreg/reg/C/CriminalCode/145_86.htm
+- http://www.courts.gov.bc.ca/supreme_court/publication_bans/Pickton%20publication%20bans.pdf
+- http://canlii.org/en/ca/laws/stat/rsc-1985-c-c-46/latest/rsc-1985-c-c-46.html
+- http://www.scc-csc.gc.ca/case-dossier/cms-sgd/dock-regi-eng.aspx?cas=33288
+- http://www.courts.gov.bc.ca/court_of_appeal/recent_judgments.aspx
+- http://www.courts.gov.bc.ca/jdb-txt/SC/07/18/2007BCSC1808.htm
+- http://www.courts.gov.bc.ca/jdb-txt/sc/07/00/2007bcsc0078.htm
+- http://www.ag.gov.bc.ca/courts/other/pickton/index.htm
+- http://www.canlii.org/en/ca/laws/stat/rsc-1985-c-c-46/79874/rsc-1985-c-c-46.html#sec686subsec1
+- http://www.courts.gov.bc.ca/jdb-txt/CA/09/02/2009BCCA0299cor1.htm
+- http://www.courts.gov.bc.ca/jdb-txt/CA/09/03/2009BCCA0300cor1.htm
+- https://www.canlii.org/en/ca/scc/doc/2010/2010scc32/2010scc32.html
+- https://id.loc.gov/authorities/no2010183422
+
+## 4. News, Investigative Journalism & Archival References (244)
+
+- http://redorbit.com/news/international/810355/crown_says_will_prove_robert_pickton_murdered_butchered_and_disposed/index.html
+- http://www.canada.com/vancouversun/features/pickton/story.html?id=721576b4-58d5-42a6-b2c4-a6e75ac8040b&k=24522
+- http://www.cnn.com/2007/WORLD/americas/01/22/canada.trial.ap/index.html
+- http://ca.news.yahoo.com/s/capress/pickton_verdict
+- http://www.cbc.ca/bc/news/bc-080109-picktoncrownappeal.pdf
+- http://www.canada.com/vancouversun/news/story.html?id=5940eb9e-e9ec-4041-9a3a-33e86fadf735
+- http://africa.reuters.com/world/news/usnN07423176.html
+- http://www.canada.com/vancouversun/news/story.html?id=cfa01da4-70bb-4548-8070-a08f82ea539f
+- http://www.canada.com/vancouversun/story.html?id=313b79fc-b00a-4f73-9b25-3750e9ad9a71
+- http://www.cbc.ca/bc/news/bc-080109-picktondefenceappeal.pdf
+- http://scc.lexum.umontreal.ca/en/news_release/2009/09-11-26.3/09-11-26.3.html
+- http://www.canada.com/topics/news/national/story.html?id=3b742afe-c303-4fb7-9042-e20479bb05cb
+- http://www.canada.com/topics/news/national/story.html?id=758d4b02-2cc7-451a-9b3d-e15db3d16f2e
+- http://www.orato.com/pickton-trial
+- http://ca.news.yahoo.com/s/capress/100730/national/scoc_pickton
+- http://csc.lexum.umontreal.ca/en/news_release/2010/10-07-30.3/10-07-30.3.html
+- http://csc.lexum.umontreal.ca/en/2010/2010scc32/2010scc32.html
+- http://vancouver.ca/police/assets/pdf/pickton-decision-lepard-statement.pdf
+- http://www.cbc.ca/video/player.html?category=News&zone=canada&site=cbc.news.ca&clipid=1555983971
+- http://www.trutv.com/library/crime/serial_killers/predators/robert_pickton/1.html
+- http://www.ctv.ca/servlet/ArticleNews/story/CTVNews/20061012/robert_pickton_061012/20061012?hub=Canada
+- http://www.umanitoba.ca/outreach/cm/vol14/no10/findingdawn.html
+- http://www.nfb.ca/film/finding_dawn
+- http://www.missingwomeninquiry.ca/
+- http://summit.sfu.ca/collection/190
+- http://www.journalismethics.info/media_law/chronology.htm
+- http://www.cbc.ca/news/arts/robert-pickton-case-movie-on-victims-starts-filming-in-vancouver-next-week-1.2975196
+- https://viaf.org/viaf/106733292
+- http://www.cbc.ca/news/canada/british-columbia/children-of-alleged-pickton-victims-launch-civil-lawsuit-1.1319184
+- https://web.archive.org/web/20070124185559/http://www.cnn.com/2007/WORLD/americas/01/22/canada.trial.ap/index.html
+- https://books.google.com/books?id=3xF-WH4V0d0C&pg=PP1
+- https://books.google.com/books?id=U3Xjz_HulEMC&pg=PP1
+- https://web.archive.org/web/20101022145128/http://csc.lexum.umontreal.ca/en/2010/2010scc32/2010scc32.html
+- https://web.archive.org/web/20070623025332/http://www.missingpeople.net/cgi-bin/2002/sereen_abotsway-2002.htm
+- https://web.archive.org/web/20110927160154/http://www.missingpeople.net/women/brenda_ann_wolfe-last_seen_feb_1999.htm
+- https://web.archive.org/web/20061007025339/http://www.missingpeople.net/home.html
+- https://web.archive.org/web/20090625223015/http://www.canlii.org/en/ca/laws/stat/rsc-1985-c-c-46/latest/rsc-1985-c-c-46.html
+- https://web.archive.org/web/20100803001103/http://ca.news.yahoo.com/s/capress/100730/national/scoc_pickton
+- https://web.archive.org/web/20070608151822/http://www.missingpeople.net/mona_wilson_found_2002.htm
+- https://web.archive.org/web/20071215121433/http://www.canada.com/topics/news/national/story.html?id=758d4b02-2cc7-451a-9b3d-e15db3d16f2e
+- https://scc-csc.lexum.com/en/2010/2010scc32/2010scc32.html
+- https://www.theglobeandmail.com/news/british-columbia/pickton-farm-nearly-forgotten-as-new-development-emerges/article6472714/
+- https://www.theglobeandmail.com/news/national/alert-issued-about-meat-from-picktons-pig-farm/article1129163/
+- https://www.theglobeandmail.com/news/national/human-remains-from-pickton-farm-may-have-reached-food-supply/article1129161/
+- https://www.theglobeandmail.com/news/british-columbia/former-vancouver-detective-pens-memoir-on-robert-pickton-case/article26223493/
+- https://www.thestar.com/News/Canada/article/291715
+- https://www.theglobeandmail.com/servlet/story/LAC.20080104.BCPICKTON04/TPStory/National
+- https://www.theglobeandmail.com/news/national/british-columbia/pickton-legal-saga-ends-as-remaining-charges-stayed/article1662145/
+- https://www.theglobeandmail.com/news/british-columbia/bc-governments-appeals-to-amazon-to-drop-possible-robert-pickton-memoir/article28834209/
+- https://web.archive.org/web/20071123065638/http://www.canada.com/vancouversun/features/pickton/story.html?id=721576b4-58d5-42a6-b2c4-a6e75ac8040b&k=24522
+- https://web.archive.org/web/20121108061829/http://www.canada.com/vancouversun/news/story.html?id=5940eb9e-e9ec-4041-9a3a-33e86fadf735
+- https://web.archive.org/web/20121108061834/http://www.canada.com/vancouversun/news/story.html?id=cfa01da4-70bb-4548-8070-a08f82ea539f
+- https://web.archive.org/web/20121108061842/http://www.canada.com/vancouversun/story.html?id=313b79fc-b00a-4f73-9b25-3750e9ad9a71
+- https://web.archive.org/web/20110614142326/http://www.scc-csc.gc.ca/case-dossier/cms-sgd/dock-regi-eng.aspx?cas=33288
+- https://web.archive.org/web/20091204131842/http://scc.lexum.umontreal.ca/en/news_release/2009/09-11-26.3/09-11-26.3.html
+- https://web.archive.org/web/20071213070251/http://ca.news.yahoo.com/s/capress/pickton_verdict
+- https://web.archive.org/web/20071215121428/http://www.canada.com/topics/news/national/story.html?id=3b742afe-c303-4fb7-9042-e20479bb05cb
+- https://d-nb.info/gnd/101125249X
+- http://www.thecourt.ca/r-v-pickton-2010-the-scc-disagrees-on-the-correct-path-to-the-same-conclusion/
+- https://web.archive.org/web/20080107104634/http://www.theglobeandmail.com/servlet/story/LAC.20080104.BCPICKTON04/TPStory/National
+- https://www.theglobeandmail.com/news/national/pickton-guilty-on-6-counts-of-second-degree-murder/article20406736/
+- https://www.theglobeandmail.com/news/national/oppal-apologizes/article17977804/
+- https://www.bbc.co.uk/news/magazine-38796464
+- http://www.news.com.au/news/butchered-like-animals/news-story/87f181e7442437d9cc3f6183c871987d
+- https://vancouversun.com/news/Crown+drops+remaining+murder+charges+against+Pickton/3360046/story.html
+- https://vancouversun.com/news/Juror+hauled+before+judge+partway+through+trial/3360199/story.html
+- https://vancouversun.com/news/Robert+Pickton+lawyers+broaden+scope+serial+killer+appeal/2268914/story.html
+- https://nationalpost.com/news/canada/strong-solid-settlement-sees-thirteen-of-serial-killer-robert-picktons-victims-children-get-50000-each
+- https://www.cbc.ca/news/canada/british-columbia/robert-pickton-transferred-to-quebec-prison-according-to-victim-s-family-1.4719021
+- https://web.archive.org/web/20110820172801/http://www.redorbit.com/news/international/810355/crown_says_will_prove_robert_pickton_murdered_butchered_and_disposed/index.html
+- https://web.archive.org/web/20160305053746/http://journalismethics.info/media_law/chronology.htm
+- https://vancouversun.com/entertainment/local-arts/on-the-farm-a-story-of-survival
+- https://www.cbc.ca/news/canada/crown-lays-out-grisly-case-against-pickton-1.681180
+- https://www.cbc.ca/news/canada/judge-in-pickton-trial-admits-to-error-1.639219
+- https://www.cbc.ca/news/canada/british-columbia/pickton-gets-maximum-sentence-for-murders-1.650944
+- https://www.cbc.ca/news/canada/british-columbia/crown-seeks-new-trial-for-pickton-1.740885
+- https://www.cbc.ca/news/canada/british-columbia/pickton-s-lawyers-launch-appeal-1.754331
+- https://www.cbc.ca/news/canada/british-columbia/lawyer-admits-it-might-take-months-for-supreme-court-to-hear-pickton-appeal-1.779620
+- https://www.cbc.ca/news/canada/robert-pickton-won-t-get-new-trial-top-court-1.865566
+- https://www.cbc.ca/news/canada/2nd-pickton-trial-may-not-go-ahead-families-told-1.701904
+- https://web.archive.org/web/20200525142931/https://www.canada.ca/content/dam/pch/documents/services/canada-united-nations-system/reports-united-nations-treaties/info_comp_discrim_femme-supp_info_discrim_women-eng.pdf
+- https://www.canada.ca/content/dam/pch/documents/services/canada-united-nations-system/reports-united-nations-treaties/info_comp_discrim_femme-supp_info_discrim_women-eng.pdf
+- https://isni.org/isni/0000000448844755
+- http://content.time.com/time/world/article/0,8599,1582656,00.html
+- http://www.missingwomeninquiry.ca/obtain-report/Missing
+- http://www.cbc.ca/news/background/pickton/CBC
+- https://web.archive.org/web/20200122120306/https://vancouversun.com/news/Bloody+knife+fight+left+victim+barely+alive/3360157/story.html
+- https://medium.com/crimebeat/serial-killer-who-fed-his-victims-to-his-pigs-b5510f1185b
+- https://www.macleans.ca/news/canada/how-a-serial-killer-slipped-away/
+- https://vancouversun.com/news/Bloody+knife+fight+left+victim+barely+alive/3360157/story.html
+- https://web.archive.org/web/20111011133223/http://www.ctv.ca/CTVNews/Canada/20111010/pickton-missing-women-inquiry-111010/#ixzz1aWjHggE6
+- https://web.archive.org/web/20061021031227/http://www.ctv.ca/servlet/ArticleNews/story/CTVNews/20061012/robert_pickton_061012/20061012?hub=Canada
+- https://www.ctvnews.ca/public-inquiry-into-pickton-murders-to-begin-tuesday-1.709283
+- https://web.archive.org/web/20061007042354/http://www.missingpeople.net/2005/pickton_indictments.htm
+- https://web.archive.org/web/20020411134459/http://www.missingpeople.net/bright_young_woman_among_victims-apr_3,_2002.htm
+- https://web.archive.org/web/20020612071716/http://www.missingpeople.net/bringng_home_diane's_life-apr_5,_2002.htm
+- https://web.archive.org/web/20020411150238/http://www.missingpeople.net/crown_adds_three_more_murder_charge-apr_2,_2002.htm
+- https://web.archive.org/web/20020617052019/http://www.missingpeople.net/women/helenh.htm
+- https://web.archive.org/web/20030901041634/http://www.missingpeople.net/remembering_patti.htm
+- https://web.archive.org/web/20021208180513/http://missingpeople.net/alleged_pickton_victim_schooled-oct_2002.htm
+- https://web.archive.org/web/20020410211714/http://missingpeople.net/women/ingahall.htm
+- https://web.archive.org/web/20021208184224/http://missingpeople.net/missing_woman's_dna_located_sarah_devries_identified-aug_8,_2002.htm
+- https://web.archive.org/web/20060914023055/http://missingpeople.net/pictures_provide_the_clues_to_a.htm
+- https://web.archive.org/web/20020617052910/http://www.missingpeople.net/women/angela.htm
+- https://web.archive.org/web/20020617051242/http://www.missingpeople.net/women/diana.htm
+- https://web.archive.org/web/20011020224025/http://www.missingpeople.net/debra_lynne_jones-last_seen_dec_21,_2000.htm
+- https://web.archive.org/web/20020410203136/http://missingpeople.net/women/andrea.htm
+- https://web.archive.org/web/20041011190740/http://www.missingpeople.net/cara_louise_ellis.htm
+- https://web.archive.org/web/20040116004325/http://www.missingpeople.net/task_force_adds_four_missing_wom.htm
+- https://web.archive.org/web/20030101083959/http://www.missingpeople.net/2002-2/yvonne_marie_boen-mar_28,_2002.htm
+- https://web.archive.org/web/20040118170725/http://www.missingpeople.net/pickton_farm_yields_23rd_woman.htm
+- https://web.archive.org/web/20061007031552/http://www.missingpeople.net/pickton_letters.htm
+- https://web.archive.org/web/20061007043801/http://www.missingpeople.net/the_pickton_letters.htm
+- https://www.sfu.ca/community/sexwork.htm
+- https://offscreen.com/view/da-vincis-inquest
+- https://www.ctvnews.ca/pickton-s-personality-emerging-as-trial-goes-on-1.228571
+- https://www.theglobeandmail.com/news/national/the-life-of-robert-pickton/article4324660/
+- https://vancouversun.com/news/staff-blogs/young-willie-pickton-was-shattered-by-the-slaughter-of-his-pet/
+- https://crimelibrary.org/serial_killers/predators/robert_pickton/6.html
+- https://crimelibrary.org/serial_killers/predators/robert_pickton/7.html
+- https://crimelibrary.org/serial_killers/predators/robert_pickton/10.html
+- https://crimelibrary.org/serial_killers/predators/robert_pickton/9.html
+- https://crimelibrary.org/serial_killers/predators/robert_pickton/11.html
+- https://web.archive.org/web/20200218193008/http://www.umanitoba.ca/outreach/cm/vol14/no10/findingdawn.html
+- https://web.archive.org/web/20131206115117/http://www.sfu.ca/community/sexwork.htm
+- https://web.archive.org/web/20200222132118/https://vancouversun.com/news/Crown+drops+remaining+murder+charges+against+Pickton/3360046/story.html
+- https://www.cbc.ca/news/canada/pickton-charged-with-four-more-murders-in-b-c-missing-women-case-1.309188
+- https://www.cbc.ca/news/canada/british-columbia/comedy-show-cancelled-robert-pickton-1.7127569
+- https://playbackonline.ca/2015/02/02/the-exhibition-wins-csas-2015-diversity-award/
+- https://theprovince.com/news/crime/bc-serial-killer-robert-pickton-savagely-attacked-in-prison/wcm/0d7d2616-eeb3-4ac9-9b46-a778382f4dcf
+- https://www.cbc.ca/news/canada/montreal/quebec-prison-robert-pickton-assault-1.7209598
+- https://web.archive.org/web/20240110142714/https://www.thecanadianencyclopedia.ca/en/article/robert-pickton-case#Arrest
+- https://web.archive.org/web/20230607203711/http://www.ctvnews.ca/crown-says-pickton-confessed-to-killing-49-1.225554
+- https://www.thecanadianencyclopedia.ca/en/article/robert-pickton-case#Arrest
+- https://www.ctvnews.ca/crown-says-pickton-confessed-to-killing-49-1.225554
+- https://web.archive.org/web/20110223174131/http://www.abc.net.au/news/stories/2007/12/12/2116862.htm
+- https://web.archive.org/web/20130917010308/http://www.cbc.ca/news/canada/crown-lays-out-grisly-case-against-pickton-1.681180
+- https://web.archive.org/web/20210805202908/https://www.thestar.com/news/2007/06/17/picktons_mother_was_a_key_influence.html
+- https://web.archive.org/web/20230125160715/https://www.ctvnews.ca/pickton-s-personality-emerging-as-trial-goes-on-1.228571
+- https://web.archive.org/web/20230125160716/https://www.theglobeandmail.com/news/national/the-life-of-robert-pickton/article4324660/
+- https://web.archive.org/web/20230701164042/https://crimelibrary.org/serial_killers/predators/robert_pickton/6.html
+- https://web.archive.org/web/20230701164042/https://crimelibrary.org/serial_killers/predators/robert_pickton/10.html
+- https://web.archive.org/web/20230701164040/https://crimelibrary.org/serial_killers/predators/robert_pickton/9.html
+- https://web.archive.org/web/20230701164043/https://crimelibrary.org/serial_killers/predators/robert_pickton/11.html
+- https://web.archive.org/web/20170516024110/http://www.theglobeandmail.com/news/british-columbia/pickton-farm-nearly-forgotten-as-new-development-emerges/article6472714/
+- https://web.archive.org/web/20230818202352/https://www.google.com/maps/@49.2584171,-122.7408964,3a,75y,32.41h,81.14t/data=!3m6!1e1!3m4!1s6KrfEEUIePgHkJNPEXGPfQ!2e0!7i13312!8i6656
+- https://web.archive.org/web/20170303015216/http://www.theglobeandmail.com/news/national/alert-issued-about-meat-from-picktons-pig-farm/article1129163/
+- https://web.archive.org/web/20170303012912/http://www.theglobeandmail.com/news/national/human-remains-from-pickton-farm-may-have-reached-food-supply/article1129161/
+- https://web.archive.org/web/20180731153621/https://www.news.com.au/news/butchered-like-animals/news-story/87f181e7442437d9cc3f6183c871987d
+- https://web.archive.org/web/20170526125222/https://www.theglobeandmail.com/news/british-columbia/former-vancouver-detective-pens-memoir-on-robert-pickton-case/article26223493/
+- https://web.archive.org/web/20080510051247/http://www.cbc.ca/canada/story/2006/01/29/pickton-trial060129.html
+- https://web.archive.org/web/20070212084246/http://www.cbc.ca/canada/story/2006/03/02/pickton-charges060302.html
+- https://web.archive.org/web/20080510193124/http://www.cbc.ca/canada/story/2006/08/09/pickton-charges.html
+- https://web.archive.org/web/20230818202355/https://www.cbc.ca/news/canada/2nd-pickton-trial-may-not-go-ahead-families-told-1.701904
+- https://web.archive.org/web/20070212082529/http://www.cbc.ca/canada/story/2006/08/09/pickton-charges.html
+- https://web.archive.org/web/20071215045212/http://news.bbc.co.uk/2/hi/americas/5329518.stm
+- https://web.archive.org/web/20210411183626/http://content.time.com/time/world/article/0,8599,1582656,00.html
+- https://web.archive.org/web/20070125162648/http://www.theage.com.au/news/world/court-hears-of-canadian-pig-farmers-claim-to-49-murders/2007/01/23/1169518709859.html
+- https://web.archive.org/web/20220518023113/https://www.cbc.ca/news/canada/judge-in-pickton-trial-admits-to-error-1.639219
+- https://web.archive.org/web/20100806210834/http://www.vancouversun.com/news/Juror+hauled+before+judge+partway+through+trial/3360199/story.html
+- https://web.archive.org/web/20210627141840/https://www.cbc.ca/news/canada/british-columbia/pickton-gets-maximum-sentence-for-murders-1.650944
+- https://web.archive.org/web/20240201050432/https://www.cbc.ca/news/canada/pickton-charged-with-four-more-murders-in-b-c-missing-women-case-1.309188
+- https://web.archive.org/web/20091001013040/http://www.nfb.ca/film/finding_dawn/
+- https://web.archive.org/web/20210625132816/https://www.macleans.ca/news/canada/how-a-serial-killer-slipped-away/
+- https://web.archive.org/web/20151214183921/http://www.cbc.ca/news/canada/british-columbia/children-of-alleged-pickton-victims-launch-civil-lawsuit-1.1319184
+- https://web.archive.org/web/20220518023113/https://www.cbc.ca/news/canada/british-columbia/crown-seeks-new-trial-for-pickton-1.740885
+- https://web.archive.org/web/20080108134759/http://www.thestar.com/News/Canada/article/291715
+- https://web.archive.org/web/20080228151858/http://www.cbc.ca/bc/news/bc-080109-picktoncrownappeal.pdf
+- https://web.archive.org/web/20230331121847/https://www.theglobeandmail.com/news/national/oppal-apologizes/article17977804/
+- https://web.archive.org/web/20070930215424/http://www.qp.gov.bc.ca/statreg/reg/C/CriminalCode/145_86.htm
+- https://web.archive.org/web/20230818202352/https://www.cbc.ca/news/canada/british-columbia/pickton-s-lawyers-launch-appeal-1.754331
+- https://web.archive.org/web/20080228151855/http://www.cbc.ca/bc/news/bc-080109-picktondefenceappeal.pdf
+- https://web.archive.org/web/20110409182604/http://www.courts.gov.bc.ca/supreme_court/publication_bans/Pickton%20publication%20bans.pdf
+- https://web.archive.org/web/20180406041226/http://www.thecourt.ca/r-v-pickton-2010-the-scc-disagrees-on-the-correct-path-to-the-same-conclusion/
+- https://web.archive.org/web/20230818202359/https://www.cbc.ca/news/canada/british-columbia/lawyer-admits-it-might-take-months-for-supreme-court-to-hear-pickton-appeal-1.779620
+- https://web.archive.org/web/20091129130827/http://www.vancouversun.com/news/Robert+Pickton+lawyers+broaden+scope+serial+killer+appeal/2268914/story.html
+- https://web.archive.org/web/20101022045928/http://www.canlii.org/en/ca/laws/stat/rsc-1985-c-c-46/79874/rsc-1985-c-c-46.html#sec686subsec1
+- https://web.archive.org/web/20210128172841/https://www.cbc.ca/news/canada/robert-pickton-won-t-get-new-trial-top-court-1.865566
+- https://web.archive.org/web/20100806180932/http://www.theglobeandmail.com/news/national/british-columbia/pickton-legal-saga-ends-as-remaining-charges-stayed/article1662145/
+- https://web.archive.org/web/20111103201109/http://vancouver.ca/police/assets/pdf/pickton-decision-lepard-statement.pdf
+- https://web.archive.org/web/20121214190041/http://www.missingwomeninquiry.ca/
+- https://web.archive.org/web/20180906044354/https://www.cbc.ca/news/canada/british-columbia/robert-pickton-transferred-to-quebec-prison-according-to-victim-s-family-1.4719021
+- https://web.archive.org/web/20240223023808/https://bc.ctvnews.ca/victims-families-hold-vigil-as-robert-pickton-becomes-eligible-to-apply-for-day-parole-1.6778860
+- https://web.archive.org/web/20240524134054/https://theprovince.com/news/crime/bc-serial-killer-robert-pickton-savagely-attacked-in-prison/wcm/0d7d2616-eeb3-4ac9-9b46-a778382f4dcf
+- https://web.archive.org/web/20240521230804/https://www.cbc.ca/news/canada/montreal/quebec-prison-robert-pickton-assault-1.7209598
+- https://web.archive.org/web/20220704053517/https://offscreen.com/view/da-vincis-inquest
+- https://web.archive.org/web/20200430055451/https://vancouversun.com/entertainment/local-arts/on-the-farm-a-story-of-survival/
+- https://web.archive.org/web/20201211020431/https://playbackonline.ca/2015/02/02/the-exhibition-wins-csas-2015-diversity-award/
+- https://web.archive.org/web/20160223104632/http://www.ctvnews.ca/canada/robert-pickton-book-deeply-disturbing-b-c-solicitor-general-1.2787548
+- https://web.archive.org/web/20170319192106/http://www.theglobeandmail.com/news/british-columbia/bc-governments-appeals-to-amazon-to-drop-possible-robert-pickton-memoir/article28834209/
+- https://web.archive.org/web/20240228080450/https://www.cbc.ca/news/canada/british-columbia/comedy-show-cancelled-robert-pickton-1.7127569
+- https://vancouver.citynews.ca/2024/05/31/bc-serial-killer-robert-pickton-dead/
+- https://globalnews.ca/news/10537744/serial-killer-robert-pickton-dead/
+- https://web.archive.org/web/20210603002031/https://medium.com/crimebeat/serial-killer-who-fed-his-victims-to-his-pigs-b5510f1185b
+- https://web.archive.org/web/20240531205424/https://vancouversun.com/news/staff-blogs/young-willie-pickton-was-shattered-by-the-slaughter-of-his-pet
+- https://web.archive.org/web/20240531205435/https://www.cbc.ca/news/canada/british-columbia/pickton-farm-should-be-memorial-supporters-of-missing-women-1.706131
+- https://web.archive.org/web/20201103201805/https://www.thestar.com/news/canada/2007/12/07/error_shakes_pickton_trial.html
+- https://web.archive.org/web/20240531205425/https://nationalpost.com/category/news/
+- https://web.archive.org/web/20240531205425/https://nationalpost.com/news/canada/strong-solid-settlement-sees-thirteen-of-serial-killer-robert-picktons-victims-children-get-50000-each
+- https://web.archive.org/web/20110628223415/http://www.cbc.ca/video/player.html?category=News&zone=canada&site=cbc.news.ca&clipid=1555983971
+- https://web.archive.org/web/20240531205426/https://nationalpost.com/category/news/
+- https://web.archive.org/web/20240531205425/https://globalnews.ca/news/10537744/serial-killer-robert-pickton-dead/
+- https://web.archive.org/web/20240531205426/https://vancouver.citynews.ca/2024/05/31/bc-serial-killer-robert-pickton-dead/
+- https://web.archive.org/web/20150228020112/http://www.cbc.ca/news/arts/robert-pickton-case-movie-on-victims-starts-filming-in-vancouver-next-week-1.2975196
+- https://web.archive.org/web/20230701164041/https://crimelibrary.org/serial_killers/predators/robert_pickton/7.html
+- https://ici.radio-canada.ca/nouvelle/2075454/robert-pickton-mort-tueur
+- https://www.journaldemontreal.com/2024/05/22/le-tueur-en-serie-robert-pickton-a-ete-agresse-par-un-dangereux-recidiviste
+- https://jps.library.utoronto.ca/index.php/forensic/article/view/37180/28206
+- https://www.mmiwg-ffada.ca/wp-content/uploads/2019/06/Final_Report_Vol_1b.pdf
+- https://web.archive.org/web/20231224202726/https://jps.library.utoronto.ca/index.php/forensic/article/view/37180/28206
+- https://web.archive.org/web/20190605193259/https://www.mmiwg-ffada.ca/wp-content/uploads/2019/06/Final_Report_Vol_1b.pdf
+- https://web.archive.org/web/20240523122819/https://www.journaldemontreal.com/2024/05/22/le-tueur-en-serie-robert-pickton-a-ete-agresse-par-un-dangereux-recidiviste
+- https://id.oclc.org/worldcat/entity/E39PBJcrcjcyGDRQ3QbwYDQrMP
+- https://www.google.com/maps/@49.2583628,-122.7410811,3a,75y,343.3h,92.37t/data=!3m6!1e1!3m4!1sORZnOYoGI2RcFhT2PWNXiw!2e0!7i16384!8i8192
+- https://www.businessinsider.com/criminal-minds-episodes-real-life-crimes-2019-2
+- https://search.worldcat.org/issn/0040-781X
+- https://search.worldcat.org/oclc/1005092569
+- https://www.cbc.ca/news/canada/british-columbia/pickton-farm-should-be-memorial-supporters-of-missing-women-1.706131
+- https://www.cbc.ca/news/canada/pickton-trial-to-start-monday-1.618362
+- https://www.cbc.ca/news/canada/1-of-27-murder-charges-against-pickton-thrown-out-1.569937
+- https://www.cbc.ca/news/canada/pickton-to-be-initially-tried-on-6-counts-of-murder-1.601605
+- https://ictnews.org/archive/missing-and-murdered-indigenous-women-remembered-across-canada-us
+- https://id.worldcat.org/fast/1789805
+- https://www.ctvnews.ca/vancouver/article/fatal-prison-assault-on-serial-killer-robert-pickton-was-carried-out-with-broken-off-broom-handle-report/
+- https://lux.collections.yale.edu/view/person/76dace57-3a11-4b63-9451-c050d7777937
+- https://www.ctvnews.ca/montreal/article/inmate-charged-with-first-degree-murder-in-death-of-serial-killer-robert-pickton/
+- https://www.ctvnews.ca/vancouver/article/victims-families-hold-vigil-as-robert-pickton-becomes-eligible-to-apply-for-day-parole/
+- https://www.ctvnews.ca/canada/article/robert-pickton-book-deeply-disturbing-bc-solicitor-general/
+- https://therunagatesclub.blogspot.com/2007/06/casanova-butcher-blows-his-cover.html
+- https://news.bbc.co.uk/2/hi/americas/3500890.stm
+- https://news.bbc.co.uk/2/hi/americas/5329518.stm
+- https://news.bbc.co.uk/2/hi/americas/6285449.stm
+- https://www.ctvnews.ca/canada/article/federal-inmate-expected-to-plead-guilty-today-to-killing-serial-killer-robert-pickton/
+- https://nationalpost.com/news/canada/robert-pickton-inquiry-senior-vancouver-police-refused-ownership-of-case-court-hears
+- https://nationalpost.com/news/canada/deadly-disfunction-previously-undisclosed-details-from-inside-the-pickton-investigation
+- https://web.archive.org/web/20170811104516/http://www.bbc.co.uk/news/magazine-38796464
+- https://web.archive.org/web/20170518122946/http://www.theglobeandmail.com/news/national/pickton-guilty-on-6-counts-of-second-degree-murder/article20406736/
+- https://web.archive.org/web/20120302171400/http://www.ag.gov.bc.ca/courts/other/pickton/index.htm
+- https://web.archive.org/web/20071201141223/http://www.orato.com/pickton-trial
+- https://vancouver.citynews.ca/2024/02/27/new-west-comedy-danger-cats-cancellations/
+- https://www.theage.com.au/world/court-hears-of-canadian-pig-farmers-claim-to-49-murders-20070124-ge422e.html
+- https://www.abc.net.au/news/2007-12-12/serial-killing-pig-farmer-gets-life/985594
+- https://www.thestar.com/news/picktons-mother-was-a-key-influence/article_dd7cba7e-a30b-5ab4-a4a2-668824f1dfc4.html
+- https://www.thestar.com/news/canada/error-shakes-pickton-trial/article_643c3015-ad27-52eb-be17-139b566eec39.html
+
+## 5. Additional International & Multi-Language Archival Sources (22)
+
+- **ES Wikipedia Article: Robert Pickton:** https://es.wikipedia.org/wiki/Robert_Pickton
+- **ES Reference:** https://www.cbc.ca/news/canada/british-columbia/serial-killer-robert-pickton-dead-1.7221260
+- **ES Reference:** http://dx.doi.org/10.1017/cbo9781107326057.017
+- **ES Reference:** https://web.archive.org/web/20071213001740/http://www.cbc.ca/canada/british-columbia/story/2007/12/11/bc-picktonsentencing.html
+- **ES Reference:** http://www.terra.com/noticias/articulo/html/act720665.htm
+- **ES Reference:** http://www.terra.com/noticias/articulo/html/act1065154.htm
+- **ES Reference:** http://www.elpais.com/articulo/sociedad/Comienza/juicio/mayor/asesino/serie/Canada/elpepusoc/20070122elpepusoc_8/Tes
+- **ES Reference:** http://news.bbc.co.uk/hi/spanish/international/newsid_7135000/7135771.stm
+- **ES Reference:** https://viaf.org/en/viaf/106733292
+- **PT Wikipedia Article: Robert Pickton:** https://pt.wikipedia.org/wiki/Robert_Pickton
+- **FR Wikipedia Article: Robert Pickton:** https://fr.wikipedia.org/wiki/Robert_Pickton
+- **DE Wikipedia Article: Robert Pickton:** https://de.wikipedia.org/wiki/Robert_Pickton
+- **RU Wikipedia Article: Пиктон, Роберт:** https://ru.wikipedia.org/wiki/%D0%9F%D0%B8%D0%BA%D1%82%D0%BE%D0%BD%2C_%D0%A0%D0%BE%D0%B1%D0%B5%D1%80%D1%82
+- **KO Wikipedia Article: 로버트 픽턴:** https://ko.wikipedia.org/wiki/%EB%A1%9C%EB%B2%84%ED%8A%B8_%ED%94%BD%ED%84%B4
+- **ZH Wikipedia Article: 羅伯特·皮克頓:** https://zh.wikipedia.org/wiki/%E7%BE%85%E4%BC%AF%E7%89%B9%C2%B7%E7%9A%AE%E5%85%8B%E9%A0%93
+- **PL Wikipedia Article: Robert Pickton:** https://pl.wikipedia.org/wiki/Robert_Pickton
+- **NL Wikipedia Article: Robert Pickton:** https://nl.wikipedia.org/wiki/Robert_Pickton
+- **TR Wikipedia Article: Robert Pickton:** https://tr.wikipedia.org/wiki/Robert_Pickton
+- **SV Wikipedia Article: Robert Pickton:** https://sv.wikipedia.org/wiki/Robert_Pickton
+- **CS Wikipedia Article: Robert Pickton:** https://cs.wikipedia.org/wiki/Robert_Pickton
+- **HU Wikipedia Article: Robert Pickton:** https://hu.wikipedia.org/wiki/Robert_Pickton
+- **UK Wikipedia Article: Роберт Піктон:** https://uk.wikipedia.org/wiki/%D0%A0%D0%BE%D0%B1%D0%B5%D1%80%D1%82_%D0%9F%D1%96%D0%BA%D1%82%D0%BE%D0%BD

@@ -1,0 +1,20 @@
+CASE 019, ROBERT PICKTON: REAL VIDEO AND AUDIO (audited 2026-12-20)
+
+Result: NO freely licensed (Public Domain / CC0 / CC BY / CC BY-SA) real audio or video recording of Robert Pickton, RCMP interrogations, undercover cell-plant tapes, or courtroom proceedings exists for commercial documentary reuse.
+
+What exists, and why it is NOT used raw:
+1. Feb. 23, 2002 RCMP Formal Interrogation Video (~11 hrs, 252-page transcript; Sgt. Bill Fordy, Cst. Dana Lillies, Staff Sgt. Don Adam) & Feb. 22-23, 2002 Undercover Cell-Plant ("Cpl. X") Video/Audio (179-page transcript):
+   - Protected by Canadian Crown copyright (Copyright Act, R.S.C. 1985, c. C-42, s. 12), court-exhibit release terms, and permanent s. 486.5 publication bans protecting "Cpl. X".
+   - Broadcast clips (e.g., CBC News: The National YouTube watch?v=c7SxdKEWDck, watch?v=m2PuPcspPg8; CTV News Sept. 25, 2025 Charest plea shorts/2x_k2uG-WjU) carry broadcaster copyright (CBC / Bell Media / Corus-Global). Never use raw.
+2. National Film Board of Canada "Finding Dawn" (2006) & news broadcasts on Pickton's May 31, 2024 death, July 2025 CSC BOI report, Sept. 2025 Martin Charest plea, and April 2026 evidence-disposal ruling:
+   - Copyrighted broadcast/NFB works. Never use raw.
+
+Used instead (call/quote card style, 000_MUST_READ.md compliant — full list in research/AUDIO_VIDEO_AND_VOICES.md):
+- Exact verbatim transcripts documented in R. v. Pickton (2009 BCCA 299, paras. 66-112; 2010 SCC 32), Forsaken (Oppal Inquiry, 2012), and verified CBC/BBC/Global reporting:
+  1. Cell-plant confession (2009 BCCA 299 para. 106-107): "I did better than that. ... A rendering plant." / "I was gonna do one more, make it an even fifty."
+  2. Interrogation (2009 BCCA 299 para. 87/94): "I'm nailed to the cross. I'm the head honcho right." / "That's right, I was sloppy."
+  3. Sentencing remarks by Justice James Williams (Dec. 11, 2007): "Mr. Pickton's conduct was murderous and repeatedly so. I cannot know the details but I know this: What happened to them was senseless and despicable."
+  4. Oppal Inquiry (Forsaken, Dec. 17, 2012): "I have found that the missing and murdered women were forsaken twice: once by society at large and again by the police."
+  5. Martin Charest guilty plea (Sept. 25, 2025, Sept-Iles, QC): "I know that we can't take justice into our own hands, but I killed him for the victims, not for myself."
+
+Full archive audit, URLs, and transcript references: research/AUDIO_VIDEO_AND_VOICES.md
