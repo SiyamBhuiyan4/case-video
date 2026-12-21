@@ -1,0 +1,23 @@
+CASE 013, TED KACZYNSKI: REAL VIDEO AND AUDIO (checked 2026-12-17)
+
+Result: YES — official FBI audio recording (US Federal Government work, Public Domain) is available for direct download!
+
+Usable Public Domain Recording (US Federal Government / FBI):
+1. Inside the FBI Podcast: The Unabomber Case (Published April 8, 2021)
+   - Direct MP3 URL (verified HTTP 200, 32,230,998 bytes):
+     https://www.fbi.gov/audio-repository/inside-the-fbi-podcast-the-unabomber-case-040821.mp3
+   - License: Public domain (US Federal Government work, FBI)
+   - Content: 25-year retrospective featuring former FBI Counterterrorism Division officials discussing the UNABOM Task Force, the Montana cabin arrest, and counterterrorism lessons.
+   - Recommended target file: video/sfx/inside_fbi_unabomber.mp3 (and short 4–25 s clips extracted via ffmpeg for S("clip", ...)).
+
+What is NOT used:
+- Commercial documentaries (Netflix "Unabomber: In His Own Words", Discovery Channel "Manhunt: Unabomber"), TV news interviews (1998/1999 news broadcasts, 60 Minutes), and community TTS readings of the manifesto on Internet Archive: copyrighted or non-case volunteer audio. Never use commercial broadcasts.
+
+Used alongside FBI audio (call style, 000_MUST_READ.md step 5b, and quote cards):
+- Exact verbatim excerpts from "Industrial Society and Its Future" (1995 Washington Post supplement) and court records:
+  1. Opening line of the Manifesto: "The Industrial Revolution and its consequences have been a disaster for the human race."
+  2. Idiolect marker matched by David Kaczynski & FBI SSA James Fitzgerald: "you can't eat your cake and have it too" / "cool-headed logician".
+  3. Manifesto excerpt: "The system does not and cannot exist to satisfy human needs. Instead, it is human behavior that has to be modified to fit the needs of the system."
+
+Credit line for description:
+FBI audio excerpt: "Inside the FBI: The Unabomber Case" (U.S. Federal Bureau of Investigation, April 8, 2021, public domain).
