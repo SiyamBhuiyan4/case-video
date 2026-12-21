@@ -1,0 +1,45 @@
+CASE 020, RUSSELL WILLIAMS: REAL VIDEO AND AUDIO (audited & synced 2026-12-20)
+
+Result: NO freely licensed (Public Domain / CC0 / CC BY / CC BY-SA) real audio or video recording of Russell Williams speaking, the February 7, 2010 OPP interrogation, or the October 2010 Belleville courtroom proceedings is available for commercial documentary reuse.
+
+What exists, and why it is NOT used directly:
+- February 7, 2010 OPP interrogation video (Room 216, Ottawa Police Service HQ — OPP Det. Sgt. Jim Smyth interviewing Col. Russell Williams, ~9.5-10 hours; 2h45m court edit played Oct. 20, 2010): released as an Ontario Superior Court exhibit and excerpted by CBC ("The Fifth Estate: Above Suspicion"), National Post, CTV, Global News, CBS "48 Hours", Dateline NBC, "Fatum: Room 216" (2017), and Crave "Above Suspicion: Killer in Uniform" (Dec. 2026), with an unofficial mirror on Internet Archive (archive.org/details/the-interrogation-of-col.-russell-williams). Canadian Crown copyright and television broadcast copyright apply; NEVER embed broadcast or YouTube audio/video directly.
+- October 18-21, 2010 Belleville sentencing coverage: Ontario Courts of Justice Act s. 136 prohibited courtroom cameras; courthouse-step interviews are broadcast-copyrighted.
+- Crime-scene videos filmed by Williams: permanently sealed by court/OPP ("Not while I'm alive" — Det. Insp. Chris Nicholas).
+
+Used instead (S("call", ...) style per 000_MUST_READ.md Step 5b + quote cards):
+All verbatim dialogue below is verified directly from the official 128-page court-released edited OPP interrogation transcript (edited-williams.pdf, extracted locally at research/scraped_articles/opp_interrogation_transcript_feb7_2010_court_exhibit.txt) and CBC's verbatim sentencing transcript:
+
+1. Boot-print confrontation (~03:04 elapsed, Transcript pp. 135-136 of 309):
+   D/Sgt. Smyth: "these are identical okay your vehicle drove up the side of Jessica Lloyd's house your boots walked to the back of Jessica Lloyd's house on the evening of the 28th and 29th of January"
+   D/Sgt. Smyth: "but you and I both know you were at Jessica Lloyd's house and I need to know why"
+   [30-second silence: 03:04:10 to 03:04:40]
+   Williams: "well I don't know what to say"
+
+2. Title drop / psychological pivot (03:21:35, Transcript p. 143 of 309):
+   D/Sgt. Smyth: "Russell, what are we going to do?"
+   Williams: "Call me Russ, please."
+   D/Sgt. Smyth: "Okay, what are we going to do, Russ?"
+
+3. The collapse & map surrender (04:39:40-04:40:39, Transcript pp. 169-170 of 309):
+   Williams: "I want to minimize the impact on my wife... so how do we do that?"
+   D/Sgt. Smyth: "Well, you start by telling the truth."
+   [28-second silence: 04:39:45 to 04:40:13]
+   Williams: "Okay."
+   D/Sgt. Smyth: "Alright, so where is she?"
+   [22-second silence: 04:40:17 to 04:40:39]
+   Williams: "Got a map?"
+   (NOTE: Do NOT use "Where would you like to start?" — verified 0 hits in the official 128-page court transcript.)
+
+4. Cold reflection (06:45:44, Transcript pp. 238-239 of 309):
+   D/Sgt. Smyth: "How do you feel about what you've done?"
+   Williams: "Disappointed."
+   D/Sgt. Smyth: "Do you think it would've happened again?"
+   Williams: "I was hoping not, but I can't answer the question."
+
+5. Sentencing Judge Justice Robert F. Scott (Belleville, Oct. 21, 2010, CBC verbatim transcript):
+   "The depths of the depravity demonstrated by Russell Williams have no equal."
+   "He may be best described in the biographical sense as 'Canada's bright shining lie.'"
+   "Russell Williams will forever be remembered as a sado-sexual serial killer."
+
+Full archive manifest & URLs: see research/AUDIO_VIDEO_AND_VOICES.md.
