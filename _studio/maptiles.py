@@ -32,6 +32,51 @@ PLACES.update({   # cases 008 to 011
     'portorange': (29.1383, -81.007), 'deland': (29.0283, -81.3031),
 })
 
+PLACES.update({   # case 012
+    'lufkin': (31.3382, -94.7291), 'colville': (48.5466, -117.9047), 'maupin': (45.1737, -121.0814), 'neahbay': (48.3688, -124.6258),
+    'anchorage': (61.2181, -149.9003), 'tudor': (61.1905, -149.84), 'tupperlake': (44.2245, -74.464), 'essex': (44.4906, -73.1112),
+    'eagleriver': (61.3213, -149.5683), 'hackensack': (40.8859, -74.0435),
+})
+
+PLACES.update({   # case 013
+    'cambridge': (42.3736, -71.119), 'annarbor': (42.2808, -83.743), 'lincolnmt': (46.9552, -112.6798), 'florence': (38.3869, -105.1119),
+})
+
+PLACES.update({   # case 014
+    'myersville': (39.504, -77.5625), 'aspenhill': (39.0868, -77.0733), 'washingtondc': (38.9072, -77.0369), 'bowie': (39.0068, -76.7791),
+    'manassas': (38.7509, -77.4753), 'fredericksburg': (38.3032, -77.4605), 'ashland': (37.7593, -77.4797), 'montgomeryal': (32.3668, -86.3),
+})
+
+PLACES.update({   # case 015
+    'portlandor': (45.5898, -122.5951), 'reno': (39.4991, -119.7681), 'merwin': (45.9549, -122.5570), 'washougal': (45.5829, -122.3535),
+    'vancouverwa': (45.6387, -122.6615),
+})
+
+PLACES.update({   # case 016
+    'elkgrove': (42.0039, -87.9703), 'arlingtonheights': (42.0884, -87.9806), 'winfield': (41.8639, -88.1451), 'elmhurst': (41.8995, -87.9403),
+    'oldtownchi': (41.9113, -87.6342), 'boise': (43.6150, -116.2023), 'newbrunswick': (40.4862, -74.4518),
+})
+
+PLACES.update({   # case 017
+    'biltmore': (34.0505, -118.2530), 'leimert': (34.0164, -118.3330), 'hollywood': (34.1016, -118.3267), 'medford': (42.4184, -71.1062),
+    'vallejo': (38.1041, -122.2566), 'sandiegoca': (32.7157, -117.1611), 'oaklandmtn': (37.8300, -122.2500), 'santabarbara': (34.4208, -119.6982),
+})
+
+PLACES.update({   # case 018
+    'oakbeach': (40.6389, -73.3167), 'gilgo': (40.6277, -73.4260), 'massapequapark': (40.6807, -73.4557), 'manorville': (40.8473, -72.7898),
+    'midtownny': (40.7549, -73.9840), 'dannemora': (44.7228, -73.7233), 'riverhead': (40.9170, -72.6620),
+})
+
+PLACES.update({   # case 019
+    'dtesvan': (49.2808, -123.0996), 'portcoquitlam': (49.2628, -122.7811), 'newwestminster': (49.2057, -122.9110), 'portcartier': (50.0300, -66.8700),
+    'victoriabc': (48.4284, -123.3656),
+})
+
+PLACES.update({   # case 020
+    'bellevilleon': (44.1628, -77.3832), 'tweedon': (44.4797, -77.3150), 'trentonon': (44.1186, -77.5290), 'brightonon': (44.0386, -77.7400),
+    'ottawaon': (45.4215, -75.6972), 'whitehorse': (60.7212, -135.0568),
+})
+
 def tile(z, x, y):
     p = CACHE / f"{z}_{x}_{y}.jpg"
     if not p.exists():
