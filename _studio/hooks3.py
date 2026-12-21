@@ -195,7 +195,7 @@ HOOKS["018"] = dict(page='03_cnn_arrest_2023', rects=[[48, 72, 915.984375, 61]],
                     quote='“Burner phones. Pizza crust. DNA on burlap.”', who='CNN headline on the arrest of Rex Heuermann')
 MAPS["018"] = [
     ('May the first, 2010. Four fifty-one', 1, {'focus': 'oakbeach', 'zoom': 11.4, 'pins': [['oakbeach', 'Oak Beach, Long Island', 'May 1, 2010', False]]}),
-    ('In December 2010, police were searching', 1, {'focus': 'gilgo', 'from_': 'oakbeach', 'zoom': 11.6, 'pins': [['oakbeach', 'Oak Beach', '', True], ['gilgo', 'Ocean Parkway, Gilgo Beach', 'December 2010', False]]}),
+    ('In December 2010, police were searching', 1, {'focus': 'gilgo', 'from_': 'oakbeach', 'zoom': 11.6, 'pins': [['oakbeach', 'Oak Beach', '', False], ['gilgo', 'Gilgo Beach', 'Ocean Parkway · December 2010', True]]}),
     ('In March and April 2011, more remains were found.', 1, {'focus': 'manorville', 'from_': 'gilgo', 'zoom': 9.8, 'pins': [['gilgo', 'Gilgo Beach', '', True], ['manorville', 'Manorville', 'Remains found 2000 and 2011', False]]}),
     ('There was another detail, that is hard to hear.', 1, {'focus': 'midtownny', 'from_': 'manorville', 'zoom': 9.6, 'pins': [['midtownny', 'Midtown Manhattan', 'Where some calls were traced', False], ['massapequapark', 'Massapequa', '', False]]}),
     ('Rex Heuermann was an architect', 1, {'focus': 'massapequapark', 'from_': 'midtownny', 'zoom': 10.8, 'pins': [['midtownny', 'His office, Manhattan', '', True], ['massapequapark', 'Massapequa Park', 'His home', False], ['gilgo', 'Gilgo Beach', '', True]]}),

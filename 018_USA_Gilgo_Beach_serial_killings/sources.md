@@ -1,0 +1,265 @@
+# Sources, Evidence Provenance & Citations — Gilgo Beach serial killings
+
+This document lists the verified public sources, archival permalinks, law-enforcement/court references, journalism citations, and image/media provenance for this case folder.
+
+## 1. Primary Archival & Encyclopedic Sources
+
+- **Wikipedia Case Article:** [Gilgo Beach serial killings](https://en.wikipedia.org/wiki/Gilgo_Beach_serial_killings)
+- **Immutable Revision Permalink:** [https://en.wikipedia.org/w/index.php?oldid=1390911016](https://en.wikipedia.org/w/index.php?oldid=1390911016)
+- **Wikidata Knowledge Graph Record:** [Q1138748](https://www.wikidata.org/wiki/Q1138748)
+- **Wikimedia Commons Media Archive:** [Search Commons for Gilgo Beach serial killings](https://commons.wikimedia.org/w/index.php?search=Gilgo%20Beach%20serial%20killings&title=Special:MediaSearch&type=image)
+- **FBI Vault Public Records Search:** [Search FBI Vault for Gilgo Beach serial killings](https://vault.fbi.gov/search?SearchableText=Gilgo%20Beach%20serial%20killings)
+
+## 2. Downloaded Visual Evidence & Media Provenance (5 files)
+
+| Local File | Description / Caption | Dimensions | License | Original Source Page |
+|---|---|---|---|---|
+| `media/01_Ocean_Parkway_Road_on_Long_Island_2021.jpg` | This is a stunning aerial view of a long stretch of Ocean Parkway on Southern Long Island near Gilgo Beach in Suffolk County, New York where the human remains of the original "The Gilgo Four" (Maureen Brainard-Barnes, Melissa Barthelemy, Megan Waterman and Amb | 4000×2250 | CC BY-SA 2.0 | [File Page](https://commons.wikimedia.org/wiki/File:Ocean_Parkway_Road_on_Long_Island_2021.jpg) |
+| `media/02_Archivo_Ocean_Parkway_Road_on_Long_Island_2021.jpg` | [ES Wikipedia] This is a stunning aerial view of a long stretch of Ocean Parkway on Southern Long Island near Gilgo Beach in Suffolk County, New York where the human remains of the original "The Gilgo Four" (Maureen Brainard-Barnes, Melissa Barthelemy, Megan W | 4000×2250 | CC BY-SA 2.0 | [File Page](https://commons.wikimedia.org/wiki/File:Ocean_Parkway_Road_on_Long_Island_2021.jpg) |
+| `media/03_Ficheiro_Ocean_Parkway_Road_on_Long_Island_2021.jpg` | [PT Wikipedia] This is a stunning aerial view of a long stretch of Ocean Parkway on Southern Long Island near Gilgo Beach in Suffolk County, New York where the human remains of the original "The Gilgo Four" (Maureen Brainard-Barnes, Melissa Barthelemy, Megan W | 4000×2250 | CC BY-SA 2.0 | [File Page](https://commons.wikimedia.org/wiki/File:Ocean_Parkway_Road_on_Long_Island_2021.jpg) |
+| `media/04_Ficheiro_Robert_Moses_Parkway_Exit_on_the_Ocean_Pkwy.jpg` | [PT Wikipedia] Sign for the Robert Moses Causeway along the Ocean Parkway. | 2816×2112 | CC BY-SA 3.0 | [File Page](https://commons.wikimedia.org/wiki/File:Robert_Moses_Parkway_Exit_on_the_Ocean_Pkwy.JPG) |
+| `media/05_Ficheiro_Scale_of_justice_gold.png` | [PT Wikipedia] Balance | 250×204 | Public domain | [File Page](https://commons.wikimedia.org/wiki/File:Scale_of_justice_gold.png) |
+
+## 3. Official Government, Law Enforcement & Legal References (0)
+
+*No direct `.gov` / court URLs were listed in the primary article's external reference list; see news and archival references below.*
+
+## 4. News, Investigative Journalism & Archival References (210)
+
+- http://www.longislandpress.com/2010/10/21/lost-girls-when-women-go-missing-on-long-island-some-matter-prostitutes-dont/
+- http://www.longislandpress.com/2012/07/12/girls-disappearing-behind-the-headlines-of-the-long-island-serial-killer/
+- http://www.nypost.com/p/news/local/two_more_faces_of_death_R3TxB7N7v5l3sBjzlsHbuN
+- http://www.newsday.com/long-island/suffolk/bodies-found-at-li-beaches-1.2541830
+- http://www.longislandpress.com/2011/03/24/long-islands-other-serial-killer/
+- http://www.trutv.com/library/crime/serial_killers/unsolved/long-island-ripper/maureen-brainard-barnes.html
+- http://www.newsday.com/long-island/serial-killer/faces-of-the-gilgo-victims-1.2865774#1
+- http://www.google.com/maps/d/edit?mid=zAfqjpCEGVmw.kKQjbFqK4dUY
+- http://www.cbsnews.com/news/48-hours-uncovers-missing-escort-shannan-gilberts-final-minutes
+- http://wireupdate.com/wires/16417/police-find-more-victims-of-suspected-long-island-serial-killer
+- http://nymag.com/news/features/long-island-serial-killer-families-2011-6/
+- http://www.gq-magazine.co.uk/comment/articles/2011-11/18/gq-comment-long-island-serial-killer/
+- https://www.longislandpress.com/2016/12/13/unidentified-murder-victim-dubbed-peaches-linked-to-gilgo-beach-killings/
+- https://www.nytimes.com/2011/04/18/nyregion/in-long-island-hunt-for-bodies-key-role-for-officer-and-dog.html
+- https://www.nytimes.com/2011/04/09/nyregion/09bodies.html
+- https://www.nytimes.com/2003/12/14/nyregion/4-bodies-leave-hamlet-on-edge.html
+- https://www.nytimes.com/2004/02/08/nyregion/in-brief-a-manorville-body-is-identified.html
+- https://blogs.wsj.com/metropolis/2011/01/24/drawn-to-citys-glamour-cut-down-by-a-serial-killer
+- http://pix11.com/2017/09/12/convicted-killer-may-be-tied-to-gilgo-beach-murders-prosecutor/
+- https://nypost.com/2015/12/12/busted-ex-police-chief-blocked-fbi-probe-of-gilgo-beach-murders/
+- https://web.archive.org/web/20120809175201/http://www.longislandpress.com/2011/03/24/long-islands-other-serial-killer/
+- https://web.archive.org/web/20120809164047/http://www.longislandpress.com/2010/10/21/lost-girls-when-women-go-missing-on-long-island-some-matter-prostitutes-dont/
+- https://web.archive.org/web/20120815021520/http://www.longislandpress.com/2012/07/12/girls-disappearing-behind-the-headlines-of-the-long-island-serial-killer/
+- http://www.doenetwork.org/cases/1019ufny.html
+- http://lostgirlsbook.com/
+- https://people.com/crime/prosecutor-says-john-bittrolff-long-island-serial-killer/
+- https://web.archive.org/web/20120529235245/http://wireupdate.com/wires/16417/police-find-more-victims-of-suspected-long-island-serial-killer/
+- http://people.com/crime/prosecutor-says-john-bittrolff-long-island-serial-killer/
+- http://www.longislandpress.com/2014/02/07/gilgo-beach-murders-movie-debuts-at-long-island-theater/
+- https://web.archive.org/web/20110409074028/http://abclocal.go.com/wabc/story?section=news/local/long_island&id=8053594
+- https://web.archive.org/web/20110414110539/http://abclocal.go.com/wabc/story?section=news/local/long_island&id=8061689
+- https://abc7ny.com/gilgo-beach-murder-victim-identified-as-valerie-mack/6217196/
+- https://www.youtube.com/watch?v=IJgi5J0jflc&t=213s
+- https://web.archive.org/web/20160421025822/http://www.newsday.com/long-island/suffolk/bodies-found-at-li-beaches-1.2541830
+- https://www.cbsnews.com/news/long-island-serial-killer-shannan-gilbert-911-call-ordered-released/
+- https://people.com/movies/amy-ryan-plays-a-mother-fighting-for-answers-in-gripping-trailer-for-netflixs-lost-girls/
+- https://people.com/tv/lifetime-long-island-serial-killer-trailer-true-crime-movie/
+- https://www.newsobserver.com/entertainment/tv/warm-tv-blog/article249373600.html
+- https://www.pressherald.com/2020/06/22/for-the-first-time-daughter-of-long-island-serial-killer-victim-from-maine-speaks-out/
+- https://www.newsweek.com/serial-killer-terrorizes-long-island-66619
+- https://www.legacy.com/us/obituaries/mainetoday-pressherald/name/megan-waterman-obituary?pid=147991123
+- https://www.phillyvoice.com/valerie-mack-gilgo-beach-killer-manorville-philadelphia-prostitute-craigslist-ripper-long-island/
+- https://www.foxnews.com/media/fox-nation-grim-tide-long-island-serial-killer-murders
+- http://www.doenetwork.org/cases/1047ufny.html
+- https://web.archive.org/web/20140117212618/http://doenetwork.org/cases/1047ufny.html
+- https://pix11.com/news/local-news/short-troubled-life-of-jane-doe-no-6-in-gilgo-beach-case-she-had-a-young-son/
+- https://www.nbcnewyork.com/news/local/police-reveal-identity-of-gilgo-victim-previously-known-only-as-jane-doe-6/2436367/
+- https://www.investigationdiscovery.com/crimefeed/podcasts/unraveled--long-island-serial-killer
+- https://oddstops.com/location.php?id=76
+- https://web.archive.org/web/20121009095641/http://abclocal.go.com/wabc/story?section=news/local/long_island&id=8050530
+- https://www.nytimes.com/2023/07/14/nyregion/gilgo-beach-murders-long-island-suspect.html
+- https://web.archive.org/web/20170802094317/https://www.nytimes.com/2011/04/18/nyregion/in-long-island-hunt-for-bodies-key-role-for-officer-and-dog.html
+- https://web.archive.org/web/20190327112057/https://nypost.com/2015/12/12/busted-ex-police-chief-blocked-fbi-probe-of-gilgo-beach-murders/
+- https://web.archive.org/web/20171009092850/http://www.foxnews.com/us/2015/12/11/fbi-joins-long-island-serial-killer-investigation.html
+- https://web.archive.org/web/20140109174732/http://www.trutv.com/library/crime/serial_killers/unsolved/long-island-ripper/maureen-brainard-barnes.html
+- https://web.archive.org/web/20140109182136/http://www.newsday.com/long-island/serial-killer/faces-of-the-gilgo-victims-1.2865774#1
+- https://web.archive.org/web/20220518215308/https://www.gilgonews.com/vics/MaureenBrainardBarnes
+- https://web.archive.org/web/20170331005948/http://blogs.wsj.com/metropolis/2011/01/24/drawn-to-citys-glamour-cut-down-by-a-serial-killer/
+- https://web.archive.org/web/20110412015350/http://www.nytimes.com/2011/04/09/nyregion/09bodies.html
+- https://web.archive.org/web/20171021203120/http://people.com/crime/prosecutor-says-john-bittrolff-long-island-serial-killer/
+- https://web.archive.org/web/20210715061645/https://www.pressherald.com/2020/06/22/for-the-first-time-daughter-of-long-island-serial-killer-victim-from-maine-speaks-out/
+- https://web.archive.org/web/20210715111858/https://www.legacy.com/us/obituaries/mainetoday-pressherald/name/megan-waterman-obituary?pid=147991123
+- https://web.archive.org/web/20210715061627/https://www.newsweek.com/serial-killer-terrorizes-long-island-66619
+- https://web.archive.org/web/20110414132159/http://abcnews.go.com/US/long-island-bodies-killer/story?id=13346276
+- https://web.archive.org/web/20121013071628/http://www.newsday.com/long-island/suffolk/bodies-found-at-li-beaches-1.2541830
+- https://web.archive.org/web/20200604090044/https://abc7ny.com/gilgo-beach-murder-victim-identified-as-valerie-mack/6217196/
+- https://web.archive.org/web/20210803125317/https://www.phillyvoice.com/valerie-mack-gilgo-beach-killer-manorville-philadelphia-prostitute-craigslist-ripper-long-island/
+- https://web.archive.org/web/20211215145521/https://pix11.com/news/local-news/short-troubled-life-of-jane-doe-no-6-in-gilgo-beach-case-she-had-a-young-son/
+- https://web.archive.org/web/20211215145905/https://www.nbcnewyork.com/news/local/police-reveal-identity-of-gilgo-victim-previously-known-only-as-jane-doe-6/2436367/
+- https://web.archive.org/web/20170808105857/http://www.nytimes.com/2003/12/14/nyregion/4-bodies-leave-hamlet-on-edge.html
+- https://web.archive.org/web/20170828015643/http://www.nytimes.com/2004/02/08/nyregion/in-brief-a-manorville-body-is-identified.html
+- https://web.archive.org/web/20220221164538/https://oddstops.com/location.php?id=76
+- https://web.archive.org/web/20110925065612/http://www.nypost.com/p/news/local/two_more_faces_of_death_R3TxB7N7v5l3sBjzlsHbuN
+- https://web.archive.org/web/20180920084133/https://www.longislandpress.com/2016/12/13/unidentified-murder-victim-dubbed-peaches-linked-to-gilgo-beach-killings/
+- https://web.archive.org/web/20181110080245/http://www.doenetwork.org/cases/1019ufny.html
+- https://web.archive.org/web/20201213105114/https://www.cbsnews.com/news/long-island-serial-killer-shannan-gilbert-911-call-ordered-released/
+- https://web.archive.org/web/20230714232654/https://www.nytimes.com/2023/07/14/nyregion/gilgo-beach-murders-long-island-suspect.html
+- https://web.archive.org/web/20230715063301/https://www.cbsnews.com/news/48-hours-uncovers-missing-escort-shannan-gilberts-final-minutes/
+- https://web.archive.org/web/20130426001544/http://www.nydailynews.com/news/crime/body-shannan-gilbert-found-oak-beach-missing-2010-article-1.990801
+- https://web.archive.org/web/20120504115301/http://www.nbcnewyork.com/news/local/Shannan-Gilbert-Gilgo-Beach-Autopsy-Remains-Serial-Killer-Prostitute-149687895.html
+- https://web.archive.org/web/20190502045757/https://people.com/crime/prosecutor-says-john-bittrolff-long-island-serial-killer/
+- https://web.archive.org/web/20181206102543/https://www.nydailynews.com/news/crime/convicted-killer-tied-gilgo-beach-murders-article-1.3490281
+- https://web.archive.org/web/20171018033556/http://pix11.com/2017/09/12/convicted-killer-may-be-tied-to-gilgo-beach-murders-prosecutor/
+- https://web.archive.org/web/20151126104656/http://www.huffingtonpost.com/jill-di-donato/the-lost-girls-of-gilgo-t_b_4252745.html
+- https://web.archive.org/web/20190507033026/https://www.longislandpress.com/2014/02/07/gilgo-beach-murders-movie-debuts-at-long-island-theater/
+- https://web.archive.org/web/20200117152312/https://people.com/movies/amy-ryan-plays-a-mother-fighting-for-answers-in-gripping-trailer-for-netflixs-lost-girls/
+- https://web.archive.org/web/20210601201127/https://www.youtube.com/watch?v=IJgi5J0jflc&t=213s
+- https://web.archive.org/web/20210227195356/https://people.com/tv/lifetime-long-island-serial-killer-trailer-true-crime-movie/
+- https://web.archive.org/web/20210221022713/https://www.newsobserver.com/entertainment/tv/warm-tv-blog/article249373600.html
+- https://web.archive.org/web/20211022160219/https://www.foxnews.com/media/fox-nation-grim-tide-long-island-serial-killer-murders
+- https://web.archive.org/web/20210709182458/https://www.investigationdiscovery.com/crimefeed/podcasts/unraveled--long-island-serial-killer
+- https://www.independent.co.uk/news/world/americas/crime/gilgo-beach-murders-victim-identified-b2387778.html
+- https://www.cnn.com/2023/08/04/us/investigation-update-gilgo-beach-murders/index.html
+- https://www.usatoday.com/story/news/nation/2023/08/04/fire-island-jane-doe-karen-vergata-gilgo-beach/70527716007/
+- https://www.cbsnews.com/news/shannan-gilbert-gilgo-beach-long-island-serial-killer/
+- https://people.com/crime/long-island-serial-killer-update-police-fbi-investigation/
+- https://www.nytimes.com/2020/09/25/nyregion/long-island-serial-killer-gilgo-beach.html
+- https://gothamist.com/news/cops-li-serial-killers-only-male-victim-was-dressed-as-a-woman
+- https://web.archive.org/web/20161129125352/https://people.com/crime/long-island-serial-killer-update-police-fbi-investigation/
+- https://podcasts.apple.com/us/podcast/lisk-long-island-serial-killer/id1499159204
+- https://www.nytimes.com/2023/10/19/magazine/gilgo-beach-killer-suffolk-police.html
+- https://www.cbsnews.com/news/gilgo-beach-murders-victim-identified-karen-vergata-missing-1996/
+- https://pix11.com/news/early-evidence-of-li-serial-killer-appeared-20-years-ago-on-fire-island/
+- https://www.cnn.com/2023/07/21/us/gilgo-beach-four-killings-victims/index.html
+- https://www.cbsnews.com/newyork/news/gilgo-beach-murders-rex-heuermann-new-murder-charges/
+- https://www.npr.org/2024/06/06/nx-s1-4995579/gilgo-beach-serial-killer-murders
+- https://abc7ny.com/archive/8050530/
+- https://abc7ny.com/archive/8053594/
+- https://abc7ny.com/archive/8061689/
+- https://search.worldcat.org/issn/0362-4331
+- https://search.worldcat.org/issn/1052-2948
+- https://apnews.com/article/gilgo-beach-killings-rex-heuermann-new-york-bf6fd767968773b0068561437ba3c020
+- https://www.newsweek.com/long-island-serial-killer-rex-heuermann-update-1954449
+- https://www.foxnews.com/us/fbi-joins-long-island-serial-killer-investigation
+- https://www.nbcnews.com/news/us-news/gilgo-beach-serial-killer-rex-heuermann-seventh-charge-rcna184505
+- https://www.foxnews.com/us/suspected-serial-killer-rex-heuermann-charged-seventh-slaying
+- https://web.archive.org/web/20210724002210/https://www.gilgonews.com/vics/MelissaBarthelemy
+- https://web.archive.org/web/20210724002950/https://www.gilgonews.com/vics/MeganWaterman
+- https://web.archive.org/web/20210724020649/https://www.gilgonews.com/vics/AmberLynnCostello
+- https://web.archive.org/web/20200528214413/https://www.gilgonews.com/Vics/MJD
+- https://www.nbcnews.com/nbc-out/out-news/asian-doe-gilgo-beach-murders-rcna171314
+- https://www.proquest.com/docview/1705863384
+- https://www.proquest.com/docview/1027629597
+- https://www.proquest.com/docview/2309975216
+- https://www.proquest.com/docview/1846827581
+- https://web.archive.org/web/20111014183143/http://www.nytimes.com/2011/05/10/nyregion/authorities-identify-a-fifth-li-victim.html?_r=1
+- https://web.archive.org/web/20120918200852/http://www.nbcnewyork.com/news/local/Gilgo-Beach-Serial-Killer-Investigation-Theory-Changes-Shannan-Gilbert-134724808.html
+- https://www.nytimes.com/2011/05/10/nyregion/authorities-identify-a-fifth-li-victim.html
+- http://www.nbcnewyork.com/news/local/Gilgo-Beach-Serial-Killer-Investigation-Theory-Changes-Shannan-Gilbert-134724808.html
+- https://www.upi.com/Entertainment_News/TV/2025/03/31/Gone-Girls-Gilgo-Beach-killings-Netflix/3001742427717/
+- https://npr.brightspotcdn.com/01/11/804664d84239aa23400cb6afb4d7/superseding-bail-application-6-6-2024.pdf
+- https://abc7ny.com/post/gilgo-beach-murders-nassau-county-police-reveal-id-victim-peaches-toddler/16230218/
+- https://longisland.news12.com/nassau-police-to-reveal-identities-of-1997-homicide-victims-peaches-and-her-toddler-sources-say
+- https://6abc.com/post/gilgo-beach-murders-nassau-county-police-reveal-id-victim-peaches-toddler-tanya-tatiana/16230830/
+- https://www.nbcnewyork.com/news/local/shannan-gilbert-gilgo-beach-autopsy-remains-serial-killer-prostitute/1977790/
+- https://web.archive.org/web/20210803074653/https://abcnews.go.com/US/long-island-serial-killer-discovery-bodies-beach-raises/story?id=13294531
+- https://crimetimelines.com/wp-content/uploads/Gilbert-Suffolk-County-ME-Report-Black-Book.pdf
+- https://web.archive.org/web/20231029202604/https://www.yubapodcast.com/mopacaudio
+- https://www.nytimes.com/2025/12/06/nyregion/gilgo-beach-murder-charges-peaches-andrew-dykes.html
+- https://www.independent.co.uk/news/world/americas/crime/florida-man-charged-gilgo-beach-victim-peaches-b2879074.html/
+- https://web.archive.org/web/20161216210812/http://www.nytimes.com/2011/09/21/nyregion/identities-still-sought-in-string-of-murders-on-long-island.html
+- https://web.archive.org/web/20110925103749/http://www.longislandpress.com/2011/09/22/suffolk-cops-getting-tips-in-li-serial-killer-probe/
+- https://www.nytimes.com/2011/09/21/nyregion/identities-still-sought-in-string-of-murders-on-long-island.html
+- http://www.longislandpress.com/2011/09/22/suffolk-cops-getting-tips-in-li-serial-killer-probe
+- https://web.archive.org/web/20240516032914/https://pix11.com/news/early-evidence-of-li-serial-killer-appeared-20-years-ago-on-fire-island/
+- https://web.archive.org/web/20170118031928/http://lostgirlsbook.com/
+- https://www.nbcnews.com/news/us-news/know-rex-heuermann-identified-gilgo-beach-murders-suspect-rcna94250
+- https://web.archive.org/web/20230714181124/https://www.nbcnews.com/news/us-news/know-rex-heuermann-identified-gilgo-beach-murders-suspect-rcna94250
+- https://apnews.com/article/gilgo-beach-serial-killings-guilty-plea-fdfbb6aace18e89bd5f7593859825eef
+- https://www.nbcnews.com/news/us-news/911-tapes-released-12-years-case-missing-woman-led-finding-10-bodies-l-rcna28726
+- https://web.archive.org/web/20141007202638/http://www.foxnews.com/us/2014/09/18/noted-coroner-michael-baden-to-request-independent-autopsy-on-remains-shannan/
+- https://www.foxnews.com/us/famed-coroner-baden-seeks-to-autopsy-remains-of-craigslist-escort/
+- https://web.archive.org/web/20110428223643/http://www.nytimes.com/2011/04/22/nyregion/long-island-serial-killer-gets-a-personality-profile.html
+- https://www.nytimes.com/2011/04/22/nyregion/long-island-serial-killer-gets-a-personality-profile.html
+- https://web.archive.org/web/20200118110050/http://longisland.news12.com/story/41571239/suffolk-police-to-hold-news-conference-on-new-evidence-in-gilgo-beach-murders
+- https://web.archive.org/web/20210803074657/https://www.gilgonews.com/
+- https://people.com/shannan-gilbert-gilgo-beach-serial-killer-not-considered-murder-authorities-8652815
+- http://longisland.news12.com/story/41571239/suffolk-police-to-hold-news-conference-on-new-evidence-in-gilgo-beach-murders
+- https://www.washingtonpost.com/nation/2023/07/14/gilgo-beach-serial-killings-suspect-arrest/
+- https://www.newsday.com/long-island/crime/gilgo-beach-serial-killings-rex-heuermann-charged-with-3-murders-sbm5kjil
+- https://web.archive.org/web/20230715062909/https://www.documentcloud.org/documents/23876845-659083418-rex-heuermann-gilgo-beach-murder-suspect-bail-documentation
+- https://web.archive.org/web/20230715062903/https://www.cbsnews.com/news/gilgo-beach-murders-long-island-serial-killer-suspect-arrest-new-york/
+- https://www.cbsnews.com/news/rex-heuermann-gilgo-beach-serial-killings-suspect-48-hours/
+- https://www.cbsnews.com/news/gilgo-beach-murders-long-island-serial-killer-suspect-arrest-new-york/
+- https://nypost.com/2023/07/17/chevy-that-led-to-rex-heuermanns-arrest-was-out-in-plain-sight/
+- https://www.documentcloud.org/documents/23876845-659083418-rex-heuermann-gilgo-beach-murder-suspect-bail-documentation
+- https://www.cnn.com/2023/07/14/us/gilgo-beach-murders-suspect-arrest/index.html
+- https://www.cnn.com/2023/07/16/us/rex-heuermann-gilgo-beach-murders-capture/index.html
+- https://wpde.com/news/nation-world/suspected-serial-killer-arrested-long-island-architect-linked-to-the-gilgo-four-murders-through-burner-phones-and-dna-evidence-rex-andrew-heuermann-melissa-barthelemy-megan-waterman-amber-costello-maureen-brainard-barnes-netflix-film-lost-girls
+- https://www.oxygen.com/crime-news/who-is-accused-gilgo-beach-serial-killer-rex-heuermann
+- https://apnews.com/article/gilgo-beach-long-island-killings-rex-heuermann-40366d420e743a29418ead5576019d61
+- https://www.newsweek.com/sandra-costilla-jessica-taylor-gilgo-beach-killer-rex-heuermann-victims-1908076
+- https://www.nbcnewyork.com/news/local/long-island-serial-killer-gilgo-beach-rex-heuermann-new-murders/5482303/
+- https://nypost.com/2023/07/22/gilgo-beach-murder-suspect-rex-heuermann-was-mommas-boy/
+- https://www.nytimes.com/2024/11/23/nyregion/gilgo-beach-heuermann-house-for-sale.html
+- https://www.cbsnews.com/news/billy-baldwin-gilgo-beach-murders-suspect-rex-heuermann-high-school-classmate/
+- https://web.archive.org/web/20110421063017/http://www.newsweek.com/2011/04/17/terror-on-long-island.html
+- https://web.archive.org/web/20210803082056/https://news.yahoo.com/long-island-serial-killer-victims-roommate-speaks-20110416-185717-763.html?guccounter=1&guce_referrer=aHR0cHM6Ly9kdWNrZHVja2dvLmNvbS8&guce_referrer_sig=AQAAALHL4tymDMNXwQfhmQ2AkR0CHjAlZGsQvLpCEEL5V2XgQXn1wSXO5DmMhJbfktfRTR5qiLPZeon2jDJxYSYZF-0oCUxH5jzzyflnLGwK_cW3x7SfOh3ouAoptbiesF9pw54dUp0ueMwd8TCOtSt75vPOTdEt1A72kVHSbszZnoMB
+- http://www.newsweek.com/2011/04/17/terror-on-long-island.html
+- https://news.yahoo.com/long-island-serial-killer-victims-roommate-speaks-20110416-185717-763.html?guccounter=1&guce_referrer=aHR0cHM6Ly9kdWNrZHVja2dvLmNvbS8&guce_referrer_sig=AQAAALHL4tymDMNXwQfhmQ2AkR0CHjAlZGsQvLpCEEL5V2XgQXn1wSXO5DmMhJbfktfRTR5qiLPZeon2jDJxYSYZF-0oCUxH5jzzyflnLGwK_cW3x7SfOh3ouAoptbiesF9pw54dUp0ueMwd8TCOtSt75vPOTdEt1A72kVHSbszZnoMB
+- https://apnews.com/article/gilgo-beach-ny-serial-killings-rex-heuermann-387005d77f2d7b699ee9692a81d1b0b7
+- https://www.wfsb.com/2026/06/17/rex-heuermann-is-sentenced-life-prison-new-yorks-gilgo-beach-serial-killings/
+- https://web.archive.org/web/20180621142503/http://www.doenetwork.org/cases/2864umny.html
+- http://www.doenetwork.org/cases/2864umny.html
+- https://www.suffolkcountyda.org/gilgo-serial-killer-sentenced-to-three-consecutive-life-sentences-plus-100-years-for-murdering-eight-women/
+- https://web.archive.org/web/20230128031037/https://www.indystar.com/story/entertainment/music/2016/07/20/panama-wedding-brings-shimmery-synthpop-hifi/86951004/
+- https://www.indystar.com/story/entertainment/music/2016/07/20/panama-wedding-brings-shimmery-synthpop-hifi/86951004/
+- https://www.youtube.com/watch?v=jN5hCSZUrCY
+- https://apnews.com/article/gilgo-beach-andrew-dykes-tanya-denise-jackson-d2cf915aa7c42b0d6a3634321c40e1c5
+- https://oddstops.com/sandra-costilla-murdered
+- https://meaww.com/who-was-amber-lynn-costello-rex-heuermann-charged-for-murder-of-woman-who-was-grappling-with-heroin-addiction
+- https://web.archive.org/web/20200404065519/https://www.independent.co.uk/news/world/americas/police-say-new-york-may-have-two-serial-killers-2282119.html
+- https://www.independent.co.uk/news/world/americas/police-say-new-york-may-have-two-serial-killers-2282119.html
+- https://www.abajournal.com/news/article/relatives_dna_points_police_to_man_charged_in_1990s_long_island_slayings
+- https://web.archive.org/web/20170913232025/http://www.newser.com/article/64ad0c77a9ee4bdf9b1ec54425d42686/prosecutor-convicted-killer-may-be-tied-to-more-ny-slayings.html
+- http://www.newser.com/article/64ad0c77a9ee4bdf9b1ec54425d42686/prosecutor-convicted-killer-may-be-tied-to-more-ny-slayings.html
+- https://pix11.com/news/local-news/long-island/judge-orders-release-of-victims-911-recording-in-shannan-gilbert-case/
+- https://www.cbsnews.com/newyork/news/shannan-gilbert-new-autopsy/
+- https://www.cnn.com/2026/04/24/us/gilgo-beach-victims
+- https://www.foxnews.com/us/prostitute-found-dead-on-new-york-beach-likely-strangled-dr-baden-says
+- https://www.nydailynews.com/2026/04/11/karen-vergata-gilgo-beach-serial-killer-8th-victim/
+- https://abc7ny.com/post/eyewitness-gilgo-beach-documentary-serial-killings-investigation-arrest-rex-heuermann/14329877/
+- https://www.theguardian.com/us-news/2026/jun/17/gilgo-beach-killer-rex-heuermann-sentencing
+- https://search.worldcat.org/issn/0261-3077
+- https://www.nydailynews.com/2011/12/13/body-of-shannan-gilbert-found-in-oak-beach-li-had-been-missing-since-may-2010/
+- https://www.nydailynews.com/2017/09/12/long-island-carpenter-convicted-of-killing-two-prostitutes-eyed-in-at-least-one-of-the-unsolved-gilgo-beach-murders/
+- https://web.archive.org/web/20260412070141/https://www.nydailynews.com/2026/04/11/karen-vergata-gilgo-beach-serial-killer-8th-victim/
+- https://abcnews.com/US/long-island-serial-killer-discovery-bodies-beach-raises/story?id=13294531
+- https://abcnews.com/US/long-island-bodies-killer/story?id=13346276
+- https://www.huffpost.com/entry/the-lost-girls-of-gilgo-t_b_4252745
+
+## 5. Additional International & Multi-Language Archival Sources (24)
+
+- **ES Wikipedia Article: Asesino en serie de Long Island:** https://es.wikipedia.org/wiki/Asesino_en_serie_de_Long_Island
+- **ES Reference:** https://web.archive.org/web/20110407094557/http://www.myfoxny.com/dpp/news/8-sets-of-remains-recovered-from-beach-20110404
+- **ES Reference:** https://www.foxnews.com/us/3-more-sets-of-human-remains-found-on-new-york-beach
+- **ES Reference:** https://newyork.cbslocal.com/2011/04/11/investigators-of-gilgo-beach-victims-expand-search-on-l-i/
+- **ES Reference:** https://www.foxnews.com/us/latest-remains-found-on-n-y-beach-could-be-victims-of-another-long-island-serial-killer
+- **ES Reference:** https://chicagodefender.com/ny-beach-community-becomes-dumping-ground-of-death/
+- **ES Reference:** https://www.nj.com/news/2011/06/jersey_city_prostitute_still_m.html
+- **ES Reference:** https://www.npr.org/2011/04/10/135296732/on-long-island-police-search-for-missing-woman?t=1593811850661
+- **ES Reference:** https://abcnews.go.com/US/long-island-serial-killer-discovery-bodies-beach-raises/story?id=13294531
+- **ES Reference:** https://newyork.cbslocal.com/2011/04/14/police-release-profile-of-suspected-l-i-serial-killer/
+- **ES Reference:** https://www.reuters.com/article/us-serialkiller-newyork-maine/human-teeth-found-in-serial-killer-search-in-new-york-idUSTRE73L3Z020110422
+- **ES Reference:** http://edition.cnn.com/2011/CRIME/06/16/new.york.bodies/
+- **ES Reference:** https://nypost.com/2011/09/21/two-more-faces-of-death/
+- **ES Reference:** https://www.nbcnewyork.com/news/local/serial-killer-long-island-police-tips-investigation-beach-remains/1929242/
+- **ES Reference:** https://www.nbcnewyork.com/news/local/gilgo-beach-serial-killer-investigation-theory-changes-shannan-gilbert/1933839/
+- **ES Reference:** https://nypost.com/2017/09/13/gilgo-beach-murders-may-be-attributed-to-li-hooker-killer-da/
+- **PT Wikipedia Article: Assassinatos de Gilgo Beach:** https://pt.wikipedia.org/wiki/Assassinatos_de_Gilgo_Beach
+- **FR Wikipedia Article: Tueur en série de Long Island:** https://fr.wikipedia.org/wiki/Tueur_en_s%C3%A9rie_de_Long_Island
+- **DE Wikipedia Article: Craigslist Ripper:** https://de.wikipedia.org/wiki/Craigslist_Ripper
+- **RU Wikipedia Article: Лонг-айлендский серийный убийца:** https://ru.wikipedia.org/wiki/%D0%9B%D0%BE%D0%BD%D0%B3-%D0%B0%D0%B9%D0%BB%D0%B5%D0%BD%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%B5%D1%80%D0%B8%D0%B9%D0%BD%D1%8B%D0%B9_%D1%83%D0%B1%D0%B8%D0%B9%D1%86%D0%B0
+- **JA Wikipedia Article: ロングアイランド連続殺人事件:** https://ja.wikipedia.org/wiki/%E3%83%AD%E3%83%B3%E3%82%B0%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E9%80%A3%E7%B6%9A%E6%AE%BA%E4%BA%BA%E4%BA%8B%E4%BB%B6
+- **IT Wikipedia Article: Serial killer di Long Island:** https://it.wikipedia.org/wiki/Serial_killer_di_Long_Island
+- **ZH Wikipedia Article: 长岛连环杀人案:** https://zh.wikipedia.org/wiki/%E9%95%BF%E5%B2%9B%E8%BF%9E%E7%8E%AF%E6%9D%80%E4%BA%BA%E6%A1%88
+- **SV Wikipedia Article: Seriemorden på Gilgo Beach:** https://sv.wikipedia.org/wiki/Seriemorden_p%C3%A5_Gilgo_Beach

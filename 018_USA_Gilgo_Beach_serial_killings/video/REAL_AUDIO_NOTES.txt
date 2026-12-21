@@ -1,0 +1,20 @@
+CASE 018, GILGO BEACH SERIAL KILLINGS: REAL VIDEO AND AUDIO (audited 2026-12-20)
+
+Result: ZERO freely licensed (US federal public domain / CC0 / CC BY / CC BY-SA) raw audio or video recordings of Rex Heuermann, the murders, or the 2023-2026 Suffolk County court proceedings are available for unencumbered commercial reuse. See research/AUDIO_VIDEO_AND_VOICES.md for full URL and licensing audit.
+
+What exists, and why caution is required:
+- Shannan Gilbert's 911 emergency call (~21-23 min, recorded May 1, 2010 at 4:51 a.m.; publicly released May 13, 2022 by Suffolk County Police Department alongside Oak Beach neighbor calls from Gus Colletti and Barbara Brennan): New York county/municipal police records are NOT automatic US federal public domain (17 U.S.C. s. 105 applies only to federal government works), and online copies (NBC NY, CBS News, FOX 5 NY YouTube uploads) are packaged by commercial broadcasters. Do not rip broadcast uploads; verify municipal release terms or use verified verbatim text call-cards instead.
+- Rex Heuermann's Feb. 2022 voice/video interview on YouTube ("Bonjour Realty" - "L'INTERVIEW with Rex, Dept. Of Buildings consultant & facilitator", watch?v=tbQOcEs3aZg; mirrored on Internet Archive): copyrighted by Bonjour Realty / Antoine Bonjour. Reference Only.
+- Official Suffolk County DA press conferences (July 2023, June 6, 2024 on DA Ray Tierney's YouTube channel, April 8, 2026 guilty plea, June 17, 2026 sentencing) & WABC-TV arrest CCTV: NY municipal / broadcast pool copyrighted. Never rip for commercial reuse.
+- Commercial documentaries ("Gone Girls" on Netflix, "The Gilgo Beach Killer: House of Secrets" on Peacock, "Eyewitness to Gilgo Beach" on ABC7 NY, "48 Hours" on CBS, "Lost Girls" on Netflix, "Unraveled" podcast): fully copyrighted. Reference Only.
+- Melissa Barthelemy taunting phone calls to sister Amanda (July 17-Aug. 26, 2009): no raw audio recording exists; documented via Suffolk County DA bail applications.
+
+Used instead (call-card style, quote cards, and 000_MUST_READ.md step 5b):
+- Exact verified court-filed and news-reported verbatim quotes:
+  1. Shannan Gilbert 911 call (May 1, 2010): "There is somebody after me" / "Please, get me out of here, Mike" / "You are a part of this all along."
+  2. Amber Costello burner text (Sept. 2, 2010, 1:18 a.m.): "That was not nice so do i [sic] credit for next time."
+  3. HK2002-04 digital blueprint (Exhibit B, unsealed June 6, 2024): "SMALL IS GOOD", "DS-1, MILL RD.", "MORE SLEEP & NOISE CONTROL = MORE PLAY TIME", "REMOVE HEAD AND HANDS", "REMEMBER DON'T CHARGE GAS."
+  4. Sept. 3, 2025 Frye ruling (2025 NY Slip Op 25203, Justice Timothy Mazzei): Astrea Forensics whole-genome sequencing "is generally accepted as reliable within the scientific community."
+  5. June 17, 2026 sentencing (Justice Timothy Mazzei): "You've been described as a very big man, but you're a disgusting and despicable small man, if you're a man at all. And you're a coward!" (3 consecutive LWOP + 4 consecutive 25-to-life).
+
+If an official federal or freely licensed recording becomes available later, store it in video/sfx/ or video/clips/ and document its source and license here.
