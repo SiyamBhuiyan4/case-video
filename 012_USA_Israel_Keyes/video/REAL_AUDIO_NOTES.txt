@@ -1,0 +1,40 @@
+CASE 012, ISRAEL KEYES: REAL VIDEO AND AUDIO (synced 2026-12-20)
+
+Result: YES — multiple real FBI video and audio recordings (U.S. Federal Government works, public domain, 17 U.S.C. § 105) are available! Seven (7) files are already downloaded locally into video/clips/ and video/sfx/, and five (5) full official FBI video interrogation sessions are verified and queued in research/ASSET_FETCH_PLAN.json.
+
+Downloaded usable files (U.S. Federal Government / FBI Public Domain):
+1. video/clips/fbi_seeking_info.mp4 (65.20 s, 9.2 MB — FBI Narrator Mollie Halpern & SA Jolene Goeden)
+   - Source: https://www.fbi.gov/video-repository/newss-seeking-info-serial-killer/@@download/file/newss-seeking-info-serial-killer.mp4
+   - License: Public domain (U.S. Federal Government work, FBI)
+2. video/sfx/keyes_two_people.mp3 (30.04 s — Israel Keyes's real voice in FBI interrogation: "I'm two different people, basically")
+   - Source: https://www.fbi.gov/audio-repository/keyes-im-two-different-people.mp3/@@download/file/Keyes-Im%20two%20different%20people.mp3
+   - License: Public domain (U.S. Federal Government work, FBI)
+3. video/sfx/goeden_11_victims.mp3 (39.69 s — FBI Special Agent Jolene Goeden)
+   - Source: https://www.fbi.gov/audio-repository/we-believe-there-are-11-victims-total.mp3/@@download/file/We%20believe%20there%20are%2011%20victims%20total.mp3
+   - License: Public domain (U.S. Federal Government work, FBI)
+4. video/sfx/goeden_came_to_terms.mp3 (52.54 s — FBI Special Agent Jolene Goeden)
+   - Source: https://www.fbi.gov/audio-repository/he-came-to-terms-with-who-he-really-was.mp3/@@download/file/He%20came%20to%20terms%20with%20who%20he%20really%20was.mp3
+   - License: Public domain (U.S. Federal Government work, FBI)
+5. video/sfx/goeden_meticulous.mp3 (30.39 s — FBI Special Agent Jolene Goeden)
+   - Source: https://www.fbi.gov/audio-repository/keyes-was-very-meticulous.mp3/@@download/file/Keyes%20was%20very%20meticulous.mp3
+   - License: Public domain (U.S. Federal Government work, FBI)
+6. video/sfx/goeden_death_penalty.mp3 (30.36 s — FBI Special Agent Jolene Goeden)
+   - Source: https://www.fbi.gov/audio-repository/he-wanted-the-death-penalty-and-he-wanted-it-fast.mp3/@@download/file/He%20wanted%20the%20death%20penalty%20and%20he%20wanted%20it%20fast.mp3
+   - License: Public domain (U.S. Federal Government work, FBI)
+7. video/sfx/goeden_enjoyed.mp3 (20.22 s — FBI Special Agent Jolene Goeden)
+   - Source: https://www.fbi.gov/audio-repository/he-enjoyed-what-he-did.mp3/@@download/file/He%20enjoyed%20what%20he%20did.mp3
+   - License: Public domain (U.S. Federal Government work, FBI)
+
+Additional official FBI Video Repository interviews (U.S. Federal Public Domain — exact direct MP4 URLs verified; complete transcripts archived locally in research/scraped_articles/fbi_interview_*.txt):
+- May 24, 2012: https://www.fbi.gov/video-repository/israel-keyes-interview-may-24-2012/@@download/file/israel-keyes-interview-may-24-2012.mp4
+- May 29, 2012: https://www.fbi.gov/video-repository/israel-keyes-interview-may-29-2012.mp4/@@download/file/israel-keyes-interview-may-29-2012.mp4
+- June 7, 2012: https://www.fbi.gov/video-repository/israel-keyes-interview-june-7-2012/@@download/file/israel-keyes-interview-june-7-2012.mp4
+- July 26, 2012: https://www.fbi.gov/video-repository/israel-keyes-interview-july-26-2012/@@download/file/072612b1-0F9srlZgYfUy.mp4
+- Nov 29, 2012: https://www.fbi.gov/video-repository/israel-keyes-interview-november-29-2012.mp4/@@download/file/israel-keyes-interview-november-29-2012.mp4
+(Note: www.fbi.gov returns HTTP 403 to curl automated fetches; download via standard browser session if adding full video clips to video/clips/.)
+
+What is NOT used (Strictly Reference Only — Copyrighted):
+- CBS "48 Hours" (May 2020), Hulu/ABC "Wild Crime: Eleven Skulls" (Dec 2024), Oxygen "Method of a Serial Killer" (2018), "True Crime Bullsh**t" podcast, "Deviant" podcast, Crime Culture Media compilations, and YouTube re-uploads. Never rip commercial broadcast or podcast audio/video; use ONLY official FBI public-domain files above cropped into 4-25 s S("clip", ...) scenes per 000_MUST_READ.md item 45.
+
+Credit line for description:
+FBI interrogation video, audio recordings, and evidence photographs: U.S. Federal Bureau of Investigation (public domain, 17 U.S.C. § 105).

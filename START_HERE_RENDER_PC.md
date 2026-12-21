@@ -1,6 +1,6 @@
 # START HERE (for the Claude on the render PC, Ubuntu)
 
-> **STATUS (2026-12-21): cases 008, 009, 010 (Edmund Kemper) and 011 (Aileen Wuornos) are READY: render them, exactly as in the job below (`git pull`, `cd _studio`, `python3 depth.py 010` and `python3 depth.py 011` should say 0 new maps, then `python3 render_all.py 010` and `python3 render_all.py 011`, each must end with `VERIFY OK`). 010 and 011 are the upgraded versions (new script, new voice, more photos that match the narration). If 008 or 009 is already rendered with VERIFY OK, do not render it again. Always 2.5D (never use `--2d`), edit style 2.** **HOLD: do NOT render 012 or any later case yet.** A later commit will say when each one is ready. Cases 001 to 007 stay as they are.
+> **STATUS (2026-12-21): READY to render: 008, 009, 010, 011, 012. For each ready case N that does not yet have a full video with VERIFY OK: `git pull`, `cd _studio`, `python3 depth.py N` (should say 0 new maps), then `python3 render_all.py N`, which must end with `VERIFY OK`. 010 and later are upgraded versions (new script, new voice, more photos matched to the narration). Case 012 has real FBI audio clips: they need ffmpeg (already installed in the software step). Always 2.5D (never use `--2d`), edit style 2.** **HOLD: do NOT render any case after 012 yet.** A later commit adds each case to the READY list. Cases 001 to 007 stay as they are.
 
 The owner wants you to do this job from start to finish without asking. Read this whole file first.
 
