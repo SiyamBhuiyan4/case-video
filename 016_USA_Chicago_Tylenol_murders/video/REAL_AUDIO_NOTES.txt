@@ -1,0 +1,19 @@
+CASE 016, CHICAGO TYLENOL MURDERS: REAL VIDEO AND AUDIO (updated 2026-12-20)
+
+Result: NO freely licensed (U.S. Federal Public Domain / CC0 / CC BY) real audio or video recording of the 1982 case was found for commercial documentary reuse. See full audit in research/AUDIO_VIDEO_AND_VOICES.md.
+
+What exists (verified URLs), and why it is NOT downloaded or used directly:
+- 1982 CBS 2 Chicago breaking broadcast (Sept. 30, 1982, Phil Walters — shelf removals & urgent warning): https://www.youtube.com/watch?v=wT6sEXf52g4 (Copyrighted CBS / Paramount — Reference Only).
+- 1982 WGN Channel 9 Independent Network News complete broadcast (Oct. 9, 1982): https://www.youtube.com/watch?v=tOba-YMKCMc (Copyrighted WGN-TV — Reference Only).
+- 1982 Johnson & Johnson CEO James Burke interviews / recall retrospectives: https://www.youtube.com/watch?v=Tj3ovQdwSBU and https://www.youtube.com/watch?v=4D-B3WwcIZA (Copyrighted — Reference Only).
+- CBS 2 / NBC 5 / WTTW / MSNBC documentaries and 1984–2022 interviews with James William Lewis: Copyrighted broadcast footage. Never clip directly.
+- May 20, 2025 Netflix docuseries "Cold Case: The Tylenol Murders" (final on-camera James Lewis interview): https://media.netflix.com/it/only-on-netflix/81757969 (Copyrighted Netflix — Reference Only).
+- Sept. 23, 2026 Ada County Sheriff's Office press conference (Dr. Mathew Francis Betkouski / "Unknown Wanderer" ID) and Oct. 9, 2026 Roku Channel "Unmasking the Tylenol Killer": KIVI embed at https://www.kivitv.com/boise-bench/new-answers-expected-in-boises-unknown-wanderer-mystery-tune-in-wednesday (Local/commercial video — do NOT download; quote official ACSO text release archived via Wayback instead).
+
+Used instead (Public Domain federal court text for call-cards / quote-cards):
+- Exact verbatim handwritten extortion letter from United States v. James William Lewis, 797 F.2d 358 (7th Cir. 1986) (https://law.justia.com/cases/federal/appellate-courts/F2/797/358/104805/):
+  "Gentlemen: As you can see, it is easy to place cyanide, both potassium and sodium, into capsules sitting on store shelves. And since the cyanide is inside the gelatin, it is easy to get buyers to swallow the bitter pill. Another beauty is that cyanide operates quickly. It takes so very little. And there will be no time to take countermeasures. If you don't mind the publicity of these little capsules, then do nothing. So far I have spent less than $50 and it takes me less than 10 minutes per bottle. If you want to stop the killing, then wire $1 million to bank account number 8449597 at Continental Illinois Bank, Chicago, Illinois. Don't attempt to involve the FBI or local Chicago authorities with this letter. A couple of phone calls by me will undo anything you can possibly do."
+- Exact verbatim 1981 Kansas City form extortion anti-forensic checklist (797 F.2d 358 n.1):
+  "B. Fingerprints. I have handled the stamp, paper and envelope only with gloves. C. Stamp. Licking the stamp could leave evidence of blood type. I used a wet sponge."
+
+pd_audio_video_downloads in ASSET_FETCH_PLAN.json is intentionally empty ([]).

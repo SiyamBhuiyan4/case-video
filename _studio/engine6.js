@@ -508,7 +508,7 @@ function map(s, c) {
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 14, 0, TAU); ctx.fill(); ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(x, y, 9, 0, TAU); ctx.fill();
     const p = out((k - 0.25) / 0.5); if (!label || p <= 0) return;
     ctx.font = `800 58px ${SANS}`; const w1 = ctx.measureText(label).width; ctx.font = `400 30px ${MONO}`; const w = Math.max(w1, ctx.measureText(note || '').width) + 56;
-    const lx = left ? x - 90 : x + 90, x0 = left ? lx - w : lx, y0 = y - 190;
+    const L = left || (left === undefined && x + 90 + w > W - 20 && x - 90 - w > 20), x0 = Math.max(20, Math.min(W - 20 - w, L ? x - 90 - w : x + 90)), lx = L ? x0 + w : x0, y0 = y - 190;
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(lerp(x, lx, p), lerp(y, y0 + 130, p)); ctx.stroke();
     ctx.fillStyle = 'rgba(12,10,9,0.92)'; ctx.fillRect(x0, y0, w * p, note ? 130 : 92); ctx.fillStyle = RED; ctx.fillRect(x0, y0, 8, note ? 130 : 92);
     if (p > 0.92) { text(label, x0 + 30, y0 + 46, 58, '#fff', SANS, 800, 'left'); if (note) text(note, x0 + 30, y0 + 101, 30, '#ffb3ad', MONO, 400, 'left'); } });
@@ -800,8 +800,8 @@ const SCENES = {
     const k2 = k - endCuts; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); sound('hit', c.t0 + endCuts + 0.25);
     if (k2 > 0.25) { const p = out((k2 - 0.25) / 0.5), j = k2 < 0.6 ? (rnd(Math.floor(c.t * 30)) - 0.5) * 40 : 0;
       ctx.save(); ctx.globalAlpha = p; ctx.letterSpacing = '10px'; ctx.shadowColor = 'rgba(255,82,72,0.5)'; ctx.shadowBlur = 30;
-      ctx.globalCompositeOperation = 'lighter'; text(s.title.toUpperCase(), W / 2 + j - 6, 520, 120, 'rgba(255,40,60,0.8)', SANS, 800); text(s.title.toUpperCase(), W / 2 + j + 6, 520, 120, 'rgba(40,200,255,0.8)', SANS, 800);
-      ctx.globalCompositeOperation = 'source-over'; text(s.title.toUpperCase(), W / 2 + j, 520, 120, '#fff', SANS, 800); ctx.restore();
+      ctx.font = `800 120px ${SANS}`; const tw = ctx.measureText(s.title.toUpperCase()).width, ts = Math.min(120, Math.floor(120 * 1700 / Math.max(1, tw))); ctx.globalCompositeOperation = 'lighter'; text(s.title.toUpperCase(), W / 2 + j - 6, 520, ts, 'rgba(255,40,60,0.8)', SANS, 800); text(s.title.toUpperCase(), W / 2 + j + 6, 520, ts, 'rgba(40,200,255,0.8)', SANS, 800);
+      ctx.globalCompositeOperation = 'source-over'; text(s.title.toUpperCase(), W / 2 + j, 520, ts, '#fff', SANS, 800); ctx.restore();
       if (s.sub) type(c.t, c.t0 + endCuts + 0.7, s.sub, W / 2, 640, 38, DIM, { cps: 40, cur: false }); }
   },
   // end of a chapter: what comes next, so the viewer stays
