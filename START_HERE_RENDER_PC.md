@@ -1,6 +1,6 @@
 # START HERE (for the Claude on the render PC, Ubuntu)
 
-> **STATUS (2026-12-21): READY to render: 008, 009, 010, 011, 012, 013, 014, 015, 016. For each ready case N that does not yet have a full video with VERIFY OK: `git pull`, `cd _studio`, `python3 depth.py N` (should say 0 new maps), then `python3 render_all.py N`, which must end with `VERIFY OK`. 010 and later are upgraded versions (new script, new voice, more photos matched to the narration). Cases 012 and 013 have real FBI audio clips: they need ffmpeg (already installed in the software step). Always 2.5D (never use `--2d`), edit style 2.** **HOLD: do NOT render any case after 016 yet.** A later commit adds each case to the READY list. Cases 001 to 007 stay as they are.
+> **STATUS (2026-12-21): READY to render: 008, 009, 010, 011, 012, 013, 014, 015, 016, 017. For each ready case N that does not yet have a full video with VERIFY OK: `git pull`, `cd _studio`, `python3 depth.py N` (should say 0 new maps), then `python3 render_all.py N`, which must end with `VERIFY OK`. 010 and later are upgraded versions (new script, new voice, more photos matched to the narration). Cases 012 and 013 have real FBI audio clips: they need ffmpeg (already installed in the software step). Always 2.5D (never use `--2d`), edit style 2.** **HOLD: do NOT render any case after 017 yet.** A later commit adds each case to the READY list. Cases 001 to 007 stay as they are.
 
 The owner wants you to do this job from start to finish without asking. Read this whole file first.
 

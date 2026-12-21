@@ -1,0 +1,38 @@
+{
+ "url": "https://en.wikipedia.org/wiki/Black_Dahlia",
+ "phrase": "found murdered in the Leimert Park neighborhood of Los Angeles, California, on January 15, 1947",
+ "scale": 2,
+ "rects": [
+  [
+   206.3125,
+   253.796875,
+   161,
+   18
+  ],
+  [
+   367.3125,
+   253.796875,
+   90.703125,
+   18
+  ],
+  [
+   367.3125,
+   253.796875,
+   90.703125,
+   18
+  ],
+  [
+   458.015625,
+   253.796875,
+   292.65625,
+   18
+  ],
+  [
+   24,
+   279.796875,
+   145.890625,
+   18
+  ]
+ ],
+ "title": "Black Dahlia - Wikipedia"
+}

@@ -1,0 +1,30 @@
+CASE 017, BLACK DAHLIA (ELIZABETH SHORT): REAL VIDEO AND AUDIO (updated 2026-12-20)
+
+RESULT: NO confirmed Public Domain (PD / CC0) live voice recording, 1947 LAPD dispatch/interrogation audio, 1950 DA wiretap audio reel, or 1947 theatrical newsreel is cleared for unencumbered commercial reuse.
+
+AUDIT OF EXISTING ARCHIVAL AUDIO & VIDEO (See research/AUDIO_VIDEO_AND_VOICES.md for full table):
+1. 1950 CBS Radio Broadcast ("Somebody Knows", Episode 8 — series finale, broadcast August 24, 1950):
+   - IA Item: https://archive.org/details/SomebodyKnows500824TheBlackDahlia
+   - Direct MP3: https://archive.org/download/Singles_And_Doubles_Singles_O-S/50-08-24epxxxxSomebodyKnows-UnsolvedMurderOfElizabethShort.mp3
+   - Fact-check: Episode 8 (final episode of CBS's 8-episode summer replacement for Suspense, created by Jimmy Saphier with $5,000/ep reward; NOT Episode 1).
+   - Clearance: REFERENCE ONLY. 1950 CBS broadcasts sit in a copyright gray area (potential script/recording renewals). Do NOT auto-download or embed in monetized YouTube/Facebook videos without U.S. Copyright Office non-renewal clearance.
+
+2. 1950 Los Angeles County DA Wiretap of Dr. George Hodel (Sowden House, Feb. 15 – March 27, 1950, DA Case No. 30-1268):
+   - Original Audio Status: MISSING / PURGED decades ago (~40 wire recordings lost). No genuine audio recording survives publicly online.
+   - Surviving Primary Source: 146 pages of typed transcripts preserved in the LADA vault by Lt. Frank Jemison (rediscovered 2003; verified by Steve Lopez, Los Angeles Times, Apr. 13, 2003).
+
+3. 1947 Theatrical Newsreels (Universal / Movietone / Pathé):
+   - No confirmed PD 1947 Black Dahlia theatrical newsreel located across 63 Internet Archive items; 1947 coverage was overwhelmingly print/wirephoto journalism.
+
+4. FBI Vault Black Dahlia FOIA Files (2 Parts):
+   - https://vault.fbi.gov/black-dahlia-elizabeth-short | https://archive.org/details/BlackDahlia-FBI
+   - Scanned paper PDFs only (no audio/video). Federal government text is Public Domain (verify third-party newspaper clippings inside PDFs).
+
+5. Commercial Podcasts, TV Documentaries & Dramatizations (STRICTLY COPYRIGHTED — NEVER EMBED):
+   - Root of Evil podcast (Cadence13/TNT, 2019); Killer in the Code podcast (Michael Connelly, 2026); A&E Cold Case Files (Sept. 2006); NBC Unsolved Mysteries (1992); BBC Radio 4 Woman's Hour (2017); scripted films/TV (Who Is the Black Dahlia? 1975, The Black Dahlia 2006, I Am the Night 2019).
+
+USED INSTEAD (Typographic Quote Cards + Royalty-Free Ambient SFX — 000_MUST_READ.md compliant):
+1. Jan. 21, 1947 Call to LA Examiner: "Expect some souvenirs of Beth Short in the mail."
+2. Jan. 24, 1947 Gasoline-Washed Parcel: "Here is Dahlia's belongings. Letter to follow."
+3. Jan. 29, 1947 Follow-Up Postcard: "Have changed my mind. You would not give me a square deal. Dahlia killing was justified."
+4. Feb. 18, 1950 LADA Surveillance Transcript (George Hodel): "Supposin' I did kill the Black Dahlia. They couldn't prove it now. They can't talk to my secretary because she's dead." (Label clearly: Typed DA Transcript — Original Audio Lost; note Hodel also remarked his phone was tapped.)
