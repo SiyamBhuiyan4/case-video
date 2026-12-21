@@ -1,6 +1,6 @@
 # START HERE (for the Claude on the render PC, Ubuntu)
 
-> **STATUS (2026-12-20): cases 008 (John Wayne Gacy) and 009 (David Berkowitz, Son of Sam) are READY: render them now, exactly as in the job below (`git pull`, `cd _studio`, `python3 depth.py 008` and `python3 depth.py 009` should each say 0 new maps, then `python3 render_all.py 008` and `python3 render_all.py 009`, each must end with `VERIFY OK`). Both are the upgraded versions (new script, new voice, more real photos and documents). Always 2.5D (never use `--2d`), edit style 2.** **HOLD: do NOT render 010 and 011 yet.** Their voices are not finished, and a later commit will say when they are ready. Cases 001 to 007 stay as they are.
+> **STATUS (2026-12-21): cases 008, 009 and 010 (Edmund Kemper) are READY: render them, exactly as in the job below (`git pull`, `cd _studio`, `python3 depth.py 010` should say 0 new maps, then `python3 render_all.py 010`, which must end with `VERIFY OK`). 010 is the upgraded version (new script, new voice, more photos that match the narration). If 008 or 009 is already rendered with VERIFY OK, do not render it again. Always 2.5D (never use `--2d`), edit style 2.** **HOLD: do NOT render 011 or any later case yet.** A later commit will say when each one is ready. Cases 001 to 007 stay as they are.
 
 The owner wants you to do this job from start to finish without asking. Read this whole file first.
 

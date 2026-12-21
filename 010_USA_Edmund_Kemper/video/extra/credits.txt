@@ -1,11 +1,23 @@
-ucsc.jpg | File:Painted Barrels of UC Santa Cruz Upper Campus Reserve.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Painted_Barrels_of_UC_Santa_Cruz_Upper_Campus_Reserve.jpg
-berkeley.jpg | File:Redwood trees and Sather Tower during the Sunset in Berkeley California.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Redwood_trees_and_Sather_Tower_during_the_Sunset_in_Berkeley_California.jpg
-vacaville.jpg | File:California Medical Facility entrance sign.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:California_Medical_Facility_entrance_sign.jpg
-pueblo.jpg | File:Pueblo, Colorado Downtown December 2024.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Pueblo,_Colorado_Downtown_December_2024.jpg
-courthouse.jpg | File:Santa Cruz County Courthouse.jpg | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Santa_Cruz_County_Courthouse.jpg
-boardwalk.jpg | File:Santa Cruz Beach Boardwalk - 4652510977.jpg | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Santa_Cruz_Beach_Boardwalk_-_4652510977.jpg
-nightroad.jpg | File:California Highway Patrol participating National Night Out 2023 at Port Hueneme.jpg | Public domain | https://commons.wikimedia.org/wiki/File:California_Highway_Patrol_participating_National_Night_Out_2023_at_Port_Hueneme.jpg
-atascadero.jpg | File:Atascadero City Hall - Atascadero, CA - DSC05365.JPG | CC0 | https://commons.wikimedia.org/wiki/File:Atascadero_City_Hall_-_Atascadero,_CA_-_DSC05365.JPG
-santacruz.jpg | File:Under the Santa Cruz Wharf.JPG | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Under_the_Santa_Cruz_Wharf.JPG
-highway1.jpg | File:Pacific Coast Highway California (180109573).jpeg | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Pacific_Coast_Highway_California_(180109573).jpeg
-northfork.jpg | File:Edison Lake Sierra National Forest (4546253713).jpg | Public domain | https://commons.wikimedia.org/wiki/File:Edison_Lake_Sierra_National_Forest_(4546253713).jpg
+ucsc.jpg | File:Painted Barrels of UC Santa Cruz Upper Campus Reserve.jpg | see file page | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Painted_Barrels_of_UC_Santa_Cruz_Upper_Campus_Reserve.jpg
+berkeley.jpg | File:Redwood trees and Sather Tower during the Sunset in Berkeley California.jpg | see file page | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Redwood_trees_and_Sather_Tower_during_the_Sunset_in_Berkeley_California.jpg
+vacaville.jpg | File:California Medical Facility entrance sign.jpg | see file page | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:California_Medical_Facility_entrance_sign.jpg
+pueblo.jpg | File:Pueblo, Colorado Downtown December 2024.jpg | see file page | CC0 | https://commons.wikimedia.org/wiki/File:Pueblo,_Colorado_Downtown_December_2024.jpg
+courthouse.jpg | File:Santa Cruz County Courthouse.jpg | see file page | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Santa_Cruz_County_Courthouse.jpg
+boardwalk.jpg | File:Santa Cruz Beach Boardwalk - 4652510977.jpg | see file page | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Santa_Cruz_Beach_Boardwalk_-_4652510977.jpg
+nightroad.jpg | File:California Highway Patrol participating National Night Out 2023 at Port Hueneme.jpg | see file page | Public domain | https://commons.wikimedia.org/wiki/File:California_Highway_Patrol_participating_National_Night_Out_2023_at_Port_Hueneme.jpg
+atascadero.jpg | File:Atascadero City Hall - Atascadero, CA - DSC05365.JPG | see file page | CC0 | https://commons.wikimedia.org/wiki/File:Atascadero_City_Hall_-_Atascadero,_CA_-_DSC05365.JPG
+santacruz.jpg | File:Under the Santa Cruz Wharf.JPG | see file page | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Under_the_Santa_Cruz_Wharf.JPG
+highway1.jpg | File:Pacific Coast Highway California (180109573).jpeg | see file page | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Pacific_Coast_Highway_California_(180109573).jpeg
+northfork.jpg | File:Edison Lake Sierra National Forest (4546253713).jpg | see file page | Public domain | https://commons.wikimedia.org/wiki/File:Edison_Lake_Sierra_National_Forest_(4546253713).jpg
+motorcycle.jpg | File:Triumph T25 SS (1970) - 9664926233.jpg | see file page | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Triumph_T25_SS_(1970)_-_9664926233.jpg
+galaxie.jpg | File:1969 Ford Galaxie 500 - Flickr - dave 7.jpg | see file page | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:1969_Ford_Galaxie_500_-_Flickr_-_dave_7.jpg
+prison_corridor.jpg | File:Old Chiayi Prison, Chih Cell Block (Taiwan).jpg | see file page | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Old_Chiayi_Prison,_Chih_Cell_Block_(Taiwan).jpg
+redwoods.jpg | File:Pinus attenuata Big Basin 3.jpg | see file page | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Pinus_attenuata_Big_Basin_3.jpg
+cabrillo.jpg | File:Cabrillo College, Salvia garden-01ri.jpg | see file page | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Cabrillo_College,_Salvia_garden-01ri.jpg
+aptos.jpg | File:Aptos Creek mouth.jpg | see file page | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Aptos_Creek_mouth.jpg
+nevada_hwy.jpg | File:Nevada Highway 50 Sunset.jpg | see file page | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Nevada_Highway_50_Sunset.jpg
+colorado_hwy.jpg | File:Interstate 25 - Colorado - 22535296773.jpg | see file page | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Interstate_25_-_Colorado_-_22535296773.jpg
+microphone.jpg | File:Studio microphone rack, Avex Honolulu Studios.jpg | see file page | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Studio_microphone_rack,_Avex_Honolulu_Studios.jpg
+downtown_sc.jpg | File:California Santa Cruz street with cars and shops.JPG | see file page | CC0 | https://commons.wikimedia.org/wiki/File:California_Santa_Cruz_street_with_cars_and_shops.JPG
+utah_hwy.jpg | File:I70 at San Rafael swell-Green River.jpg | see file page | Public domain | https://commons.wikimedia.org/wiki/File:I70_at_San_Rafael_swell-Green_River.jpg
+helena.jpg | File:Helena Montana 2006.jpg | see file page | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Helena_Montana_2006.jpg

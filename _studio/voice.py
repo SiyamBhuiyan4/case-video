@@ -9,10 +9,12 @@ WAV, TIMES = D / f"{NAME}.wav", D / f"{NAME}.times.json"
 CALLS = D / f"{NAME}.calls.json"   # indexes of lines heard as a phone call (a re-enactment in a second voice), written by build2.py
 CALLERS = set(json.loads(CALLS.read_text())) if CALLS.exists() else set()
 
+HUB = os.environ.get("GEMINI_HUB_URL", "https://gemini-key-hub.vercel.app")   # Gemini Key Hub: picks a free key, falls back to another voice model when one is used up
+
 def gemini(model, body, soft=False):
-    req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+    req = urllib.request.Request(f"{HUB}/v1beta/models/{model}:generateContent",
         data=json.dumps(body).encode(),
-        headers={"Content-Type": "application/json", "x-goog-api-key": (Path.home() / ".gemini_tts_key").read_text().strip()})
+        headers={"Content-Type": "application/json", "x-goog-api-key": (Path.home() / ".gemini_hub_cloud" / "HUB_KEY.txt").read_text().strip()})
     for attempt in range(3):
         try:
             res = json.load(urllib.request.urlopen(req, timeout=420, context=ssl.create_default_context(cafile="/etc/ssl/cert.pem")))
