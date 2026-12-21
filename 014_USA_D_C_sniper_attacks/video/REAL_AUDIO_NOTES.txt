@@ -1,0 +1,16 @@
+CASE 014, D.C. SNIPER ATTACKS: REAL VIDEO AND AUDIO (checked 2026-12-17)
+
+Result: no standalone freely licensed (public domain / CC BY) audio/video recording of the shooters' calls or Chief Moose press briefings was found ready for download; broadcast news archives hold copyright on television recordings.
+
+What exists, and why it is not used directly:
+- Television recordings of Chief Charles Moose's October 2002 press briefings ("duck in a noose"), CNN/NBC/MSNBC 2002 coverage, and trial coverage: broadcast-owned/copyrighted. Never use TV network recordings directly.
+- Lee Boyd Malvo's 2002 police interrogation audio / 2010 TV confession snippets: state/county police evidence played on commercial documentaries and news networks; not released under a clean US federal PD or CC license.
+- FBI Famous Cases & 2007 feature pages (fbi.gov/history/famous-cases/beltway-snipers): text and public-domain evidence photographs (the 1990 Chevrolet Caprice, modified trunk, Bushmaster XM-15 rifle, aerial capture views — already saved in media/).
+
+Used instead (call style, 000_MUST_READ.md step 5b, and quote cards):
+- Exact verbatim words from court exhibits and Wikipedia/official records:
+  1. Bowie Tarot "Death" card (Oct 7, 2002): "Call me God" / "For you mr. Police. Code: 'Call me God'. Do not release to the press."
+  2. Ashland extortion letter (Oct 19, 2002): "Your children are not safe anywhere at any time."
+  3. Chief Charles Moose statement (Oct 23–24, 2002): "You have indicated that you want us to do and say certain things. You have asked us to say, 'We have caught the sniper like a duck in a noose.' We understand that hearing us say this is important to you."
+
+If a verified US federal/public-domain audio or video release (e.g., an uncopyrighted FBI audio-repository file or C-SPAN government briefing clip) is added later, place it in video/sfx/ or video/clips/ and record its URL and license here.

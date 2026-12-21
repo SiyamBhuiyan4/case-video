@@ -1,0 +1,26 @@
+{
+ "url": "https://edition.cnn.com/2002/US/11/01/sniper.shootings/index.html",
+ "phrase": "Suspects John Allen Muhammad, 41, and John Lee Malvo, 17, have also been linked to killings",
+ "scale": 2,
+ "rects": [
+  [
+   144.265625,
+   394.4375,
+   214.21875,
+   18
+  ],
+  [
+   144.265625,
+   412.4375,
+   217.28125,
+   18
+  ],
+  [
+   144.265625,
+   430.4375,
+   172.421875,
+   18
+  ]
+ ],
+ "title": "CNN.com - Police link September shooting to sniper suspects - Nov. 1, 2002"
+}

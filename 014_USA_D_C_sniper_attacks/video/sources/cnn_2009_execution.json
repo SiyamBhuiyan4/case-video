@@ -1,0 +1,26 @@
+{
+ "url": "https://edition.cnn.com/2009/CRIME/11/11/virginia.sniper.execution/index.html",
+ "phrase": "John Allen Muhammad is executed by the state of Virginia on Tuesday night",
+ "scale": 2,
+ "rects": [
+  [
+   77,
+   540.0,
+   122.90625,
+   12
+  ],
+  [
+   77,
+   554.0,
+   156.34375,
+   12
+  ],
+  [
+   77,
+   568.0,
+   83.796875,
+   12
+  ]
+ ],
+ "title": "D.C. sniper's execution met with grief, bitterness - CNN.com"
+}
