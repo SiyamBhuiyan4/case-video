@@ -1,0 +1,17 @@
+CASE 015, D.B. COOPER: REAL VIDEO AND AUDIO (checked 2026-12-17)
+
+Result: no recording of the hijacker ("Dan Cooper") exists, and no verified public-domain / CC BY audio or video clip of the 1971 incident is available for commercial reuse.
+
+What exists, and why it is not used directly:
+- Larry Carr FBI interview MP3 (archived in sources.md via Wayback: https://web.archive.org/web/20080229090209/http://www.stevenrinehart.com/uploads/LarryCarrInterview.mp3): hosted on a private researcher website rather than fbi.gov/audio-repository; check licensing/permission before any commercial reuse (not assumed PD without verification).
+- King5 / CBS / History Channel / HBO ("The Mystery of D.B. Cooper") / YouTube documentaries: copyrighted television productions. Never use.
+- FBI Vault NORJAK files (vault.fbi.gov/D-B-Cooper): 110+ FOIA document parts (PDFs/images), no audio/video files (and vault.fbi.gov is behind Cloudflare anti-bot protection).
+- Internet Archive items (e.g., archive.org/details/D.B.Cooper): digitized documents, podcasts, and community uploads — podcasts/films remain copyrighted or NC/ND.
+
+Used instead (call style, 000_MUST_READ.md step 5b, and quote cards):
+- Exact verbatim words reported by eyewitness crew members Tina Mucklow and Florence Schaffner in FBI NORJAK records and archival_record.md:
+  1. First contact with Florence Schaffner: "Miss, you'd better look at that note. I have a bomb."
+  2. Explaining motive to Tina Mucklow: "It's not because I have a grudge against your airline, it's just because I have a grudge."
+  3. Final word over the cockpit intercom (~8:00 p.m.): "No!"
+
+If an official FBI audio/video repository release (fbi.gov/audio-repository or video-repository) is published or confirmed PD later, place it in video/sfx/ or video/clips/ and document it here.

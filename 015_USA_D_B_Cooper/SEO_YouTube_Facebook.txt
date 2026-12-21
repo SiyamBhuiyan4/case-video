@@ -1,0 +1,64 @@
+CASE 015 UPLOAD PACK: D.B. COOPER, NORTHWEST ORIENT FLIGHT 305
+
+Video: DB_Cooper_full_documentary.mp4. Thumbnail: thumbnail.jpg.
+
+YOUTUBE
+
+Title (use this one)
+D.B. Cooper: The Man Who Jumped With $200,000 and Vanished (Flight 305, 1971)
+
+Other titles to test
+- He Asked for 4 Parachutes. Nobody Knows Why. | The D.B. Cooper Case
+- The Only Unsolved Skyjacking in US History: Flight 305
+- The Tie, the Cigarette Butts and the River: What D.B. Cooper Left Behind
+
+Description
+
+November 24, 1971, Thanksgiving Eve. A man who gave his name as Dan Cooper buys a one-way ticket in Portland, hands a flight attendant a note, and asks for two hundred thousand dollars and four parachutes. He gets both, lets the passengers go, and then jumps from the back of a Boeing 727 into the night.
+
+More than fifty years later, nobody knows who he was. This documentary follows Flight 305 minute by minute: the calm hijacker, the ransom, the jump, the huge search, the evidence he left behind (a clip-on tie, eight cigarette butts, a parachute), the eight-year-old boy who found part of the money, and the suspects who have been proposed over the years. Every suspect is treated as a theory, not a finding.
+
+Nobody was hurt in this hijacking. The video is made to inform.
+
+Chapters (fill after render)
+0:00 November 24, 1971
+The man in seat 18-E
+The jump
+The search
+What he left behind
+Who was he?
+
+Scenes are made from real photographs, FBI documents and evidence photos, FBI sketches, maps and news pages. Narration uses an AI voice. There is no recording of the hijacker, so his words are shown as quotes reported by the crew to the FBI.
+
+Sources shown on screen: Seattle Times, ABC News, Citizen Sleuths, Hackaday, the FBI case page, Numismatic News, and the public record of the case.
+
+Photos: see credits_for_description.txt and paste its contents here.
+
+#DBCooper #Flight305 #UnsolvedMysteries #TrueCrime #Documentary
+
+Tags
+D.B. Cooper, DB Cooper, Dan Cooper, Flight 305, Northwest Orient, Northwest Orient Flight 305, D.B. Cooper documentary, unsolved skyjacking, 1971 hijacking, Tina Mucklow, Brian Ingram, Cooper vane, Boeing 727, FBI cold case, Tena Bar, true crime documentary, unsolved mysteries, Midnight Signal
+
+Pinned comment
+A calm man, a bomb, four parachutes, and a jump into the dark. Do you think D.B. Cooper survived? Tell us below.
+
+Upload settings
+- Category: Education. Audience: not made for kids.
+- Set "Altered or synthetic content" to Yes (AI voice).
+- Add an end screen on the last 5 seconds.
+
+FACEBOOK
+
+Caption
+Thanksgiving Eve, 1971. A man in a dark suit hijacks a plane, collects $200,000 and four parachutes, and jumps into the night.
+Over fifty years later, nobody knows who he was, or whether he lived.
+The full story of D.B. Cooper, the only unsolved skyjacking in US history.
+
+#DBCooper #Flight305 #UnsolvedMysteries #TrueCrime
+
+Short teaser post (day before)
+He asked for four parachutes. Nobody knows why. Tomorrow.
+
+BEFORE YOU UPLOAD
+- Add the chapter times from the finished video.
+- No suspect is named as guilty in this video. Keep the title and description the same way.
