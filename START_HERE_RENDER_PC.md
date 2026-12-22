@@ -2,6 +2,8 @@
 
 > **STATUS (2026-12-21): READY to render: 008, 009, 010, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020. For each ready case N that does not yet have a full video with VERIFY OK: `git pull`, `cd _studio`, `python3 depth.py N` (should say 0 new maps), then `python3 render_all.py N`, which must end with `VERIFY OK`. 010 and later are upgraded versions (new script, new voice, more photos matched to the narration). Cases 012 and 013 have real FBI audio clips: they need ffmpeg (already installed in the software step). Always 2.5D (never use `--2d`), edit style 2.** **HOLD: do NOT render any case after 020 yet.** A later commit adds each case to the READY list. Cases 001 to 007 stay as they are.
 
+> **HD QUALITY (2026-12-22): every video must be full HD 1920x1080.** The render settings were raised in this commit: frames saved at higher quality, x264 CRF 18 (preset slow, up to 16 Mbps), standard video color range (yuv420p, BT.709), and real clips kept at 1920 wide. `render_all.py` sees the new code and re-renders any chapter made with the old settings, so a case that was already rendered (008, 009) gets rendered again in HD; the old file is kept as `*_OLD_STYLE.mp4`. If an old `video/clipframes/` folder exists for 012 or 013, delete it first so the clip frames are made again at 1920 wide. `verify.py` fails any video that is not 1920x1080. Rendering is a little slower than before; that is expected.
+
 The owner wants you to do this job from start to finish without asking. Read this whole file first.
 
 ## NEW JOB (2026-12-20): cases 008, 009, 010, 011, 2.5D only, edit style 2 (exactly like case 007)

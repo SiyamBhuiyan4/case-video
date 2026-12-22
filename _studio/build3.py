@@ -121,7 +121,7 @@ def clip_frames(spec):
     if not (d / "done").exists():
         d.mkdir(parents=True, exist_ok=True)
         subprocess.run([_ffmpeg(), "-v", "error", "-y", "-ss", str(spec["start"]), "-t", str(spec["dur"] + 0.7), "-i", str(V / spec["file"]), "-an",
-                        "-vf", "fps=25,scale=1280:-2", "-q:v", "3", str(d / "f_%05d.jpg")], check=True)
+                        "-vf", "fps=25,scale=1920:-2", "-q:v", "2", str(d / "f_%05d.jpg")], check=True)
         (d / "done").write_text("ok")
     return {"dir": f"clipframes/{name}/", "nf": len(list(d.glob("f_*.jpg"))), "fps": 25}
 

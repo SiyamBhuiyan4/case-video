@@ -27,8 +27,8 @@ FFMPEG = os.environ.get("FFMPEG") or shutil.which("ffmpeg")
 def encode(frames, fps, wav, out):
     if not MAC_TOOLS and not FFMPEG: sys.exit("ffmpeg not found: install it (sudo apt install -y ffmpeg) or set the FFMPEG env var")
     if MAC_TOOLS: return subprocess.run([str(STUDIO / "bin" / "encode"), str(frames), str(fps), str(wav), str(out)], check=True, stdout=subprocess.DEVNULL)
-    subprocess.run([FFMPEG, "-y", "-framerate", str(fps), "-i", str(Path(frames) / "frame_%05d.jpg"), "-i", str(wav), "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-maxrate", "9M", "-bufsize", "18M", "-g", "60",
-                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([FFMPEG, "-y", "-framerate", str(fps), "-i", str(Path(frames) / "frame_%05d.jpg"), "-i", str(wav), "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-maxrate", "16M", "-bufsize", "32M", "-g", "60", "-profile:v", "high",
+                    "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)], check=True, stdout=subprocess.DEVNULL)
 
 def join_files(parts, out):
     if MAC_TOOLS:
